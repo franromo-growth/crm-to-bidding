@@ -25,7 +25,7 @@
           "eventTimestamp": "2026-06-24T16:54:30Z",
           "transactionId": "L007771-mql",
           "eventSource": "WEB",
-          "conversionValue": 640.36,
+          "conversionValue": 748.46,
           "currency": "EUR",
           "adIdentifiers": {
             "gbraid": "0AAAAA2TH3UJTR2zdidw9ZPDoJmMnC1LCqtza8S1PHR9in"
@@ -42,7 +42,7 @@
           "eventTimestamp": "2026-06-24T19:06:49Z",
           "transactionId": "L007802-mql",
           "eventSource": "WEB",
-          "conversionValue": 342.92,
+          "conversionValue": 339.72,
           "currency": "EUR",
           "adIdentifiers": {
             "gclid": "Cj0KCQTwc7DUhk0kZvDTOmq9J4EIEnV2xlMmYMhe5aD2B2RcIMR_VAzQHen7k5KN"
@@ -59,7 +59,7 @@
           "eventTimestamp": "2026-06-24T19:56:27Z",
           "transactionId": "L007812-mql",
           "eventSource": "WEB",
-          "conversionValue": 359.88,
+          "conversionValue": 364.52,
           "currency": "EUR",
           "adIdentifiers": {
             "gclid": "Cj0KCQeNchiZIIb47ePpbIuHpFDRYPeDFyNkTTuWDcnoT6lJKO2PUVzGkIXnMyBO"
@@ -76,7 +76,7 @@
           "eventTimestamp": "2026-06-25T03:50:30Z",
           "transactionId": "L007827-mql",
           "eventSource": "WEB",
-          "conversionValue": 197.9,
+          "conversionValue": 192.64,
           "currency": "EUR",
           "adIdentifiers": {
             "gclid": "Cj0KCQd7mOaM87UhKB7HUofAjG8uPifWCvGc2PJrDpUKHi9271dnmWyK8z58Fa9N"
@@ -93,7 +93,7 @@
           "eventTimestamp": "2026-06-25T07:57:22Z",
           "transactionId": "L007779-mql",
           "eventSource": "WEB",
-          "conversionValue": 357.72,
+          "conversionValue": 344.32,
           "currency": "EUR",
           "adIdentifiers": {
             "gclid": "Cj0KCQnej4t8DgRbK42GGrPpBtt7wCOnkvCWHhrHvDKrL7RbGrzOZWY6dKhQa5IH"
@@ -110,7 +110,7 @@
           "eventTimestamp": "2026-06-25T11:11:49Z",
           "transactionId": "L007810-mql",
           "eventSource": "WEB",
-          "conversionValue": 334.19,
+          "conversionValue": 343.01,
           "currency": "EUR",
           "adIdentifiers": {
             "gclid": "Cj0KCQjXi1bmE2uf0jCGW3uBLKC8r6vgsBbKHh3yeKtHsEZRxQXaL_fyFE4StCN-"
@@ -127,7 +127,7 @@
           "eventTimestamp": "2026-06-25T17:32:27Z",
           "transactionId": "L007841-mql",
           "eventSource": "WEB",
-          "conversionValue": 178.64,
+          "conversionValue": 165.26,
           "currency": "EUR",
           "userData": {
             "userIdentifiers": [
@@ -141,7 +141,7 @@
           "eventTimestamp": "2026-06-26T13:06:26Z",
           "transactionId": "L007821-mql",
           "eventSource": "WEB",
-          "conversionValue": 344.04,
+          "conversionValue": 353.12,
           "currency": "EUR",
           "adIdentifiers": {
             "gclid": "Cj0KCQ6LPsZW5k2EX1YYIIc7ECXLsvQBLvYEW9BbutX1binlvFkVnNTc4CaNESnG"
@@ -158,7 +158,7 @@
           "eventTimestamp": "2026-06-26T15:28:15Z",
           "transactionId": "L007811-mql",
           "eventSource": "WEB",
-          "conversionValue": 578.03,
+          "conversionValue": 642.08,
           "currency": "EUR",
           "userData": {
             "userIdentifiers": [
@@ -172,7 +172,7 @@
           "eventTimestamp": "2026-06-26T15:31:52Z",
           "transactionId": "L007822-mql",
           "eventSource": "WEB",
-          "conversionValue": 344.04,
+          "conversionValue": 353.12,
           "currency": "EUR",
           "adIdentifiers": {
             "gclid": "Cj0KCQ6E4GjbZRuZW1oqTjKW9AwABVuhfOsp1KO5nbMtWVA6-lkThVBtFGSX6-wJ"
@@ -189,7 +189,7 @@
           "eventTimestamp": "2026-06-27T01:30:19Z",
           "transactionId": "L007819-mql",
           "eventSource": "WEB",
-          "conversionValue": 640.36,
+          "conversionValue": 748.46,
           "currency": "EUR",
           "adIdentifiers": {
             "gclid": "Cj0KCQoTb7qgm_gyBQ5Sd1-CDvvafbxkM_Wcjrr_d6pGSOCrVseZQdL4ToyI_tM7"
@@ -206,7 +206,7 @@
           "eventTimestamp": "2026-06-27T06:28:09Z",
           "transactionId": "L007820-mql",
           "eventSource": "WEB",
-          "conversionValue": 642.46,
+          "conversionValue": 777.98,
           "currency": "EUR",
           "adIdentifiers": {
             "gclid": "Cj0KCQ3PRdC-e5_BNuXhwowpY7nU4R9on3cxt0Gleqr1Z19nVtx2MEIggJM0ZJa_"
@@ -223,7 +223,7 @@
           "eventTimestamp": "2026-06-27T14:16:18Z",
           "transactionId": "L007839-mql",
           "eventSource": "WEB",
-          "conversionValue": 197.9,
+          "conversionValue": 192.64,
           "currency": "EUR",
           "adIdentifiers": {
             "gclid": "Cj0KCQcz4waTol6Q-duuWa2rI6VV7dgm9ad9ahfCYBJbT2rjACUR-A2jzwtBHxqF"
@@ -240,7 +240,7 @@
           "eventTimestamp": "2026-06-27T14:29:42Z",
           "transactionId": "L007842-mql",
           "eventSource": "WEB",
-          "conversionValue": 206.44,
+          "conversionValue": 195.25,
           "currency": "EUR",
           "adIdentifiers": {
             "gclid": "Cj0KCQX05K0erZDcLVt9Dt-ayHIjCXSRJQrn-4nyRChGmcnBM8QH5uYFurn4zuNa"
@@ -257,7 +257,7 @@
           "eventTimestamp": "2026-06-27T19:24:40Z",
           "transactionId": "L007823-mql",
           "eventSource": "WEB",
-          "conversionValue": 197.9,
+          "conversionValue": 192.64,
           "currency": "EUR",
           "adIdentifiers": {
             "gclid": "Cj0KCQ_BIqjDCEAD9ah6LaLG8IPispGr5ZAEhInLZt_BU4tRkH2Fawq1gs4Jwv1A"
@@ -274,7 +274,7 @@
           "eventTimestamp": "2026-06-27T22:09:42Z",
           "transactionId": "L007850-mql",
           "eventSource": "WEB",
-          "conversionValue": 342.92,
+          "conversionValue": 339.72,
           "currency": "EUR",
           "adIdentifiers": {
             "gclid": "Cj0KCQ4Bl5bNwPradF4jo7siNT2UJQWSHROgyR8A1BNXINtNinoGOyMCVh6mseIN"
@@ -291,7 +291,7 @@
           "eventTimestamp": "2026-06-28T08:17:59Z",
           "transactionId": "L007814-mql",
           "eventSource": "WEB",
-          "conversionValue": 359.88,
+          "conversionValue": 364.52,
           "currency": "EUR",
           "adIdentifiers": {
             "gclid": "Cj0KCQsPNsSIG1Hyoluxj3nD-1aJDo-QmKVaDaLrC1W5qQPqp4ArdUbHD8QSB6Wq"
@@ -308,7 +308,7 @@
           "eventTimestamp": "2026-06-28T10:46:37Z",
           "transactionId": "L007868-mql",
           "eventSource": "WEB",
-          "conversionValue": 642.46,
+          "conversionValue": 777.98,
           "currency": "EUR",
           "adIdentifiers": {
             "gclid": "Cj0KCQyZUlXOt704Yga5S6rITnzKc68QlTbj2-OEOeLPims-wY2vy5uDINgS2FY4"
@@ -325,7 +325,7 @@
           "eventTimestamp": "2026-06-28T12:33:31Z",
           "transactionId": "L007846-mql",
           "eventSource": "WEB",
-          "conversionValue": 642.46,
+          "conversionValue": 777.98,
           "currency": "EUR",
           "adIdentifiers": {
             "gclid": "Cj0KCQIm2-z9k3MdLEy3wn-dgIwUV4DPVuOmP2MZRgNeRLKqXh6PriioDD90g_44"
@@ -342,7 +342,7 @@
           "eventTimestamp": "2026-06-29T00:26:16Z",
           "transactionId": "L007848-mql",
           "eventSource": "WEB",
-          "conversionValue": 359.88,
+          "conversionValue": 364.52,
           "currency": "EUR",
           "adIdentifiers": {
             "gbraid": "0AAAAAtq82aX8K3KHe_ygfa6czAmOIgHZVk-Denc8TVzhQ"
@@ -359,7 +359,7 @@
           "eventTimestamp": "2026-06-29T09:15:10Z",
           "transactionId": "L007861-mql",
           "eventSource": "WEB",
-          "conversionValue": 334.19,
+          "conversionValue": 343.01,
           "currency": "EUR",
           "adIdentifiers": {
             "gbraid": "0AAAAAPobDwuIprUSHf8y1hN5dAJSZshlHP5rn4iZyx8MP"
@@ -376,7 +376,7 @@
           "eventTimestamp": "2026-06-29T10:08:08Z",
           "transactionId": "L007849-mql",
           "eventSource": "WEB",
-          "conversionValue": 672.03,
+          "conversionValue": 803.09,
           "currency": "EUR",
           "adIdentifiers": {
             "gclid": "Cj0KCQJoxIO1X6QAIwmW-pKYZeHP19hnwRjVNb4zBohbIgogyWuKG5sUGF4OySWf"
@@ -393,7 +393,7 @@
           "eventTimestamp": "2026-06-29T10:32:44Z",
           "transactionId": "L007869-mql",
           "eventSource": "WEB",
-          "conversionValue": 197.9,
+          "conversionValue": 192.64,
           "currency": "EUR",
           "adIdentifiers": {
             "gclid": "Cj0KCQiVSdYRXtfRS3MbGv2gMytceXkpVCYZfttTm2TqIGbqKUWqea04DVTCLl6l"
@@ -410,7 +410,7 @@
           "eventTimestamp": "2026-06-30T14:52:18Z",
           "transactionId": "L007876-mql",
           "eventSource": "WEB",
-          "conversionValue": 357.72,
+          "conversionValue": 344.32,
           "currency": "EUR",
           "adIdentifiers": {
             "gclid": "Cj0KCQVoIl-9Ej5SLOl6H-ASHfl2z5ZNtNf0Q5AV1ENuVu9tzFi26eIGjctXe9Ae"
@@ -450,7 +450,7 @@
           "eventTimestamp": "2026-06-24T01:35:08Z",
           "transactionId": "L007662-demo",
           "eventSource": "WEB",
-          "conversionValue": 1786.57,
+          "conversionValue": 2021.07,
           "currency": "EUR",
           "adIdentifiers": {
             "gclid": "Cj0KCQX-bj_zRwjU9Q6bT4HUXo-vsDML9ckwBh-aYh2v8a0AJwI6GO640jv3AZJ4"
@@ -467,7 +467,7 @@
           "eventTimestamp": "2026-06-24T20:41:16Z",
           "transactionId": "L007644-demo",
           "eventSource": "WEB",
-          "conversionValue": 1864.85,
+          "conversionValue": 2024.94,
           "currency": "EUR",
           "adIdentifiers": {
             "gclid": "Cj0KCQinR5AIIaYvonEBZCJGiRtxfJCSdM2csjo_M9D0GOUG2AYDQTUEilPlH_KL"
@@ -484,7 +484,7 @@
           "eventTimestamp": "2026-06-25T11:48:34Z",
           "transactionId": "L007667-demo",
           "eventSource": "WEB",
-          "conversionValue": 1786.57,
+          "conversionValue": 2021.07,
           "currency": "EUR",
           "adIdentifiers": {
             "gclid": "Cj0KCQViEGK1YMo8SD6_TTeIHaq8yEeBSKQIGYNtLzGiRRdxeSg05kuM8bpTDqkk"
@@ -501,7 +501,7 @@
           "eventTimestamp": "2026-06-25T20:40:22Z",
           "transactionId": "L007755-demo",
           "eventSource": "WEB",
-          "conversionValue": 513.88,
+          "conversionValue": 547.25,
           "currency": "EUR",
           "adIdentifiers": {
             "gclid": "Cj0KCQmedN1Zu4qfySx70wZMqH7_RET0Oq-rwru7FhroHxdG3Dir65nA83FRKtlA"
@@ -518,7 +518,7 @@
           "eventTimestamp": "2026-06-25T22:14:26Z",
           "transactionId": "L007611-demo",
           "eventSource": "WEB",
-          "conversionValue": 1027.5,
+          "conversionValue": 989.08,
           "currency": "EUR",
           "adIdentifiers": {
             "gclid": "Cj0KCQgc3h3Q9_ILiqPaHY5kXLuen-v7MH_LH-9Ev5Q_FRsveJ2ytr8pOS6r-FA3"
@@ -535,7 +535,7 @@
           "eventTimestamp": "2026-06-26T20:47:44Z",
           "transactionId": "L007712-demo",
           "eventSource": "WEB",
-          "conversionValue": 1027.5,
+          "conversionValue": 989.08,
           "currency": "EUR",
           "adIdentifiers": {
             "gclid": "Cj0KCQY78PD9EVCRL4M0hiuvT9hPZd36fcd6CPTx7zFlOkcosWteTRefpXkXLUbf"
@@ -552,7 +552,7 @@
           "eventTimestamp": "2026-06-26T23:26:36Z",
           "transactionId": "L007568-demo",
           "eventSource": "WEB",
-          "conversionValue": 1717.14,
+          "conversionValue": 1870.09,
           "currency": "EUR",
           "userData": {
             "userIdentifiers": [
@@ -566,7 +566,7 @@
           "eventTimestamp": "2026-06-28T02:31:39Z",
           "transactionId": "L007693-demo",
           "eventSource": "WEB",
-          "conversionValue": 550.93,
+          "conversionValue": 543.59,
           "currency": "EUR",
           "adIdentifiers": {
             "gclid": "Cj0KCQmgHn9y0ksGM6l6rXZ9U6cN5xFk88pUYJAWWfW7MUSnrjsWrmE-4YBrXKQI"
@@ -583,7 +583,7 @@
           "eventTimestamp": "2026-06-29T13:22:38Z",
           "transactionId": "L007795-demo",
           "eventSource": "WEB",
-          "conversionValue": 517.74,
+          "conversionValue": 513.35,
           "currency": "EUR",
           "adIdentifiers": {
             "gclid": "Cj0KCQEaoFqn8L4X_eSbUl8V5O-sC74SLtVxlpSk73hXTAxV8bqzpwjX50DQi5l2"
@@ -600,7 +600,7 @@
           "eventTimestamp": "2026-06-30T01:07:28Z",
           "transactionId": "L007748-demo",
           "eventSource": "WEB",
-          "conversionValue": 984.37,
+          "conversionValue": 987.18,
           "currency": "EUR",
           "adIdentifiers": {
             "gclid": "Cj0KCQKxmT_thD1Ff_T2oHvXHO0QttRT_k5bQ2iO2x9WrMInrqCAmVBLvxJdgP3n"
@@ -617,7 +617,7 @@
           "eventTimestamp": "2026-06-30T16:13:06Z",
           "transactionId": "L007725-demo",
           "eventSource": "WEB",
-          "conversionValue": 946.11,
+          "conversionValue": 913.44,
           "currency": "EUR",
           "adIdentifiers": {
             "gclid": "Cj0KCQaGg5M8mDgN-VRPddOkUJltTfMgzfqaR2bVD0IVS4cEg6KKXJzR1CfQ1OiQ"
@@ -657,7 +657,7 @@
           "eventTimestamp": "2026-06-24T05:26:30Z",
           "transactionId": "L007423-opportunity",
           "eventSource": "WEB",
-          "conversionValue": 3059.56,
+          "conversionValue": 3464.62,
           "currency": "EUR",
           "adIdentifiers": {
             "gclid": "Cj0KCQOWRNT0-5Woe5XYXl_pr-hBw_AX5UsL8AM_UCmp4k058lHiyF6noaDW76OV"
@@ -674,7 +674,7 @@
           "eventTimestamp": "2026-06-25T06:21:49Z",
           "transactionId": "L007603-opportunity",
           "eventSource": "WEB",
-          "conversionValue": 1669.01,
+          "conversionValue": 1586.68,
           "currency": "EUR",
           "adIdentifiers": {
             "gclid": "Cj0KCQowNSjt3j7mVTtw3yqxHcbTfL1EQIEnT0aN9Ld4E6uDrPeeqTim4xT5Izd4"
@@ -691,7 +691,7 @@
           "eventTimestamp": "2026-06-26T23:23:25Z",
           "transactionId": "L007601-opportunity",
           "eventSource": "WEB",
-          "conversionValue": 890.61,
+          "conversionValue": 839.15,
           "currency": "EUR",
           "adIdentifiers": {
             "gbraid": "0AAAAAFqT_-TX_3Mf_rQQhOvAXOlkbVvd809QX5w50GyM2"
@@ -708,7 +708,7 @@
           "eventTimestamp": "2026-06-28T11:59:41Z",
           "transactionId": "L007571-opportunity",
           "eventSource": "WEB",
-          "conversionValue": 839.3,
+          "conversionValue": 846.21,
           "currency": "EUR",
           "adIdentifiers": {
             "gclid": "Cj0KCQUgNqB1A6EcJ7893wMt3zaKTYAgC5hjUByuxCDmrhySCJyDWubevHFzJ1WN"
@@ -725,7 +725,7 @@
           "eventTimestamp": "2026-06-29T00:55:19Z",
           "transactionId": "L007683-opportunity",
           "eventSource": "WEB",
-          "conversionValue": 1553.71,
+          "conversionValue": 1587.44,
           "currency": "EUR",
           "adIdentifiers": {
             "gclid": "Cj0KCQBp3Osi7wSGD0TgJyv1q88XKOfV7oSihrwCqRwbUbH7rAp4nhR8CspBSOWy"
@@ -742,7 +742,7 @@
           "eventTimestamp": "2026-06-29T18:49:50Z",
           "transactionId": "L007570-opportunity",
           "eventSource": "WEB",
-          "conversionValue": 1686.52,
+          "conversionValue": 1673.75,
           "currency": "EUR",
           "adIdentifiers": {
             "gbraid": "0AAAAAA6-fgmjRhaBa8baXV3v2xh5oXxBsJXN7z-SUd1Hw"
@@ -759,7 +759,7 @@
           "eventTimestamp": "2026-06-30T02:50:17Z",
           "transactionId": "L007679-opportunity",
           "eventSource": "WEB",
-          "conversionValue": 842.65,
+          "conversionValue": 838.18,
           "currency": "EUR",
           "adIdentifiers": {
             "gclid": "Cj0KCQralVsh-G7ghRzZiYxoIqOoh9MYPKc--06DuLST0L_CGcL9XClA-O08wPSO"

@@ -44,6 +44,10 @@ def eur(amount: float) -> str:
     return f"{amount:,.0f} €"
 
 
+def signed(share: float) -> str:
+    return f"{100 * share:+.0f} %"
+
+
 def pct(share: float, digits: int = 0) -> str:
     return f"{share * 100:.{digits}f} %"
 
@@ -121,12 +125,29 @@ def build(results: dict, truth: dict | None) -> str:
         values.markets[("opportunity", m)]["value"] / values.markets[("lead", m)]["value"]
         for m in markets
     )
+    ranges = [values.markets[("lead", m)] for m in markets]
+    overlap = max(r["low"] for r in ranges) <= min(r["high"] for r in ranges)
+    prices = sorted(values.acv.values())
     out.append(
-        f"- A lead is worth {eur(min(lead_values))} to {eur(max(lead_values))} depending on the "
-        f"market, and an opportunity {times[0]:.0f} to {times[-1]:.0f} times more. Company "
-        f"size and email type move the value of a lead by a factor of up to "
-        f"{max(lead_cells) / min(lead_cells):.0f}."
+        f"- A lead is worth {eur(min(lead_values))} to {eur(max(lead_values))} by market"
+        + (
+            ", but the ranges of all the markets overlap: the data cannot tell them apart. "
+            if overlap
+            else ". "
+        )
+        + f"An opportunity is worth {times[0]:.0f} to {times[-1]:.0f} times a lead. What "
+        "separates leads is what the form knows: company size and email type move the value "
+        f"of a lead by a factor of up to {max(lead_cells) / min(lead_cells):.0f}, of which "
+        f"{prices[-1] / prices[0]:.1f} is the price of the contract."
     )
+    for c in results["channels"]:
+        if c["outside"] and c["ratio"] < 1:
+            out.append(
+                f"- {CHANNEL_NAME.get(c['channel'], c['channel'])} leads close at "
+                f"{c['ratio']:.2f} of what their company size and email predict, outside what "
+                "chance explains. A cost-per-lead target for that channel set from the lead "
+                f"values should be about {pct(c['ratio'])} of them (section 6)."
+            )
     for platform, plan in stage_plan.items():
         by_stage: dict[str, list] = {}
         for market in markets:
@@ -137,7 +158,20 @@ def build(results: dict, truth: dict | None) -> str:
             f"{STAGE_NAME[stage] if stage else 'too little volume'} in {', '.join(found)}"
             for stage, found in by_stage.items()
         ]
-        out.append(f"- Stage to optimise towards in {_platform(platform)}: {'; '.join(parts)}.")
+        line = f"- Stage to optimise towards in {_platform(platform)}: {'; '.join(parts)}."
+        alone = [
+            own["primary"] != plan["markets"][m]["primary"]
+            for m in markets
+            if m in plan["markets"] and len(plan["markets"][m]["campaigns"]) > 1
+            for own in plan["markets"][m]["campaigns"].values()
+        ]
+        if plan["rule"]["bids_on_value"] and any(alone):
+            line += (
+                " That holds only where a market's campaigns share one bid strategy: counted "
+                f"campaign by campaign, {sum(alone)} of {len(alone)} fall back a stage "
+                "(section 2)."
+            )
+        out.append(line)
     for market, r in alarms.items():
         line = (
             f"- {market} lost click IDs from the week of {r['drop_start']}: "
@@ -155,8 +189,8 @@ def build(results: dict, truth: dict | None) -> str:
             chosen = plan["markets"].get(market)
             if chosen and chosen["primary"] != chosen["primary_if_all_tracked"]:
                 line += (
-                    f" With every conversion tracked, {market} would have the volume to "
-                    f"optimise towards {STAGE_NAME[chosen['primary_if_all_tracked']]} in "
+                    f" With every conversion tracked, {market} would just reach the volume "
+                    f"to optimise towards {STAGE_NAME[chosen['primary_if_all_tracked']]} in "
                     f"{_platform(platform)}."
                 )
         out.append(line)
@@ -262,9 +296,13 @@ def build(results: dict, truth: dict | None) -> str:
         "One stage per platform and market: the deepest that still meets what the platform "
         "asks for. The others are uploaded for observation only, so a customer is never "
         "counted twice. A stage after the lead counts only when the lead carries the "
-        "platform's click ID, because without it the conversion does not arrive. Volume is "
-        "counted per market, which assumes its campaigns share one bid strategy. What each "
-        "platform asks for (sources in `docs/platforms.md`):",
+        "platform's click ID. Without it the conversion can still be sent by hashed email "
+        "(section 5), but only part of those are matched, so they are left out of the count. "
+        "A bid strategy learns from its own conversions, so the volume that counts depends "
+        "on how the campaigns are grouped. The table below counts per market, which holds "
+        "only if a market's campaigns share one bid strategy. The count per campaign follows. "
+        "What each platform asks for is a minimum to be eligible, not the volume at which "
+        "bidding is stable (sources in `docs/platforms.md`):",
         "",
     ]
     out += table(
@@ -298,10 +336,16 @@ def build(results: dict, truth: dict | None) -> str:
         for market in markets:
             chosen = plan["markets"].get(market)
             if chosen and chosen["primary"] != chosen["primary_if_all_tracked"]:
+                deeper = next(
+                    r for r in chosen["stages"] if r["stage"] == chosen["primary_if_all_tracked"]
+                )
                 out += [
                     f"{market} in {_platform(platform)}: with every conversion tracked it would "
-                    f"reach {STAGE_NAME[chosen['primary_if_all_tracked']]}. Missing click IDs "
-                    "(section 3) leave it one stage short.",
+                    f"reach {STAGE_NAME[chosen['primary_if_all_tracked']]}, by a narrow margin "
+                    f"({deeper['per_period_if_tracked']:.1f} conversions against the "
+                    f"{plan['rule']['min_conversions']} needed; it receives "
+                    f"{deeper['per_period']:.1f}). Missing click IDs (section 3) leave it one "
+                    "stage short.",
                     "",
                 ]
     for platform, plan in stage_plan.items():
@@ -319,7 +363,7 @@ def build(results: dict, truth: dict | None) -> str:
             chosen = plan["markets"][market]
             row = [market] + [f"{r['per_30_days']:.0f}" for r in chosen["stages"]]
             if chosen["primary"] is None:
-                row.append("None: pool with another market")
+                row.append("None: too few conversions to bid on their value")
             else:
                 picked = next(r for r in chosen["stages"] if r["stage"] == chosen["primary"])
                 row.append(
@@ -328,6 +372,52 @@ def build(results: dict, truth: dict | None) -> str:
                 )
             rows.append(row)
         out += table(["Market"] + [STAGE_NAME[s] for s in STAGE_NAME] + ["Bid on"], rows)
+        rows, split = [], 0
+        for market in markets:
+            chosen = plan["markets"].get(market)
+            if not chosen or len(chosen["campaigns"]) < 2:
+                continue
+            for campaign, own in chosen["campaigns"].items():
+                by_stage = {r["stage"]: r for r in own["stages"]}
+                split += own["primary"] != chosen["primary"]
+                rows.append(
+                    [
+                        f"`{campaign}`",
+                        f"{by_stage['lead']['per_period']:.1f}",
+                        f"{by_stage['mql']['per_period']:.1f}",
+                        STAGE_NAME[own["primary"]] if own["primary"] else "None",
+                        STAGE_NAME[chosen["primary"]] if chosen["primary"] else "None",
+                    ]
+                )
+        if rows:
+            needs = f"{plan['rule']['min_conversions']} in {plan['rule']['per_days']} days"
+            out += [
+                f"The same count per campaign, for {_platform(platform)} ({needs} needed):",
+                "",
+            ]
+            out += table(
+                [
+                    "Campaign",
+                    "Leads",
+                    "MQLs",
+                    "Bid on, with its own strategy",
+                    "Bid on, sharing one per market",
+                ],
+                rows,
+            )
+            none = sum(r[3] == "None" for r in rows)
+            if split:
+                out += [
+                    f"Bidding alone, {split} of {len(rows)} campaigns fall back a stage, and "
+                    f"{none} do not reach the minimum even on leads. So the recommendation by "
+                    "market depends on a choice: the deeper stage, and in the small markets "
+                    "any value-based bidding at all, is only available where campaigns share "
+                    "one bid strategy. That has a cost, because brand search, generic search "
+                    "and Performance Max then chase one target. Where they stay apart, the "
+                    "lead is the stage to bid on, with the value of each lead set from what "
+                    "the form knows (section 1).",
+                    "",
+                ]
 
     # 3. Tracking
     out += [
@@ -469,10 +559,12 @@ def build(results: dict, truth: dict | None) -> str:
         views = sum(u["view_through"] for u in euros["unconfirmed"])
         names = ", ".join(sorted({_platform(u["platform"]) for u in euros["unconfirmed"]}))
         out += [
-            f"**{names}: value claimed that the CRM cannot confirm.** {views:,} lead conversions "
-            f"credited to ads that were seen and not clicked, worth {eur(total)} at the value "
-            "of a lead. This does not say those ads had no effect. It says the CRM has no "
-            "lead to match them with, so they should not be read as leads.",
+            f"**{names}: conversions the CRM cannot confirm.** {views:,} lead conversions are "
+            "credited to ads that were seen and not clicked. No euro figure is put on them: "
+            "the platform does not bid on the value, and in a real account most of those "
+            "people are in the CRM already, under the channel of their last click. This does "
+            "not say those ads had no effect. It says these conversions are not extra leads, "
+            "and that the platform's count should be compared on clicks only.",
             "",
         ]
 
@@ -483,8 +575,14 @@ def build(results: dict, truth: dict | None) -> str:
         f"`google_upload_requests.json` holds {len(upload['requests'])} requests for the Data "
         f"Manager API with the last {config['google_upload']['days_to_upload']} days of "
         "conversions, one request per conversion action. Nothing is sent: `validateOnly` is "
-        "set and the file is checked locally. Each event carries the value the change rule "
-        "in section 6 decided to keep, so the platform sees no change it does not need.",
+        "set and the file is checked locally. "
+        + (
+            "Each event carries the value the change rule in section 6 decided to keep, so "
+            "the platform sees no change it does not need."
+            if results["compared_with"] == "sent"
+            else "Each event carries today's value: no file of values already sent was given "
+            "(`--sent`), so there is nothing in the platform to protect."
+        ),
         "",
     ]
     rows = [
@@ -515,8 +613,8 @@ def build(results: dict, truth: dict | None) -> str:
     against = (
         "the values in the platform (`--sent`)"
         if results["compared_with"] == "sent"
-        else f"the values recomputed {rule['compare_with_days_ago']} days earlier. In real use, "
-        "pass the last `values.csv` with `--sent` to compare with what the platform holds"
+        else f"the values recomputed {rule['compare_with_days_ago']} days earlier, as a "
+        "simulation of the rule (in real use, pass the last `values.csv` with `--sent`)"
     )
     out += [
         "## 6. Compared with three months ago",
@@ -567,6 +665,15 @@ def build(results: dict, truth: dict | None) -> str:
             for m, r in [*backtest["markets"].items(), ("All", total)]
         ]
         out += table(["Market", "Leads", "Predicted", "Range from chance", "Actual"], rows)
+        beyond = [
+            m for m, r in backtest["markets"].items() if not r["low"] <= r["actual"] <= r["high"]
+        ]
+        if beyond:
+            out += [
+                f"Outside its range: {', '.join(beyond)}. With six markets and 80 % ranges, "
+                "one outside is what chance gives. One large contract is enough to do it.",
+                "",
+            ]
         out += [
             "A few dozen deals decide these totals, so the ranges are wide. The test is "
             "partly generous: the early steps of these same leads were already in the data "
@@ -748,6 +855,24 @@ def _truth_section(results: dict, truth: dict, markets: list[str]) -> list[str]:
         rows.append(row)
     out += ["Value found / true value:", ""]
     out += table(["Market"] + [STAGE_NAME[s] for s in VALUE_STAGES], rows)
+    by_email: dict[str, list] = {}
+    for c in values.cells:
+        real = expected[c["market"]][c["stage"]].get(f"{c['tier']}/{c['email_type']}")
+        if real:
+            by_email.setdefault(c["email_type"], []).append(
+                (c["value"] / real - 1, c["low"] <= real <= c["high"])
+            )
+    segment_rows = [
+        [
+            f"{email.capitalize()} email",
+            len(found),
+            signed(sum(e for e, _ in found) / len(found)),
+            f"{signed(min(e for e, _ in found))} to {signed(max(e for e, _ in found))}",
+            f"{sum(ok for _, ok in found)} of {len(found)}",
+        ]
+        for email, found in sorted(by_email.items())
+    ]
+    free_won = sum(x.won_at is not None and x.email_type == "free" for x in results["data"].leads)
     channel_truth = truth.get("parameters", {}).get("channel_funnel_modifiers", {})
     hidden = []
     for c in results["channels"]:
@@ -767,12 +892,25 @@ def _truth_section(results: dict, truth: dict, markets: list[str]) -> list[str]:
         "cases. The ranges are cautious: on other random versions of this data they hold "
         "the truth nearer nine times in ten than the eight they promise.",
         "",
+        "That is the average of each market. The same check cell by cell (market, stage, "
+        "company size and email type), which is what the bidder would receive:",
+        "",
+        *table(
+            ["Cells", "Number", "Average error", "From, to", "Truth inside the range"],
+            segment_rows,
+        ),
+        f"Business-email values hold. Free-email values do not: only {free_won} free-email "
+        "leads have ever won, the estimate is pulled towards the average, and their leads "
+        "come mostly from the channel that closes worst, which the values do not look at. "
+        "The direction is right (a free-email lead is worth well under half a business one) "
+        "and the size is not: the true gap is wider than the one reported.",
+        "",
         "What it does not get right:",
         "",
-        "- At the later stages, free-email records are overvalued, by about a fifth on "
-        "other random versions of the data. Few of them get that far, so the effect of the "
-        "email on the last steps cannot be measured, and they come mostly from the channels "
-        "that close worst, which the values do not look at.",
+        "- Free-email records are overvalued, as the table above shows for this run. On "
+        "other random versions of the data the error at the later stages is about a fifth. "
+        "Few of them get that far, so the effect of the email on the last steps cannot be "
+        "measured.",
     ]
     if hidden:
         out.append(

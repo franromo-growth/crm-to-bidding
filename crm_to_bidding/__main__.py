@@ -34,6 +34,11 @@ def run(data_dir: Path, as_of: date | None, config: dict, sent: Path | None = No
         sensitivity[multiplier] = values.compute(data, variant)
     in_platform = history.read_sent_values(sent) if sent else previous
     changes = history.apply_change_rule(current, in_platform, config)
+    # With no file of sent values there is nothing in the platform to protect:
+    # send today's values, and show the change rule as a simulation only.
+    for r in changes["rows"]:
+        if not sent:
+            r["send"] = r["value"]
     to_send = {
         (r["stage"], r["market"], r["tier"], r["email_type"]): r["send"] for r in changes["rows"]
     }

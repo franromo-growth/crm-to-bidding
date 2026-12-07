@@ -4,12 +4,13 @@ Data up to 2026-06-30: 7,925 leads and 169 won deals. Values are expected annual
 
 ## In short
 
-- A lead is worth 140 € to 193 € depending on the market, and an opportunity 11 to 13 times more. Company size and email type move the value of a lead by a factor of up to 13.
-- Stage to optimise towards in Google Ads: MQL in DE, FR; Lead in IT, ES, BE, NL.
+- A lead is worth 140 € to 193 € by market, but the ranges of all the markets overlap: the data cannot tell them apart. An opportunity is worth 11 to 13 times a lead. What separates leads is what the form knows: company size and email type move the value of a lead by a factor of up to 13, of which 7.5 is the price of the contract.
+- Meta leads close at 0.50 of what their company size and email predict, outside what chance explains. A cost-per-lead target for that channel set from the lead values should be about 50 % of them (section 6).
+- Stage to optimise towards in Google Ads: MQL in DE, FR; Lead in IT, ES, BE, NL. That holds only where a market's campaigns share one bid strategy: counted campaign by campaign, 17 of 18 fall back a stage (section 2).
 - Stage to optimise towards in Microsoft Ads: too little volume in DE.
 - Stage to optimise towards in Meta: Lead in DE, FR, IT, ES, BE, NL.
 - Stage to optimise towards in LinkedIn: MQL in DE; Lead in FR; too little volume in IT, ES, BE, NL.
-- IT lost click IDs from the week of 2025-11-03: 30 % of its leads arrive without one, against 4 % normally. Since then, 12,266 € of MQL value from Google Ads and Microsoft Ads leads did not reach the bidder. With every conversion tracked, IT would have the volume to optimise towards MQL in Google Ads.
+- IT lost click IDs from the week of 2025-11-03: 30 % of its leads arrive without one, against 4 % normally. Since then, 12,266 € of MQL value from Google Ads and Microsoft Ads leads did not reach the bidder. With every conversion tracked, IT would just reach the volume to optimise towards MQL in Google Ads.
 - Meta reports 2,648 leads; the CRM holds 2,037. 712 of the reported ones are credited to ads that were seen and not clicked.
 
 ## 1. What each funnel stage is worth
@@ -65,7 +66,7 @@ Each market is blended with the equivalent of 200 average opportunities. How muc
 
 ## 2. Which stage to optimise towards
 
-One stage per platform and market: the deepest that still meets what the platform asks for. The others are uploaded for observation only, so a customer is never counted twice. A stage after the lead counts only when the lead carries the platform's click ID, because without it the conversion does not arrive. Volume is counted per market, which assumes its campaigns share one bid strategy. What each platform asks for (sources in `docs/platforms.md`):
+One stage per platform and market: the deepest that still meets what the platform asks for. The others are uploaded for observation only, so a customer is never counted twice. A stage after the lead counts only when the lead carries the platform's click ID. Without it the conversion can still be sent by hashed email (section 5), but only part of those are matched, so they are left out of the count. A bid strategy learns from its own conversions, so the volume that counts depends on how the campaigns are grouped. The table below counts per market, which holds only if a market's campaigns share one bid strategy. The count per campaign follows. What each platform asks for is a minimum to be eligible, not the volume at which bidding is stable (sources in `docs/platforms.md`):
 
 | Platform | Needs | Uses the value |
 |---|---|---|
@@ -85,7 +86,7 @@ One stage per platform and market: the deepest that still meets what the platfor
 
 Meta stays on the lead everywhere: the account brings 95 leads a month and optimising towards a CRM stage needs 200. The stages are still worth sending, for measurement.
 
-IT in Google Ads: with every conversion tracked it would reach MQL. Missing click IDs (section 3) leave it one stage short.
+IT in Google Ads: with every conversion tracked it would reach MQL, by a narrow margin (15.7 conversions against the 15 needed; it receives 9.7). Missing click IDs (section 3) leave it one stage short.
 
 Detail for Google Ads, conversions it can receive per 30 days, over the last 90 days:
 
@@ -98,11 +99,36 @@ Detail for Google Ads, conversions it can receive per 30 days, over the last 90 
 | BE | 27 | 11 | 6 | 4 | 1 | Lead (median 0 days after the lead) |
 | NL | 17 | 4 | 2 | 1 | 0 | Lead (median 0 days after the lead) |
 
+The same count per campaign, for Google Ads (15 in 30 days needed):
+
+| Campaign | Leads | MQLs | Bid on, with its own strategy | Bid on, sharing one per market |
+|---|---|---|---|---|
+| `de_google_pmax` | 26.3 | 8.7 | Lead | MQL |
+| `de_google_search_brand` | 17.0 | 9.0 | Lead | MQL |
+| `de_google_search_generic` | 30.7 | 13.7 | Lead | MQL |
+| `fr_google_pmax` | 14.7 | 5.0 | None | MQL |
+| `fr_google_search_brand` | 21.0 | 13.3 | Lead | MQL |
+| `fr_google_search_generic` | 30.7 | 11.7 | Lead | MQL |
+| `it_google_pmax` | 6.0 | 1.0 | None | Lead |
+| `it_google_search_brand` | 5.0 | 2.7 | None | Lead |
+| `it_google_search_generic` | 18.7 | 6.0 | Lead | Lead |
+| `es_google_pmax` | 14.7 | 3.3 | None | Lead |
+| `es_google_search_brand` | 8.0 | 4.0 | None | Lead |
+| `es_google_search_generic` | 12.0 | 3.3 | None | Lead |
+| `be_google_pmax` | 8.3 | 2.0 | None | Lead |
+| `be_google_search_brand` | 7.3 | 3.7 | None | Lead |
+| `be_google_search_generic` | 11.3 | 5.3 | None | Lead |
+| `nl_google_pmax` | 5.7 | 0.7 | None | Lead |
+| `nl_google_search_brand` | 3.0 | 1.3 | None | Lead |
+| `nl_google_search_generic` | 8.0 | 2.0 | None | Lead |
+
+Bidding alone, 17 of 18 campaigns fall back a stage, and 12 do not reach the minimum even on leads. So the recommendation by market depends on a choice: the deeper stage, and in the small markets any value-based bidding at all, is only available where campaigns share one bid strategy. That has a cost, because brand search, generic search and Performance Max then chase one target. Where they stay apart, the lead is the stage to bid on, with the value of each lead set from what the form knows (section 1).
+
 Detail for Microsoft Ads, conversions it can receive per 30 days, over the last 90 days:
 
 | Market | Lead | MQL | Demo | Opportunity | Won | Bid on |
 |---|---|---|---|---|---|---|
-| DE | 10 | 4 | 1 | 1 | 0 | None: pool with another market |
+| DE | 10 | 4 | 1 | 1 | 0 | None: too few conversions to bid on their value |
 
 ## 3. Tracking check
 
@@ -147,24 +173,24 @@ These figures are conversion value, not revenue. The leads exist and may still c
 
 The rows are the same customers at different stages, so they must not be added up. A conversion without a click ID can be sent with the hashed email only within 63 days of the click, so most of the gap is already out of reach; of what is left, only the part Google can match arrives (assumed 50 %). The fix is to capture the click ID again, not to recover the past.
 
-**Meta: value claimed that the CRM cannot confirm.** 712 lead conversions credited to ads that were seen and not clicked, worth 107,835 € at the value of a lead. This does not say those ads had no effect. It says the CRM has no lead to match them with, so they should not be read as leads.
+**Meta: conversions the CRM cannot confirm.** 712 lead conversions are credited to ads that were seen and not clicked. No euro figure is put on them: the platform does not bid on the value, and in a real account most of those people are in the CRM already, under the channel of their last click. This does not say those ads had no effect. It says these conversions are not extra leads, and that the platform's count should be compared on clicks only.
 
 ## 5. Upload file for Google
 
-`google_upload_requests.json` holds 4 requests for the Data Manager API with the last 7 days of conversions, one request per conversion action. Nothing is sent: `validateOnly` is set and the file is checked locally. Each event carries the value the change rule in section 6 decided to keep, so the platform sees no change it does not need.
+`google_upload_requests.json` holds 4 requests for the Data Manager API with the last 7 days of conversions, one request per conversion action. Nothing is sent: `validateOnly` is set and the file is checked locally. Each event carries today's value: no file of values already sent was given (`--sent`), so there is nothing in the platform to protect.
 
 | Conversion action | Events | Value | Sent with hashed email only |
 |---|---|---|---|
-| MQL | 24 | 9,472 € | 2 |
-| Demo | 11 | 12,723 € | 1 |
-| Opportunity | 7 | 10,541 € | 0 |
+| MQL | 24 | 10,261 € | 2 |
+| Demo | 11 | 13,420 € | 1 |
+| Opportunity | 7 | 10,836 € | 0 |
 | Won | 1 | 18,000 € | 0 |
 
 The other platforms take the same values from `values.csv`. Tool, identifiers, format and time limits for Meta, Microsoft Ads and LinkedIn are in `docs/platforms.md`.
 
 ## 6. Compared with three months ago
 
-A value already in the platform is replaced only if it moved more than 15 % and the old value falls outside the new range. Against the values recomputed 91 days earlier. In real use, pass the last `values.csv` with `--sent` to compare with what the platform holds: 0 of 139 values change, 139 stay and 0 had no value before.
+A value already in the platform is replaced only if it moved more than 15 % and the old value falls outside the new range. Against the values recomputed 91 days earlier, as a simulation of the rule (in real use, pass the last `values.csv` with `--sent`): 0 of 139 values change, 139 stay and 0 had no value before.
 
 The largest move is 38 % (MQL, NL, large company, free email), with the old value still inside the new range, so it stays.
 
@@ -179,6 +205,8 @@ Backtest. The values computed then, applied to the 1,443 leads created between 2
 | IT | 237 | 30,089 € | 6,185 € to 53,994 € | 22,800 € |
 | NL | 58 | 9,987 € | 0 € to 24,419 € | 20,400 € |
 | All | 1,443 | 221,443 € | 158,181 € to 284,705 € | 276,000 € |
+
+Outside its range: ES. With six markets and 80 % ranges, one outside is what chance gives. One large contract is enough to do it.
 
 A few dozen deals decide these totals, so the ranges are wide. The test is partly generous: the early steps of these same leads were already in the data the values were computed from.
 
@@ -237,9 +265,18 @@ Value found / true value:
 
 The true value lies inside the reported range in 24 of 24 cases. The ranges are cautious: on other random versions of this data they hold the truth nearer nine times in ten than the eight they promise.
 
+That is the average of each market. The same check cell by cell (market, stage, company size and email type), which is what the bidder would receive:
+
+| Cells | Number | Average error | From, to | Truth inside the range |
+|---|---|---|---|---|
+| Business email | 72 | +3 % | -18 % to +36 % | 71 of 72 |
+| Free email | 67 | +56 % | +26 % to +104 % | 33 of 67 |
+
+Business-email values hold. Free-email values do not: only 12 free-email leads have ever won, the estimate is pulled towards the average, and their leads come mostly from the channel that closes worst, which the values do not look at. The direction is right (a free-email lead is worth well under half a business one) and the size is not: the true gap is wider than the one reported.
+
 What it does not get right:
 
-- At the later stages, free-email records are overvalued, by about a fifth on other random versions of the data. Few of them get that far, so the effect of the email on the last steps cannot be measured, and they come mostly from the channels that close worst, which the values do not look at.
+- Free-email records are overvalued, as the table above shows for this run. On other random versions of the data the error at the later stages is about a fifth. Few of them get that far, so the effect of the email on the last steps cannot be measured.
 - Channel differences that were planted and that this run cannot see, because a few dozen deals per channel are too few: Search, brand (better by design, read here as 1.14); LinkedIn retargeting (better by design, read here as 0.42); Meta retargeting (better by design, read here as 1.09).
 - The alarm dates the start of a drop to the right week most of the time, not always. On 40 random versions of the data it was right in 35 and a week late in 5.
 

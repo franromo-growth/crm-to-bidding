@@ -15,7 +15,7 @@ from datetime import date, datetime
 from pathlib import Path
 from types import SimpleNamespace
 
-from crm_to_bidding import VALUE_STAGES, bid_stage, reconcile, upload, values
+from crm_to_bidding import VALUE_STAGES, bid_stage, history, reconcile, upload, values
 from crm_to_bidding.__main__ import main, run
 from crm_to_bidding.data import DATA_DIR, load, load_config
 from crm_to_bidding.history import apply_change_rule, read_sent_values
@@ -225,6 +225,14 @@ class Readme(unittest.TestCase):
         for figure in re.findall(r"[\d,]+ € of", result):
             self.assertIn(figure, report)
         self.assertIn(f"{len(RESULTS['data'].leads):,} leads", readme)
+        for quoted, source in (
+            ("15.7 a month against the 15 needed", "(15.7 conversions against the 15 needed"),
+            ("71 of 72 inside their range", "| 71 of 72 |"),
+            ("56 % too high on average", "| +56 % |"),
+            ("only 12 free-email", "only 12 free-email"),
+        ):
+            self.assertIn(quoted, " ".join(readme.split()))
+            self.assertIn(source, report)
 
 
 class Decisions(unittest.TestCase):
@@ -367,11 +375,36 @@ class History(unittest.TestCase):
             self.assertTrue(all(when.date() <= cut for when in lead.stages.values()))
 
     def test_change_rule_keeps_values_inside_their_range(self):
+        current = RESULTS["values"]
+        in_platform = {
+            (c["stage"], c["market"], c["tier"], c["email_type"]): c["value"] * 1.05
+            for c in current.cells
+        }
+        for row in history.apply_change_rule(current, in_platform, CONFIG)["rows"]:
+            self.assertEqual(row["action"], "keep")
+            self.assertEqual(row["send"], row["previous"])
         for row in RESULTS["changes"]["rows"]:
-            if row["action"] == "keep":
-                self.assertEqual(row["send"], row["previous"])
             if row["action"] == "change":
                 self.assertGreater(abs(row["move"]), CONFIG["change_rule"]["min_relative_change"])
+
+    def test_a_first_run_sends_todays_values(self):
+        self.assertEqual(RESULTS["compared_with"], "recomputed")
+        for row in RESULTS["changes"]["rows"]:
+            self.assertEqual(row["send"], row["value"])
+
+    def test_campaigns_alone_have_less_volume_than_their_market(self):
+        google = RESULTS["bid_stage"]["google_ads"]["markets"]
+        for market in google.values():
+            for stage, total in enumerate(market["stages"]):
+                parts = sum(c["stages"][stage]["per_period"] for c in market["campaigns"].values())
+                self.assertAlmostEqual(parts, total["per_period"])
+        self.assertEqual(google["DE"]["primary"], "mql")
+        self.assertTrue(all(c["primary"] != "mql" for c in google["DE"]["campaigns"].values()))
+
+    def test_segment_values_are_checked_against_the_truth(self):
+        report = (DATA_DIR.parents[1] / "reports" / "report.md").read_text("utf-8")
+        self.assertIn("| Free email |", report)
+        self.assertIn("| Business email |", report)
 
     def test_backtest_total_is_close(self):
         total = RESULTS["backtest"]["total"]

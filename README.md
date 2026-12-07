@@ -40,14 +40,27 @@ What a lead is worth in Germany, by what the form already knows:
 | 50-199 employees | 159 € | 65 € |
 | 200-500 employees | 355 € | 146 € |
 
-And what follows from it. Italy has enough qualified leads in the CRM to bid
-on them in Google Ads, and not enough that Google can receive, because of the
-missing click IDs: the tracking fault costs it a stage. 12,266 € of
-qualified-lead value from Italy never reached the bidder.
+What follows from it:
 
-What it gets wrong is in the report too: free-email records are overvalued at
-the later stages, a planted difference between channels goes unseen for lack
-of deals, and the 80 % ranges are wider than they need to be.
+- **Italy's bidder is missing a third of its signal.** 12,266 € of
+  qualified-lead value from Italy never reached the bidder. That is
+  conversion value, not revenue: the leads exist and may still close. With
+  every conversion tracked Italy would just reach the volume to bid on
+  qualified leads in Google Ads (15.7 a month against the 15 needed).
+- **Meta's leads close at half of what their profile predicts.** A
+  cost-per-lead target for Meta set from these values should be about half
+  of them.
+- **The stage to bid on depends on how campaigns are grouped.** Counted per
+  market, Germany and France can bid on qualified leads. Counted campaign by
+  campaign, none can, and most small-market campaigns do not reach the
+  minimum even on leads. The report shows both.
+
+What it gets wrong is in the report too. Checked cell by cell against the
+truth, business-email values hold (71 of 72 inside their range) and
+free-email values come out 56 % too high on average: only 12 free-email
+leads have ever won. The gap between the two is real and wider than the
+table above shows. A planted difference between channels goes unseen for
+lack of deals, and the 80 % ranges are wider than they need to be.
 
 ## Run it
 
@@ -71,7 +84,7 @@ Other options:
 python -m crm_to_bidding --as-of 2026-03-31          # as if run on that day
 python -m crm_to_bidding --sent old/values.csv       # compare with the values in the platform
 python -m crm_to_bidding --data my_data --out my_reports
-python -m unittest discover -s tests                 # 89 tests, about 25 seconds
+python -m unittest discover -s tests                 # 92 tests, about 25 seconds
 ```
 
 ## How it works
@@ -167,8 +180,11 @@ Each choice, with what was left out, is in [docs/decisions.md](docs/decisions.md
 - **Last click.** The campaign of a lead is what the CRM recorded. No
   incrementality is measured; the Meta figure says what the CRM cannot
   confirm, not what Meta's ads caused.
-- **Volume is counted per market.** If a market's campaigns do not share a bid
-  strategy, each has less volume than the report assumes.
+- **The volume rule is a minimum.** 15 conversions in 30 days makes a
+  campaign eligible, not stable. The report counts per market and per
+  campaign, and leaves the grouping to whoever runs the account.
+- **Annual contract value, no churn.** Good for telling leads apart. An
+  absolute return target also needs margin and retention.
 - **Platform rules change.** The volume rules were read in December 2026 and
   live in `config.toml`.
 - **It needs history.** Below roughly three months of data there are no closed
@@ -183,7 +199,7 @@ config.toml         every threshold, with the reason
 data/synthetic/     Tallybrook's data, its generator and the planted answers
 docs/               data contract, decisions, platform guide, the company
 reports/            the committed output of a run
-tests/              89 tests, most of them against the planted answers
+tests/              92 tests, most of them against the planted answers
 ```
 
 ## Licence

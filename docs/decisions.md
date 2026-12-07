@@ -89,13 +89,14 @@ one differs by more than 15 % and the old one falls outside the new range.
 
 **Why.** Bidding systems relearn after a change in conversion values. A value
 that moves 6 % because of three deals is noise, and sending it costs more than
-it gains. The upload file carries the value the rule decided to keep, not the
-freshly computed one.
+it gains. When the values already in the platform are known, the upload file
+carries the value the rule decided to keep, not the freshly computed one.
 
 **What it compares with.** The values in the platform, read from the
-`values.csv` of the earlier run (`--sent`). Without that file, the values
-recomputed 91 days earlier stand in for them. In the committed run no value
-changes.
+`values.csv` of the earlier run (`--sent`). Without that file there is
+nothing in the platform to protect, so today's values are sent, and the rule
+is shown as a simulation against the values recomputed 91 days earlier. In
+the committed run no value would change.
 
 **Known weakness.** The ranges are cautious: on other random versions of the
 data the true value falls inside them nearly nine times in ten, not eight.
@@ -132,13 +133,23 @@ that platform asks for. Every other stage is uploaded for observation only.
 `docs/platforms.md`). Optimising towards two stages of the same funnel counts
 a customer twice.
 
-**Only what arrives is counted.** A stage after the lead reaches the platform
-only when the lead carries its click ID. Italy has enough MQLs in the CRM to
-bid on them in Google Ads, and not enough that Google can receive: the
-tracking fault costs it a stage. Volume is counted per market, which assumes
-its campaigns share one bid strategy.
+**Only what arrives for certain is counted.** A stage after the lead counts
+only when the lead carries the click ID. Conversions sent by hashed email
+are left out, because only part of them match. Italy has just enough MQLs in
+the CRM to bid on them in Google Ads, and not enough that Google can
+receive.
 
-**Left out.** Pooling small markets into one campaign so they reach the bar.
+**Per market and per campaign.** A bid strategy learns from its own
+conversions. The report counts volume per market, which holds only if the
+market's campaigns share one bid strategy, and again campaign by campaign.
+The two disagree: alone, no campaign reaches the bar for MQLs, and most
+small-market campaigns do not reach it for leads. The platform's bar is also
+a minimum to be eligible, not the volume at which bidding is stable.
+
+**Left out.** Giving each stage only the value it adds over the one before,
+which lets several stages count at once without counting a customer twice;
+it gives a small account more signal and is harder to explain and to audit.
+And pooling small markets into one campaign so they reach the bar.
 The report says when a market has too little volume and leaves that decision
 to the person running the account.
 
