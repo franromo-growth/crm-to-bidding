@@ -14,7 +14,7 @@ size and whether the email is on a company domain.
 **Why.** A bidding system takes a number per conversion. A handful of segments
 with a value each can be explained to sales, checked by hand and kept stable.
 A predictive score per lead needs far more closed deals than a company of this
-size has (171 in eighteen months), and nobody can check it by hand.
+size has (169 in eighteen months), and nobody can check it by hand.
 
 **Left out.** Lead scoring with a model. It is a different tool for a
 different data volume.
@@ -65,10 +65,13 @@ The pull is the equivalent of a number of average records, estimated from how
 much the markets really differ beyond what chance explains, and kept between
 20 and 200. Company size and email type get a light, fixed pull of 20 records.
 
-**Why.** The Netherlands has nine won deals. Without blending, an opportunity
-there is worth 2,425 euros; blended, 2,284; the planted truth is 2,041. The
-smallest market would otherwise get the most extreme value, which is the
-opposite of what the evidence supports.
+**Why.** A small market would otherwise get the most extreme value, which is
+the opposite of what the evidence supports. In the committed run Italy's
+opportunities close at 20.7 % counted directly and Belgium's at 32.5 %,
+where every market was built to close at about the same rate. Blended they
+read 25.0 % and 28.3 %. The Netherlands, the smallest market, happens to sit
+on the average in this run, so blending barely moves it: an opportunity
+there is worth 2,047 euros unblended, 2,030 blended, and 2,042 in truth.
 
 **Two limits that were wrong at first.** With an upper limit of 2,000 the
 method decided that markets do not differ at all; 200 gave the same average
@@ -110,15 +113,15 @@ the gap goes into the ROAS target and the budget of the channel.
 conversion alike and changes nothing in how it bids. The channel in a CRM is
 the last click, which credits brand search with demand other channels
 created; a value by channel would pay it for that. And it splits thin data
-six more ways.
+eight more ways.
 
-**What the check shows.** Meta's leads closed at 0.69 of what their size and
+**What the check shows.** Meta's leads closed at 0.50 of what their size and
 email predict, outside what chance explains. Every other channel is inside
 its range.
 
 **What it cannot show.** Brand search was planted to close clearly better
-and reads 1.02 in the committed run: two dozen deals per channel are too
-few. The report says so in its last section.
+and reads 1.14 in the committed run, inside what chance explains: two dozen
+deals per channel are too few. The report says so in its last section.
 
 ## 7. One stage to optimise towards, per platform
 
@@ -161,7 +164,7 @@ week 35 times and a week late 5 times. The 200 healthy market histories
 raised one false alarm.
 
 **What it misses.** A 10 % drop in a market with five leads a week takes about
-fourteen weeks to show. The report prints this table instead of hiding it.
+16 weeks to show. The report prints this table instead of hiding it.
 
 ## 9. Euros are "value the bidder did not receive"
 
@@ -200,7 +203,7 @@ The statistics used here are a few dozen lines each, and reading them is part
 of the point.
 
 **Cost.** No data frames, so the code loops. At this size the whole run takes
-about two seconds.
+about four seconds.
 
 ## 12. Synthetic data with planted problems
 

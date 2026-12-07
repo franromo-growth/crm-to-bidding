@@ -71,7 +71,7 @@ Other options:
 python -m crm_to_bidding --as-of 2026-03-31          # as if run on that day
 python -m crm_to_bidding --sent old/values.csv       # compare with the values in the platform
 python -m crm_to_bidding --data my_data --out my_reports
-python -m unittest discover -s tests                 # 73 tests, about 25 seconds
+python -m unittest discover -s tests                 # 89 tests, about 25 seconds
 ```
 
 ## How it works
@@ -183,7 +183,7 @@ config.toml         every threshold, with the reason
 data/synthetic/     Tallybrook's data, its generator and the planted answers
 docs/               data contract, decisions, platform guide, the company
 reports/            the committed output of a run
-tests/              73 tests, most of them against the planted answers
+tests/              89 tests, most of them against the planted answers
 ```
 
 ## Licence

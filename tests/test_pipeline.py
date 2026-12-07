@@ -227,6 +227,40 @@ class Readme(unittest.TestCase):
         self.assertIn(f"{len(RESULTS['data'].leads):,} leads", readme)
 
 
+class Decisions(unittest.TestCase):
+    """docs/decisions.md quotes the committed report. These figures must match it."""
+
+    def test_decisions_quote_the_committed_report(self):
+        root = DATA_DIR.parents[1]
+        report = (root / "reports" / "report.md").read_text("utf-8")
+        text = " ".join((root / "docs" / "decisions.md").read_text("utf-8").split())
+        readme = (root / "README.md").read_text("utf-8")
+
+        def cells(start: str) -> list[str]:
+            row = next(x for x in report.splitlines() if x.startswith(start))
+            return [c.strip() for c in row.strip("|").split("|")]
+
+        won = re.search(r"and (\d+) won deals", report).group(1)
+        self.assertIn(f"({won} in eighteen months)", text)
+        self.assertIn(f"closed at {cells('| Meta | Meta |')[6]} of", text)
+        self.assertIn(f"reads {cells('| Google Ads | Search, brand |')[6]} in the committed", text)
+        italy, belgium = cells("| IT | 87 ")[2:], cells("| BE | 73 ")[2:]
+        self.assertIn(f"close at {italy[0]} counted directly and Belgium's at {belgium[0]}", text)
+        self.assertIn(f"read {italy[1]} and {belgium[1]}", text)
+        truth, blended, unblended = re.search(
+            r"truly worth ([\d,]+) € \| ([\d,]+) € .*Without blending it would be ([\d,]+) €",
+            report,
+        ).groups()
+        self.assertIn(f"{unblended} euros unblended, {blended} blended, and {truth} in truth", text)
+        weeks = next(x for x in report.splitlines() if x.startswith("| NL | 5 |")).split("|")[3]
+        self.assertIn(f"about {weeks.strip()} weeks to show", text)
+        tests = sum(
+            len(re.findall(r"^    def test_", p.read_text("utf-8"), re.M))
+            for p in (root / "tests").glob("test_*.py")
+        )
+        self.assertEqual(readme.count(f"{tests} tests"), 2)
+
+
 class OtherData(unittest.TestCase):
     """The pipeline on data that is not Tallybrook's default run."""
 
