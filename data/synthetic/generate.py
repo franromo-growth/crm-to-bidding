@@ -14,7 +14,7 @@ Usage:
 Three known problems are planted on purpose, so that anything built on top of
 this data can be checked against a known truth (see ground_truth.json):
 
-1. Italy: from 2025-11-03 the lead form loses exactly 30 % of click IDs.
+1. Italy: from 2025-11-03 the lead form loses exactly 30% of click IDs.
    The hashed email still arrives.
 2. Netherlands: exactly 9 closed-won deals in the whole period.
 3. Meta: reported lead conversions include view-through conversions that the
@@ -847,7 +847,7 @@ def plant_netherlands(seed: int, leads: list[dict]) -> None:
 
 
 def plant_italy(seed: int, leads: list[dict]) -> dict:
-    """Drop exactly 30 % of click IDs on Italian leads after the fault date."""
+    """Drop exactly 30% of click IDs on Italian leads after the fault date."""
     rng = rng_for(seed, "plant:italy")
     affected = [
         lead

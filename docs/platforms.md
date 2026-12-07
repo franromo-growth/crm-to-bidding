@@ -19,13 +19,63 @@ bid-stage recommendation reads them.
 | Without click ID | SHA-256 of the email | SHA-256 of the email or phone | SHA-256 of the email or phone | SHA-256 of the email |
 | Oldest conversion accepted | 90 days after the click, 63 with email only | 90 days | 7 days | 90 days; 30 to count for optimisation |
 | Events per request | 2,000 | 1,000 | 1,000 | Not stated in the schema page |
-| Volume needed | 15 conversions in 30 days | 30 conversions in 30 days | 200 leads a month, stage within 28 days, reached by 1 % to 40 % of leads | 5 qualified leads in two weeks (a recommendation) |
+| Volume needed | 15 conversions in 30 days | 30 conversions in 30 days | 200 leads a month, stage within 28 days, reached by 1% to 40% of leads | 5 qualified leads in two weeks (a recommendation) |
 | Bids on the value | Yes | Yes | Not documented for CRM stages | No, the value feeds reporting |
 
 ## Google Ads
 
-Covered by the code: `crm_to_bidding/upload.py` builds the requests and checks
-them against the rules. See the sources at the top of that file.
+Covered by the code: `crm_to_bidding/upload.py` builds the requests for the
+stages after the lead and checks them against the rules. See the sources at
+the top of that file.
+
+Not covered by the code, and needed before any of it reaches a bidder:
+
+### How the value of a lead gets there
+
+The report often recommends bidding on the lead, with a value set from what
+the form knows. The lead is counted by the tag on the site, not by an
+upload, so its value has to travel another way. Three options:
+
+| Option | How | What it can express | Cost |
+|---|---|---|---|
+| The tag sends the value | At form submit, the site looks the lead up in `values.csv` (market, company size, email type) and passes the result as the conversion value | Everything in `values.csv` | The table has to be published where the tag can read it, and refreshed when values change. Company size must be a form field, or come from enrichment at submit |
+| Upload the lead too | Send the lead through the Data Manager API with its value, and bid on that action instead of the tag's | Everything in `values.csv` | Hours of delay, and a lead without click ID or matched email is lost. In Italy that is 30% of them |
+| Conversion value rules | A rule in Google Ads multiplies the value by location, device or audience | The market only | Company size and email type, which move the value most, cannot be expressed |
+
+The first is the one this repo assumes. The change rule in section 6 of the
+report exists for it: each change of the table is a change of the bidder's
+target.
+
+### Switching the conversion a campaign bids on
+
+1. Create the new conversion action as secondary, so that it is recorded
+   and does not steer bidding. Leave it for two to four weeks.
+2. Compare its count with the CRM (section 3 of the report). A stage that
+   arrives short is fixed before it is used.
+3. Switch in one move per bid strategy: the new action becomes primary and
+   the old one secondary. One primary stage per strategy, so that a
+   customer is never counted twice. Where only some campaigns switch, use
+   campaign-level conversion goals.
+4. Set the first target from what the campaigns already deliver on the new
+   values over the last 30 days, not from the target wanted. Move it in
+   steps afterwards.
+5. Judge nothing until two or three conversion delays have passed: a
+   qualified lead arrives a median of 3 days after the click here, a demo
+   later. Do not change the values meanwhile.
+
+### Consent
+
+The dataset has no consent column, and the file marks every event as
+consented. A real pipeline has to carry each lead's choice from the consent
+banner into the CRM and send it with the event: for users in the European
+Economic Area, Google asks for it on every upload.
+
+### Structure
+
+Portfolio bid strategies are not available for Performance Max campaigns
+([Create a portfolio bid strategy](https://support.google.com/google-ads/answer/6263058),
+read 7 December 2026). Search campaigns can share one. Section 2 of the
+report counts volume both ways.
 
 ## Microsoft Ads
 
@@ -73,7 +123,7 @@ Sources:
   sending each stage in the week it happens: there is no catching up later.
 - **Volume and bidding.** Optimising towards a CRM stage (the Conversion Leads
   goal) is documented for instant forms only, and asks for 200 leads a month,
-  a stage that happens within 28 days of the lead and that 1 % to 40 % of
+  a stage that happens within 28 days of the lead and that 1% to 40% of
   leads reach. Value optimisation exists for the Sales objective; whether it
   can run on CRM stage events is not documented.
 
@@ -105,7 +155,7 @@ Sources:
 [schema](https://learn.microsoft.com/en-us/linkedin/marketing/integrations/ads-reporting/conversions-api-schema),
 [use cases](https://learn.microsoft.com/en-us/linkedin/marketing/conversions/conversions-usecase).
 
-## Not confirmed
+## Open points
 
 - Meta's learning phase is widely quoted as about 50 optimisation events per
   ad set in a week. The help page could not be read, so the figure is not used.

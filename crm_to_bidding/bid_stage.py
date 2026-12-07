@@ -42,9 +42,26 @@ def recommend(data: Dataset, config: dict) -> dict:
                 )
                 for campaign in sorted({x.campaign_id for x in market_leads})
             }
+        groupings = [
+            dict(
+                name=g["name"],
+                short=g["short"],
+                cost=g["cost"],
+                campaigns=len({x.campaign_id for x in leads if x.channel in g["channels"]}),
+                **_deepest(
+                    [x for x in leads if x.channel in g["channels"]],
+                    since,
+                    lookback,
+                    rule,
+                    account_ok,
+                ),
+            )
+            for g in rule.get("groupings", [])
+        ]
         out[platform] = dict(
             rule=rule,
             markets=markets,
+            groupings=groupings,
             account_leads_per_month=account_leads_per_month,
             account_ok=account_ok,
         )

@@ -48,7 +48,7 @@ class Values(unittest.TestCase):
             m["low"] <= EXPECTED[market][stage]["all"] <= m["high"]
             for (stage, market), m in found.items()
         )
-        self.assertGreaterEqual(inside, 20)  # of 24, with 80 % ranges
+        self.assertGreaterEqual(inside, 20)  # of 24, with 80% ranges
 
     def test_market_values_are_close(self):
         for (stage, market), m in RESULTS["values"].markets.items():
@@ -222,13 +222,13 @@ class Readme(unittest.TestCase):
         self.assertGreaterEqual(len(rows), 8)
         for row in rows:
             self.assertIn(row, report)
-        for figure in re.findall(r"[\d,]+ € of", result):
+        for figure in re.findall(r"€[\d,]+ of", result):
             self.assertIn(figure, report)
         self.assertIn(f"{len(RESULTS['data'].leads):,} leads", readme)
         for quoted, source in (
             ("15.7 a month against the 15 needed", "(15.7 conversions against the 15 needed"),
             ("71 of 72 inside their range", "| 71 of 72 |"),
-            ("56 % too high on average", "| +56 % |"),
+            ("56% too high on average", "| +56% |"),
             ("only 12 free-email", "only 12 free-email"),
         ):
             self.assertIn(quoted, " ".join(readme.split()))
@@ -256,7 +256,7 @@ class Decisions(unittest.TestCase):
         self.assertIn(f"close at {italy[0]} counted directly and Belgium's at {belgium[0]}", text)
         self.assertIn(f"read {italy[1]} and {belgium[1]}", text)
         truth, blended, unblended = re.search(
-            r"truly worth ([\d,]+) € \| ([\d,]+) € .*Without blending it would be ([\d,]+) €",
+            r"truly worth €([\d,]+) \| €([\d,]+) .*Without blending it would be €([\d,]+)",
             report,
         ).groups()
         self.assertIn(f"{unblended} euros unblended, {blended} blended, and {truth} in truth", text)
@@ -400,6 +400,24 @@ class History(unittest.TestCase):
                 self.assertAlmostEqual(parts, total["per_period"])
         self.assertEqual(google["DE"]["primary"], "mql")
         self.assertTrue(all(c["primary"] != "mql" for c in google["DE"]["campaigns"].values()))
+
+    def test_pooling_markets_reaches_a_deeper_stage_than_any_campaign_alone(self):
+        google = RESULTS["bid_stage"]["google_ads"]
+        alone = {c["primary"] for m in google["markets"].values() for c in m["campaigns"].values()}
+        self.assertLessEqual(alone, {None, "lead"})
+        groupings = {g["name"]: g for g in google["groupings"]}
+        self.assertEqual(len(groupings), 2)
+        for g in groupings.values():
+            self.assertEqual(g["campaigns"], 6)
+            self.assertNotIn(g["primary"], (None, "lead"))
+        # Brand search is in neither grouping, and Performance Max is never in a portfolio.
+        channels = [
+            g["channels"] for g in CONFIG["bid_stage"]["platforms"]["google_ads"]["groupings"]
+        ]
+        self.assertEqual(channels, [["google_search_generic"], ["google_pmax"]])
+
+    def test_a_first_run_says_so_in_the_values_file(self):
+        self.assertEqual({r["action"] for r in RESULTS["changes"]["rows"]}, {"first send"})
 
     def test_segment_values_are_checked_against_the_truth(self):
         report = (DATA_DIR.parents[1] / "reports" / "report.md").read_text("utf-8")

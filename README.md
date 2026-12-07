@@ -23,8 +23,8 @@ finds, next to the planted truth ([full report](reports/report.md)):
 
 | Planted problem | Truth | Found |
 |---|---|---|
-| Italy loses click IDs | From 2025-11-03, 166 of 554 leads (30 %) | From the week of 2025-11-03, 166 of 554 leads (30 %), alarm after 2 weeks |
-| The Netherlands is tiny | 9 won deals; an opportunity is truly worth 2,042 € | 2,030 € (1,614 € to 2,471 €). Without blending it would be 2,047 € |
+| Italy loses click IDs | From 2025-11-03, 166 of 554 leads (30%) | From the week of 2025-11-03, 166 of 554 leads (30%), alarm after 2 weeks |
+| The Netherlands is tiny | 9 won deals; an opportunity is truly worth €2,042 | €2,030 (€1,614 to €2,471). Without blending it would be €2,047 |
 | Meta counts views | Reports 1.30 leads per CRM lead, 712 of them seen and not clicked | Flagged at 1.30; 712 seen and not clicked |
 
 Controls: no alarm in the five markets without a fault, no flag on the three
@@ -36,31 +36,29 @@ What a lead is worth in Germany, by what the form already knows:
 
 | Company size | Business email | Free email |
 |---|---|---|
-| 20-49 employees | 90 € | 37 € |
-| 50-199 employees | 159 € | 65 € |
-| 200-500 employees | 355 € | 146 € |
+| 20-49 employees | €90 | €37 |
+| 50-199 employees | €159 | €65 |
+| 200-500 employees | €355 | €146 |
 
 What follows from it:
 
-- **Italy's bidder is missing a third of its signal.** 12,266 € of
-  qualified-lead value from Italy never reached the bidder. That is
-  conversion value, not revenue: the leads exist and may still close. With
-  every conversion tracked Italy would just reach the volume to bid on
-  qualified leads in Google Ads (15.7 a month against the 15 needed).
-- **Meta's leads close at half of what their profile predicts.** A
-  cost-per-lead target for Meta set from these values should be about half
-  of them.
-- **The stage to bid on depends on how campaigns are grouped.** Counted per
-  market, Germany and France can bid on qualified leads. Counted campaign by
-  campaign, none can, and most small-market campaigns do not reach the
-  minimum even on leads. The report shows both.
+- **As the account is built, most campaigns cannot bid on value at all.**
+  Each campaign runs its own bid strategy, and 12 of 18 Google campaigns do
+  not reach the minimum volume even on leads. Pooled across the six
+  markets, generic search reaches demos and Performance Max qualified
+  leads. The report counts both and says what each grouping costs.
+- **Italy lost a stage, not just data.** With every conversion tracked it
+  would reach the volume for qualified leads (15.7 a month against the 15
+  needed). €12,266 of qualified-lead value could not be sent back.
+- **Meta's leads close at half of what their profile predicts**, on 17 won
+  deals. A cost-per-lead target for Meta should start at about half of
+  these values.
 
 What it gets wrong is in the report too. Checked cell by cell against the
 truth, business-email values hold (71 of 72 inside their range) and
-free-email values come out 56 % too high on average: only 12 free-email
-leads have ever won. The gap between the two is real and wider than the
-table above shows. A planted difference between channels goes unseen for
-lack of deals, and the 80 % ranges are wider than they need to be.
+free-email values come out 56% too high on average: only 12 free-email
+leads have ever won. A planted difference between channels goes unseen for
+lack of deals, and the 80% ranges are wider than they need to be.
 
 ## Run it
 
@@ -84,7 +82,7 @@ Other options:
 python -m crm_to_bidding --as-of 2026-03-31          # as if run on that day
 python -m crm_to_bidding --sent old/values.csv       # compare with the values in the platform
 python -m crm_to_bidding --data my_data --out my_reports
-python -m unittest discover -s tests                 # 92 tests, about 25 seconds
+python -m unittest discover -s tests                 # 94 tests, about 25 seconds
 ```
 
 ## How it works
@@ -150,29 +148,28 @@ change them to yours.
 
 ## Method and decisions
 
-Each choice, with what was left out, is in [docs/decisions.md](docs/decisions.md).
+Each choice, with what was left out, is in
+[docs/decisions.md](docs/decisions.md). How the values reach each platform,
+including the value of the lead itself and the steps to switch the
+conversion a campaign bids on, is in [docs/platforms.md](docs/platforms.md).
 
-- A value per stage and segment, not a score per lead: explainable, and it
-  fits the number of deals a company this size has
-  ([1](docs/decisions.md#1-a-value-per-stage-not-a-score-per-lead)).
-- Recent records count as undecided, and lost deals only for as long as their
-  group has been watched
-  ([3](docs/decisions.md#3-recent-records-count-as-undecided)).
-- Small markets are blended with the average; company size and email type
-  only lightly, after a stronger blend overvalued large companies
-  ([4](docs/decisions.md#4-small-groups-are-blended-with-the-average)).
-- The channel does not change the value of a lead. The report checks each
-  channel against its values instead
-  ([6](docs/decisions.md#6-the-channel-does-not-change-the-value-of-a-lead)).
-- One stage per platform, each with its own volume rule, read from the
-  platform's documentation
-  ([7](docs/decisions.md#7-one-stage-to-optimise-towards-per-platform),
-  [docs/platforms.md](docs/platforms.md)).
+| Decision | Instead of |
+|---|---|
+| A value per stage and segment | A score per lead |
+| Recent records count as undecided | Counting them as lost |
+| Small markets blended with the average | Trusting nine deals |
+| The channel does not change the value of a lead | A value per channel, which last click would bend |
+| One stage per bid strategy, with each platform's volume rule | Sending every stage as a target |
+| A value changes only when the change is clear | Refreshing the bidder's target every run |
 
 ## Limits
 
 - **It sends nothing.** The Google file is built and checked locally with
   `validateOnly` set. Meta, Microsoft Ads and LinkedIn get a guide, not a file.
+- **The lead's own value is not in the file.** The tag counts the lead, so
+  its value has to be set on the site. The guide compares three ways.
+- **No consent column.** Every event is marked as consented. A real
+  pipeline must carry each lead's choice.
 - **Synthetic data is cleaner than a CRM.** Duplicates, stages reopened or
   skipped, and leads re-attributed later are not modelled.
 - **Three segments, multiplied.** Market, size and email type each scale the
@@ -181,8 +178,9 @@ Each choice, with what was left out, is in [docs/decisions.md](docs/decisions.md
   incrementality is measured; the Meta figure says what the CRM cannot
   confirm, not what Meta's ads caused.
 - **The volume rule is a minimum.** 15 conversions in 30 days makes a
-  campaign eligible, not stable. The report counts per market and per
-  campaign, and leaves the grouping to whoever runs the account.
+  campaign eligible, not stable. The report counts per campaign and for
+  two ways of pooling markets, and leaves the choice to whoever runs the
+  account.
 - **Annual contract value, no churn.** Good for telling leads apart. An
   absolute return target also needs margin and retention.
 - **Platform rules change.** The volume rules were read in December 2026 and
@@ -199,7 +197,7 @@ config.toml         every threshold, with the reason
 data/synthetic/     Tallybrook's data, its generator and the planted answers
 docs/               data contract, decisions, platform guide, the company
 reports/            the committed output of a run
-tests/              92 tests, most of them against the planted answers
+tests/              94 tests, most of them against the planted answers
 ```
 
 ## Licence

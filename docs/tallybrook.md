@@ -14,14 +14,14 @@ results can be compared across them.
 | Product | Expense and invoice software, sold by annual contract |
 | Customers | Companies with 20 to 500 employees |
 | Markets | Germany and France (large), Spain and Italy (mid), Belgium and the Netherlands (small) |
-| Contract tiers | 2,400 €, 6,000 € and 18,000 € a year, by company size |
+| Contract tiers | €2,400, €6,000 and €18,000 a year, by company size |
 | Funnel | Lead, MQL (marketing qualified lead), demo, opportunity, won |
 | Sales cycle | 30 to 75 days from lead to won. Larger contracts take longer |
 | Paid channels | Google Search (brand and generic), Performance Max, Meta and LinkedIn in every market. Microsoft Ads in Germany only. Meta retargeting in the four larger markets, LinkedIn retargeting in Germany and France |
 | Period | 1 January 2025 to 30 June 2026 |
 
 With the default seed the data holds 7,925 leads, 169 won deals worth
-1,210,800 € in annual contract value, and 1,099,454 € of media spend.
+€1,210,800 in annual contract value, and €1,099,454 of media spend.
 
 | Market | Leads | Won deals |
 |---|---|---|
@@ -43,7 +43,7 @@ Tracking:
 
 | Problem | What was planted | Why it is there |
 |---|---|---|
-| Italy loses click IDs | From 3 November 2025 the Italian lead form drops 30 % of click identifiers (166 of 554 leads). The hashed email still arrives | A reconciliation should find the market, the date and the size of the loss |
+| Italy loses click IDs | From 3 November 2025 the Italian lead form drops 30% of click identifiers (166 of 554 leads). The hashed email still arrives | A reconciliation should find the market, the date and the size of the loss |
 | The Netherlands is tiny | Exactly 9 won deals in 18 months | A value model should not overreact to nine deals |
 | Meta counts views | Meta reports 2,648 leads where the CRM holds 2,037, because it includes people who saw an ad and did not click | A reconciliation should separate what a platform claims from what the CRM can confirm |
 
@@ -51,11 +51,11 @@ Budget:
 
 | Problem | What was planted | Why it is there |
 |---|---|---|
-| One split copied everywhere | Every market spends the same share on each channel, but a Meta lead costs 40 % less in Spain and Italy and 40 % more in Germany, and a LinkedIn lead 50 % more in Spain and Italy and 15 % less in Germany and the Netherlands | A budget plan should point at those campaigns |
-| Brand search and retargeting collect demand | Their spend and leads both follow demand, and a larger budget is not spent. Only 15 % of brand leads and 30 % of retargeting leads would be lost without the campaign | A plan that funds the best average return would fund them, and gain nothing |
-| Demand has a calendar | Demand is 25 % lower in August, 35 % lower over Christmas and 10 % higher in the first quarter and in September and October. Search spend follows it; the other budgets are set by decision | Curves fitted on spend and leads alone read demand as the effect of spend |
-| A brand holdout | Brand search was switched off in France from 2 February to 29 March 2026. 1,137 paid clicks were not bought; 85 % of them, and of the leads, came back without an ad | The one experiment in the data: what brand search is worth can be measured, in clicks if not in leads |
-| A good return with no room, in search | Generic search in Spain loses 60 % of the impressions it could have to rank and almost none to budget | More budget would not be spent. The lever there is the bid or the quality of the ad |
+| One split copied everywhere | Every market spends the same share on each channel, but a Meta lead costs 40% less in Spain and Italy and 40% more in Germany, and a LinkedIn lead 50% more in Spain and Italy and 15% less in Germany and the Netherlands | A budget plan should point at those campaigns |
+| Brand search and retargeting collect demand | Their spend and leads both follow demand, and a larger budget is not spent. Only 15% of brand leads and 30% of retargeting leads would be lost without the campaign | A plan that funds the best average return would fund them, and gain nothing |
+| Demand has a calendar | Demand is 25% lower in August, 35% lower over Christmas and 10% higher in the first quarter and in September and October. Search spend follows it; the other budgets are set by decision | Curves fitted on spend and leads alone read demand as the effect of spend |
+| A brand holdout | Brand search was switched off in France from 2 February to 29 March 2026. 1,137 paid clicks were not bought; 85% of them, and of the leads, came back without an ad | The one experiment in the data: what brand search is worth can be measured, in clicks if not in leads |
+| A good return with no room, in search | Generic search in Spain loses 60% of the impressions it could have to rank and almost none to budget | More budget would not be spent. The lever there is the bid or the quality of the ad |
 | Cheap leads with no room, in Meta | Meta in Spain already reaches most of its audience, several times a week | More budget buys repetitions, not leads |
 
 `delivery_weekly.csv` holds what each platform says about that room: budget
@@ -67,8 +67,8 @@ Day to day:
 
 | Problem | What was planted | Why it is there |
 |---|---|---|
-| A capped budget | Performance Max in France spent 60 % less from 8 to 11 June 2026 | A weekly review should report it |
-| A jump in click prices | Generic search in Germany paid 35 % more per click from 15 to 28 June 2026, for the same spend | A weekly review should report it, and nothing in the weeks without a cause |
+| A capped budget | Performance Max in France spent 60% less from 8 to 11 June 2026 | A weekly review should report it |
+| A jump in click prices | Generic search in Germany paid 35% more per click from 15 to 28 June 2026, for the same spend | A weekly review should report it, and nothing in the weeks without a cause |
 | Meta ads that mislead | Of 40 Meta ads, three bring cheap leads that rarely qualify (most on free email), three have faded over their last weeks and three started in the last three weeks | An ad review should judge by what leads become, and know when it is too early |
 
 The other markets, platforms, weeks and ads are the control: they carry only
@@ -84,10 +84,10 @@ a value model that looks at the email type can be checked against it.
 
 ## Background noise
 
-- 3 % of leads everywhere arrive without a click identifier.
-- The platform tag sees 95 % of leads at form submit. The rest are lost to
+- 3% of leads everywhere arrive without a click identifier.
+- The platform tag sees 95% of leads at form submit. The rest are lost to
   consent choices and blockers.
-- 55 % of hashed emails can be matched by a platform. The rule is deterministic
+- 55% of hashed emails can be matched by a platform. The rule is deterministic
   and written in `ground_truth.json`.
 - Deals that have not closed by 30 June 2026 stay open. Recent leads have had
   less time to close than old ones, as in any real export.

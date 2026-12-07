@@ -37,6 +37,24 @@ lookback_days = 90
 min_conversions = 15          # in per_days, for the conversion action used for bidding
 per_days = 30
 bids_on_value = true
+# Each campaign runs its own bid strategy unless it is grouped here. Two ways
+# to pool volume across markets. Portfolio bid strategies are not available
+# for Performance Max (Google Ads Help, "Create a portfolio bid strategy",
+# read 7 December 2026), so pooling it means merging campaigns. Brand search
+# is left out of both: its conversions would arrive anyway and would drown
+# the signal of the rest.
+
+[[bid_stage.platforms.google_ads.groupings]]
+name = "Generic search, six markets in one portfolio bid strategy"
+channels = ["google_search_generic"]
+short = "generic search in one portfolio strategy across the six markets"
+cost = "One target for six markets. Budgets and reports stay per market"
+
+[[bid_stage.platforms.google_ads.groupings]]
+name = "Performance Max, six markets merged into one campaign"
+channels = ["google_pmax"]
+short = "Performance Max merged into one campaign"
+cost = "One budget and one target for six markets: the split between them is no longer set by hand"
 
 [bid_stage.platforms.microsoft_ads]
 min_conversions = 30          # below this, Target ROAS stops optimising

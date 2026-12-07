@@ -164,8 +164,8 @@ def compute(data: Dataset, config: dict) -> Values:
 
     # Uncertainty: draw every step's base rate and every group's rate from what
     # the data supports, and recompute each value many times. Checked on other
-    # random versions of the data, the 80 % range holds the truth a little
-    # more often than 80 % of the time.
+    # random versions of the data, the 80% range holds the truth a little
+    # more often than 80% of the time.
     step_draws = {}
     for stage, step in steps.items():
         hits = step.base.wins
@@ -187,6 +187,9 @@ def compute(data: Dataset, config: dict) -> Values:
             # The base rate and the group rates come from the same records.
             # Each group draw already carries the uncertainty of the overall
             # level, so the factors are taken against the point estimate.
+            # That uncertainty therefore enters once per dimension, which is
+            # why the ranges hold the truth more often than they promise
+            # (report, section 8). Left wide on purpose: see docs/decisions.md.
             p = steps[stage].calibration * base[i] / point**3
             for dimension, group in zip(DIMENSIONS, key, strict=True):
                 p *= groups[dimension][group][i]

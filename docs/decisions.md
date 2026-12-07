@@ -51,7 +51,7 @@ as a failure for ever either. Losses are recorded fast and wins arrive late,
 so a young group of opportunities shows its losers long before its winners.
 Each lost deal therefore counts as a non-win for exactly as long as its group
 has been watched. Dropping it on the day it is lost inflates the win rate;
-keeping it for the full horizon deflates it (a true 30 % read as 18 % on four
+keeping it for the full horizon deflates it (a true 30% read as 18% on four
 months of history in a test).
 
 **Cross-check.** The report shows the same probability counted by hand on
@@ -67,9 +67,9 @@ much the markets really differ beyond what chance explains, and kept between
 
 **Why.** A small market would otherwise get the most extreme value, which is
 the opposite of what the evidence supports. In the committed run Italy's
-opportunities close at 20.7 % counted directly and Belgium's at 32.5 %,
+opportunities close at 20.7% counted directly and Belgium's at 32.5%,
 where every market was built to close at about the same rate. Blended they
-read 25.0 % and 28.3 %. The Netherlands, the smallest market, happens to sit
+read 25.0% and 28.3%. The Netherlands, the smallest market, happens to sit
 on the average in this run, so blending barely moves it: an opportunity
 there is worth 2,047 euros unblended, 2,030 blended, and 2,042 in truth.
 
@@ -77,18 +77,18 @@ there is worth 2,047 euros unblended, 2,030 blended, and 2,042 in truth.
 method decided that markets do not differ at all; 200 gave the same average
 error on other random versions of the data and better ranges. And blending
 company size as strongly as markets pulled large companies towards the
-average. They win less often and pay the most, so the values came out 5 %
-too high overall and 10 % too high for large companies, measured against
-what leads really closed. With the light pull the gap is under 2 %.
+average. They win less often and pay the most, so the values came out 5%
+too high overall and 10% too high for large companies, measured against
+what leads really closed. With the light pull the gap is under 2%.
 
 ## 5. Ranges, and a rule for when to change a value
 
-**Chosen.** Every value comes with an 80 % range, from 2,000 simulated draws
+**Chosen.** Every value comes with an 80% range, from 2,000 simulated draws
 of every rate. A value already in the platform is replaced only when the new
-one differs by more than 15 % and the old one falls outside the new range.
+one differs by more than 15% and the old one falls outside the new range.
 
 **Why.** Bidding systems relearn after a change in conversion values. A value
-that moves 6 % because of three deals is noise, and sending it costs more than
+that moves 6% because of three deals is noise, and sending it costs more than
 it gains. When the values already in the platform are known, the upload file
 carries the value the rule decided to keep, not the freshly computed one.
 
@@ -101,7 +101,7 @@ the committed run no value would change.
 **Known weakness.** The ranges are cautious: on other random versions of the
 data the true value falls inside them nearly nine times in ten, not eight.
 Wide ranges make the rule slow to change a value. That is the safer direction
-to err in, and it is a real cost: a value that has truly drifted 20 % can
+to err in, and it is a real cost: a value that has truly drifted 20% can
 stay unchanged for a quarter.
 
 ## 6. The channel does not change the value of a lead
@@ -139,19 +139,23 @@ are left out, because only part of them match. Italy has just enough MQLs in
 the CRM to bid on them in Google Ads, and not enough that Google can
 receive.
 
-**Per market and per campaign.** A bid strategy learns from its own
-conversions. The report counts volume per market, which holds only if the
-market's campaigns share one bid strategy, and again campaign by campaign.
-The two disagree: alone, no campaign reaches the bar for MQLs, and most
-small-market campaigns do not reach it for leads. The platform's bar is also
-a minimum to be eligible, not the volume at which bidding is stable.
+**Per campaign, and pooled across markets.** A bid strategy learns from its
+own conversions, so the count that matters is the one of the campaigns
+that share a strategy. The first version counted per market, as if a
+market's campaigns shared one. In Google Ads they cannot: portfolio bid
+strategies are not available for Performance Max, and brand search in a
+shared strategy would pass its conversions off as the result of the rest.
+The report now counts each campaign alone, as the account is built, and
+two groupings it could adopt: generic search in one portfolio across the
+six markets, and Performance Max merged into one campaign. The count per
+market stays as a ceiling. The platform's bar is also a minimum to be
+eligible, not the volume at which bidding is stable.
 
 **Left out.** Giving each stage only the value it adds over the one before,
 which lets several stages count at once without counting a customer twice;
 it gives a small account more signal and is harder to explain and to audit.
-And pooling small markets into one campaign so they reach the bar.
-The report says when a market has too little volume and leaves that decision
-to the person running the account.
+The choice between the groupings is left to the person running the
+account: it trades signal against control of each market's budget.
 
 ## 8. A running alarm for click-ID capture
 
@@ -160,7 +164,7 @@ a running score (CUSUM) that grows when captures fall short of normal. The
 threshold is set by simulation so that a healthy market triggers it about
 once in a hundred runs of this length.
 
-**Why.** A fixed rule such as "alert below 90 %" fires constantly in a market
+**Why.** A fixed rule such as "alert below 90%" fires constantly in a market
 with five leads a week and too late in one with thirty. The running score
 adds up small shortfalls across weeks.
 
@@ -174,7 +178,7 @@ found every time, within one to five weeks. The start was dated to the right
 week 35 times and a week late 5 times. The 200 healthy market histories
 raised one false alarm.
 
-**What it misses.** A 10 % drop in a market with five leads a week takes about
+**What it misses.** A 10% drop in a market with five leads a week takes about
 16 weeks to show. The report prints this table instead of hiding it.
 
 ## 9. Euros are "value the bidder did not receive"

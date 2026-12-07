@@ -41,15 +41,16 @@ def _platform(name: str) -> str:
 
 
 def eur(amount: float) -> str:
-    return f"{amount:,.0f} €"
+    sign = "-" if amount < 0 else ""
+    return f"{sign}€{abs(amount):,.0f}"
 
 
 def signed(share: float) -> str:
-    return f"{100 * share:+.0f} %"
+    return f"{100 * share:+.0f}%"
 
 
 def pct(share: float, digits: int = 0) -> str:
-    return f"{share * 100:.{digits}f} %"
+    return f"{share * 100:.{digits}f}%"
 
 
 def table(header: list[str], rows: list[list]) -> list[str]:
@@ -120,7 +121,10 @@ def build(results: dict, truth: dict | None) -> str:
         "",
     ]
     lead_values = [values.markets[("lead", m)]["value"] for m in markets]
-    lead_cells = [c["value"] for c in values.cells if c["stage"] == "lead"]
+    within = []
+    for market in markets:
+        cells = [c["value"] for c in values.cells if c["stage"] == "lead" and c["market"] == market]
+        within.append(max(cells) / min(cells))
     times = sorted(
         values.markets[("opportunity", m)]["value"] / values.markets[("lead", m)]["value"]
         for m in markets
@@ -137,8 +141,14 @@ def build(results: dict, truth: dict | None) -> str:
         )
         + f"An opportunity is worth {times[0]:.0f} to {times[-1]:.0f} times a lead. What "
         "separates leads is what the form knows: company size and email type move the value "
-        f"of a lead by a factor of up to {max(lead_cells) / min(lead_cells):.0f}, of which "
-        f"{prices[-1] / prices[0]:.1f} is the price of the contract."
+        "of a lead by a factor of "
+        + (
+            f"about {min(within):.0f}"
+            if round(min(within)) == round(max(within))
+            else f"{min(within):.0f} to {max(within):.0f}"
+        )
+        + " inside one market, "
+        f"of which {prices[-1] / prices[0]:.1f} is the price of the contract."
     )
     for c in results["channels"]:
         if c["outside"] and c["ratio"] < 1:
@@ -146,7 +156,9 @@ def build(results: dict, truth: dict | None) -> str:
                 f"- {CHANNEL_NAME.get(c['channel'], c['channel'])} leads close at "
                 f"{c['ratio']:.2f} of what their company size and email predict, outside what "
                 "chance explains. A cost-per-lead target for that channel set from the lead "
-                f"values should be about {pct(c['ratio'])} of them (section 6)."
+                f"values should start at about {pct(c['ratio'])} of them. It rests on "
+                f"{c['won']} won deals, so it is a starting point and not a measurement "
+                "(section 6)."
             )
     for platform, plan in stage_plan.items():
         by_stage: dict[str, list] = {}
@@ -159,17 +171,29 @@ def build(results: dict, truth: dict | None) -> str:
             for stage, found in by_stage.items()
         ]
         line = f"- Stage to optimise towards in {_platform(platform)}: {'; '.join(parts)}."
-        alone = [
-            own["primary"] != plan["markets"][m]["primary"]
+        if platform == "meta_ads":
+            line += (
+                " The rule applied is Meta's for instant forms, the closest one documented; "
+                "Tallybrook's leads come from website forms."
+            )
+        own = [
+            c["primary"]
             for m in markets
             if m in plan["markets"] and len(plan["markets"][m]["campaigns"]) > 1
-            for own in plan["markets"][m]["campaigns"].values()
+            for c in plan["markets"][m]["campaigns"].values()
         ]
-        if plan["rule"]["bids_on_value"] and any(alone):
-            line += (
-                " That holds only where a market's campaigns share one bid strategy: counted "
-                f"campaign by campaign, {sum(alone)} of {len(alone)} fall back a stage "
-                "(section 2)."
+        if plan["rule"]["bids_on_value"] and own:
+            line = (
+                f"- Stage to optimise towards in {_platform(platform)}: as the account is "
+                f"built, each campaign on its own bid strategy, {sum(p is None for p in own)} "
+                f"of {len(own)} campaigns do not reach the minimum volume even on leads, and "
+                "none reaches a deeper stage. Pooling volume would change that: "
+                + "; ".join(
+                    f"{g['short']} reaches {STAGE_NAME[g['primary']]}"
+                    for g in plan["groupings"]
+                    if g["primary"] and g["primary"] != "lead"
+                )
+                + ". Section 2 gives the count and what each grouping costs."
             )
         out.append(line)
     for market, r in alarms.items():
@@ -183,7 +207,8 @@ def build(results: dict, truth: dict | None) -> str:
             line += (
                 f" Since then, {eur(gap['excess_value'])} of MQL value from "
                 f"{' and '.join(_platform(x) for x in euros['platforms'] if x in stage_plan)} "
-                "leads did not reach the bidder."
+                "leads could not be sent back. That is conversion value, not revenue: a "
+                "measure of how much signal is missing."
             )
         for platform, plan in stage_plan.items():
             chosen = plan["markets"].get(market)
@@ -299,8 +324,11 @@ def build(results: dict, truth: dict | None) -> str:
         "platform's click ID. Without it the conversion can still be sent by hashed email "
         "(section 5), but only part of those are matched, so they are left out of the count. "
         "A bid strategy learns from its own conversions, so the volume that counts depends "
-        "on how the campaigns are grouped. The table below counts per market, which holds "
-        "only if a market's campaigns share one bid strategy. The count per campaign follows. "
+        "on how the campaigns are grouped. The table below counts per market: what a "
+        "market's conversions would allow if they all fed one strategy. That is the case "
+        "where a market runs one campaign per platform. In Google Ads it is not, so for "
+        "Google read the column as a ceiling: the count per campaign, and the groupings the "
+        "account could adopt, follow. "
         "What each platform asks for is a minimum to be eligible, not the volume at which "
         "bidding is stable (sources in `docs/platforms.md`):",
         "",
@@ -386,7 +414,6 @@ def build(results: dict, truth: dict | None) -> str:
                         f"{by_stage['lead']['per_period']:.1f}",
                         f"{by_stage['mql']['per_period']:.1f}",
                         STAGE_NAME[own["primary"]] if own["primary"] else "None",
-                        STAGE_NAME[chosen["primary"]] if chosen["primary"] else "None",
                     ]
                 )
         if rows:
@@ -395,29 +422,43 @@ def build(results: dict, truth: dict | None) -> str:
                 f"The same count per campaign, for {_platform(platform)} ({needs} needed):",
                 "",
             ]
-            out += table(
-                [
-                    "Campaign",
-                    "Leads",
-                    "MQLs",
-                    "Bid on, with its own strategy",
-                    "Bid on, sharing one per market",
-                ],
-                rows,
-            )
+            out += table(["Campaign", "Leads", "MQLs", "Bid on, with its own strategy"], rows)
             none = sum(r[3] == "None" for r in rows)
-            if split:
-                out += [
-                    f"Bidding alone, {split} of {len(rows)} campaigns fall back a stage, and "
-                    f"{none} do not reach the minimum even on leads. So the recommendation by "
-                    "market depends on a choice: the deeper stage, and in the small markets "
-                    "any value-based bidding at all, is only available where campaigns share "
-                    "one bid strategy. That has a cost, because brand search, generic search "
-                    "and Performance Max then chase one target. Where they stay apart, the "
-                    "lead is the stage to bid on, with the value of each lead set from what "
-                    "the form knows (section 1).",
-                    "",
-                ]
+            out += [
+                "With each campaign on its own strategy, as the account is built, "
+                f"{len(rows) - none} of {len(rows)} campaigns can bid on the value of a lead, "
+                f"{none} do not reach "
+                "the minimum even on leads, and none reaches a deeper stage. For those "
+                f"{none}, value-based bidding is not available at all: they stay on a "
+                "volume strategy, with the value of each lead still sent for reporting.",
+                "",
+            ]
+        if plan["groupings"]:
+            out += [
+                "Volume can be pooled across markets instead. Two groupings, and what each costs:",
+                "",
+                *table(
+                    ["Grouping", "Campaigns", "Leads", "MQLs", "Demos", "Bid on", "What it costs"],
+                    [
+                        [
+                            g["name"],
+                            str(g["campaigns"]),
+                            *(f"{r['per_period']:.1f}" for r in g["stages"][:3]),
+                            STAGE_NAME[g["primary"]] if g["primary"] else "None",
+                            g["cost"],
+                        ]
+                        for g in plan["groupings"]
+                    ],
+                ),
+                "Portfolio bid strategies are not available for Performance Max, so its "
+                "campaigns can only pool volume by being merged. Brand search is left out of "
+                "both groupings: most of its conversions would arrive without the ad, and in "
+                "a shared strategy they would pass for the result of the rest. With values "
+                "that differ by market, company size and email type, one target across "
+                "markets is workable: the bidder is told what each lead is worth, which is "
+                "what a single target needs.",
+                "",
+            ]
 
     # 3. Tracking
     out += [
@@ -507,6 +548,16 @@ def build(results: dict, truth: dict | None) -> str:
 
     # 4. Euros
     bidders = " and ".join(_platform(x) for x in euros["platforms"] if x in stage_plan)
+    if alarms:
+        out += [
+            "After the form is fixed, the weeks of the fault stay in the bidder's history. "
+            "Where a campaign bids on an uploaded stage, mark them with a data exclusion in "
+            "Google Ads so that Smart Bidding does not learn from weeks in which good clicks "
+            "looked like bad ones. Where it bids on the lead that the tag records, as here, "
+            "the fault did not touch what the bidder learns from: what it cost is depth, the "
+            "stage that could have been used.",
+            "",
+        ]
     out += [
         "## 4. In euros",
         "",
@@ -583,6 +634,12 @@ def build(results: dict, truth: dict | None) -> str:
             else "Each event carries today's value: no file of values already sent was given "
             "(`--sent`), so there is nothing in the platform to protect."
         ),
+        "",
+        "The file covers the stages after the lead. The lead itself is counted by the tag "
+        "on the site, so its value has to be set there: `docs/platforms.md` compares the "
+        "three ways to do it, and lists the steps to switch the conversion a campaign bids "
+        "on. Every event in the file is marked as consented, because the data has no "
+        "consent column. A real pipeline must carry each lead's choice.",
         "",
     ]
     rows = [
@@ -670,7 +727,7 @@ def build(results: dict, truth: dict | None) -> str:
         ]
         if beyond:
             out += [
-                f"Outside its range: {', '.join(beyond)}. With six markets and 80 % ranges, "
+                f"Outside its range: {', '.join(beyond)}. With six markets and 80% ranges, "
                 "one outside is what chance gives. One large contract is enough to do it.",
                 "",
             ]
@@ -725,9 +782,15 @@ def build(results: dict, truth: dict | None) -> str:
         "and email suggest. That gap is not put into the value of the lead: inside one "
         "platform it would scale every conversion alike and change nothing in the bidding, "
         "and the channel recorded in the CRM is the last click, which flatters brand "
-        "search. Where a channel sits clearly outside its range, the ratio is a starting "
-        "point for its ROAS target and its budget. Where it sits inside, the data cannot "
+        "search. Where a channel is clearly outside its range, the ratio is a starting "
+        "point for its ROAS target and its budget. Where it is inside, the data cannot "
         "tell it apart from the rest.",
+        "",
+        "`growth-budget-planner`, the second repo of this set, corrects lead values by "
+        "channel and its ratios are not these. This table is the raw reading: value won "
+        "over value predicted, in one step. The planner measures the gap in two steps and "
+        "pulls the second, which rests on a few dozen deals, towards 1. The two agree on "
+        "direction and differ in size, most where deals are few.",
         "",
     ]
 
@@ -747,7 +810,7 @@ def build(results: dict, truth: dict | None) -> str:
             weeks = p["losses"][loss]["median_weeks"]
             row.append("more than 26" if weeks > 26 else weeks)
         rows.append(row)
-    out += table(["Market", "Leads a week", "10 % drop", "20 % drop", "30 % drop"], rows)
+    out += table(["Market", "Leads a week", "10% drop", "20% drop", "30% drop"], rows)
 
     if truth:
         out += _truth_section(results, truth, markets)
@@ -887,10 +950,32 @@ def _truth_section(results: dict, truth: dict, markets: list[str]) -> list[str]:
                     f"({'better' if product > 1 else 'worse'} by design, read here as "
                     f"{c['ratio']:.2f})"
                 )
+    planted = {}
+    for c in results["channels"]:
+        product = 1.0
+        for factor in channel_truth.get(c["channel"], {}).values():
+            product *= factor
+        planted[c["channel"]] = product
+    average = sum(planted[c["channel"]] * c["leads"] for c in results["channels"]) / sum(
+        c["leads"] for c in results["channels"]
+    )
+    channel_rows = [
+        [
+            CHANNEL_NAME.get(c["channel"], c["channel"]),
+            f"{planted[c['channel']] / average:.2f}",
+            f"{c['ratio']:.2f}",
+            str(c["won"]),
+            "Outside chance" if c["outside"] else "Within chance",
+        ]
+        for c in results["channels"]
+    ]
     out += [
         f"The true value lies inside the reported range in {inside} of {len(markets) * 4} "
         "cases. The ranges are cautious: on other random versions of this data they hold "
-        "the truth nearer nine times in ten than the eight they promise.",
+        "the truth nearer nine times in ten than the eight they promise. The cause is "
+        "known: the uncertainty of the overall rate enters once for each of the three "
+        "things a value depends on (market, company size, email type). It is left that "
+        "way, because a range that is too wide only makes the change rule slower.",
         "",
         "That is the average of each market. The same check cell by cell (market, stage, "
         "company size and email type), which is what the bidder would receive:",
@@ -904,6 +989,16 @@ def _truth_section(results: dict, truth: dict, markets: list[str]) -> list[str]:
         "come mostly from the channel that closes worst, which the values do not look at. "
         "The direction is right (a free-email lead is worth well under half a business one) "
         "and the size is not: the true gap is wider than the one reported.",
+        "",
+        "How each channel's leads close, against the average lead (section 6). Planted is "
+        "the product of the channel's planted effects on each step of the funnel:",
+        "",
+        *table(["Channel", "Planted", "Read", "Won deals", "Reading"], channel_rows),
+        "The one channel read as outside chance is the one planted furthest below the "
+        "average, and its figure is close to the planted one. That agreement is partly "
+        "luck: the read mixes the channel's own effect with the overvaluation of free-email "
+        "leads above, of which that channel brings the most, and this data cannot separate "
+        "the two. The other planted differences are too small for the deals available.",
         "",
         "What it does not get right:",
         "",

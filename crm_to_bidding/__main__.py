@@ -39,6 +39,7 @@ def run(data_dir: Path, as_of: date | None, config: dict, sent: Path | None = No
     for r in changes["rows"]:
         if not sent:
             r["send"] = r["value"]
+            r["action"] = "first send"
     to_send = {
         (r["stage"], r["market"], r["tier"], r["email_type"]): r["send"] for r in changes["rows"]
     }

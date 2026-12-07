@@ -4,44 +4,44 @@ Data up to 2026-06-30: 7,925 leads and 169 won deals. Values are expected annual
 
 ## In short
 
-- A lead is worth 140 € to 193 € by market, but the ranges of all the markets overlap: the data cannot tell them apart. An opportunity is worth 11 to 13 times a lead. What separates leads is what the form knows: company size and email type move the value of a lead by a factor of up to 13, of which 7.5 is the price of the contract.
-- Meta leads close at 0.50 of what their company size and email predict, outside what chance explains. A cost-per-lead target for that channel set from the lead values should be about 50 % of them (section 6).
-- Stage to optimise towards in Google Ads: MQL in DE, FR; Lead in IT, ES, BE, NL. That holds only where a market's campaigns share one bid strategy: counted campaign by campaign, 17 of 18 fall back a stage (section 2).
+- A lead is worth €140 to €193 by market, but the ranges of all the markets overlap: the data cannot tell them apart. An opportunity is worth 11 to 13 times a lead. What separates leads is what the form knows: company size and email type move the value of a lead by a factor of about 10 inside one market, of which 7.5 is the price of the contract.
+- Meta leads close at 0.50 of what their company size and email predict, outside what chance explains. A cost-per-lead target for that channel set from the lead values should start at about 50% of them. It rests on 17 won deals, so it is a starting point and not a measurement (section 6).
+- Stage to optimise towards in Google Ads: as the account is built, each campaign on its own bid strategy, 12 of 18 campaigns do not reach the minimum volume even on leads, and none reaches a deeper stage. Pooling volume would change that: generic search in one portfolio strategy across the six markets reaches Demo; Performance Max merged into one campaign reaches MQL. Section 2 gives the count and what each grouping costs.
 - Stage to optimise towards in Microsoft Ads: too little volume in DE.
-- Stage to optimise towards in Meta: Lead in DE, FR, IT, ES, BE, NL.
+- Stage to optimise towards in Meta: Lead in DE, FR, IT, ES, BE, NL. The rule applied is Meta's for instant forms, the closest one documented; Tallybrook's leads come from website forms.
 - Stage to optimise towards in LinkedIn: MQL in DE; Lead in FR; too little volume in IT, ES, BE, NL.
-- IT lost click IDs from the week of 2025-11-03: 30 % of its leads arrive without one, against 4 % normally. Since then, 12,266 € of MQL value from Google Ads and Microsoft Ads leads did not reach the bidder. With every conversion tracked, IT would just reach the volume to optimise towards MQL in Google Ads.
+- IT lost click IDs from the week of 2025-11-03: 30% of its leads arrive without one, against 4% normally. Since then, €12,266 of MQL value from Google Ads and Microsoft Ads leads could not be sent back. That is conversion value, not revenue: a measure of how much signal is missing. With every conversion tracked, IT would just reach the volume to optimise towards MQL in Google Ads.
 - Meta reports 2,648 leads; the CRM holds 2,037. 712 of the reported ones are credited to ads that were seen and not clicked.
 
 ## 1. What each funnel stage is worth
 
-Value = probability of becoming a customer from that stage × value of the contract. The range is where the value lies with 80 % probability.
+Value = probability of becoming a customer from that stage × value of the contract. The range is where the value lies with 80% probability.
 
 | Market | Lead | MQL | Demo | Opportunity |
 |---|---|---|---|---|
-| DE | 182 € (144 € to 226 €) | 423 € (337 € to 521 €) | 1,174 € (951 € to 1,424 €) | 1,921 € (1,575 € to 2,281 €) |
-| FR | 171 € (135 € to 212 €) | 432 € (341 € to 535 €) | 1,180 € (948 € to 1,443 €) | 1,970 € (1,588 € to 2,364 €) |
-| IT | 140 € (107 € to 176 €) | 382 € (292 € to 478 €) | 1,074 € (842 € to 1,309 €) | 1,763 € (1,413 € to 2,124 €) |
-| ES | 169 € (130 € to 209 €) | 449 € (348 € to 557 €) | 1,263 € (1,003 € to 1,531 €) | 1,949 € (1,568 € to 2,333 €) |
-| BE | 193 € (151 € to 240 €) | 456 € (356 € to 566 €) | 1,300 € (1,025 € to 1,590 €) | 2,193 € (1,764 € to 2,664 €) |
-| NL | 171 € (130 € to 218 €) | 440 € (338 € to 560 €) | 1,156 € (906 € to 1,430 €) | 2,030 € (1,614 € to 2,471 €) |
+| DE | €182 (€144 to €226) | €423 (€337 to €521) | €1,174 (€951 to €1,424) | €1,921 (€1,575 to €2,281) |
+| FR | €171 (€135 to €212) | €432 (€341 to €535) | €1,180 (€948 to €1,443) | €1,970 (€1,588 to €2,364) |
+| IT | €140 (€107 to €176) | €382 (€292 to €478) | €1,074 (€842 to €1,309) | €1,763 (€1,413 to €2,124) |
+| ES | €169 (€130 to €209) | €449 (€348 to €557) | €1,263 (€1,003 to €1,531) | €1,949 (€1,568 to €2,333) |
+| BE | €193 (€151 to €240) | €456 (€356 to €566) | €1,300 (€1,025 to €1,590) | €2,193 (€1,764 to €2,664) |
+| NL | €171 (€130 to €218) | €440 (€338 to €560) | €1,156 (€906 to €1,430) | €2,030 (€1,614 to €2,471) |
 
 The same stage is not worth the same for every lead. Value of a lead in DE, by what the form already knows:
 
 | Company size | Business email | Free email |
 |---|---|---|
-| 20-49 employees | 90 € | 37 € |
-| 50-199 employees | 159 € | 65 € |
-| 200-500 employees | 355 € | 146 € |
+| 20-49 employees | €90 | €37 |
+| 50-199 employees | €159 | €65 |
+| 200-500 employees | €355 | €146 |
 
 Recent leads have not had time to close. They count as undecided, not as failures. As a cross-check, the same probability counted by hand on records at least 90 days old:
 
 | Stage | Becomes a customer (model) | Old records only | Old records used |
 |---|---|---|---|
-| Lead | 2.34 % | 2.30 % | 6,695 of 7,925 |
-| MQL | 5.84 % | 5.71 % | 2,663 of 3,159 |
-| Demo | 16.23 % | 15.84 % | 922 of 1,115 |
-| Opportunity | 26.79 % | 26.63 % | 537 of 658 |
+| Lead | 2.34% | 2.30% | 6,695 of 7,925 |
+| MQL | 5.84% | 5.71% | 2,663 of 3,159 |
+| Demo | 16.23% | 15.84% | 922 of 1,115 |
+| Opportunity | 26.79% | 26.63% | 537 of 658 |
 
 Small markets are blended with the average, more strongly the less data they have. Share of opportunities that become customers:
 
@@ -49,30 +49,30 @@ Small markets are blended with the average, more strongly the less data they hav
 
 | Market | Opportunities | Counted directly | After blending |
 |---|---|---|---|
-| DE | 211 | 26.8 % | 26.8 % |
-| FR | 154 | 26.8 % | 26.8 % |
-| IT | 87 | 20.7 % | 25.0 % |
-| ES | 98 | 27.6 % | 27.0 % |
-| BE | 73 | 32.5 % | 28.3 % |
-| NL | 35 | 27.0 % | 26.8 % |
+| DE | 211 | 26.8% | 26.8% |
+| FR | 154 | 26.8% | 26.8% |
+| IT | 87 | 20.7% | 25.0% |
+| ES | 98 | 27.6% | 27.0% |
+| BE | 73 | 32.5% | 28.3% |
+| NL | 35 | 27.0% | 26.8% |
 
 Each market is blended with the equivalent of 200 average opportunities. How much that choice matters for NL, the smallest market, with half and double that number:
 
 | Blending strength | Value of an opportunity in NL |
 |---|---|
-| Half | 2,032 € |
-| As used | 2,030 € |
-| Double | 2,027 € |
+| Half | €2,032 |
+| As used | €2,030 |
+| Double | €2,027 |
 
 ## 2. Which stage to optimise towards
 
-One stage per platform and market: the deepest that still meets what the platform asks for. The others are uploaded for observation only, so a customer is never counted twice. A stage after the lead counts only when the lead carries the platform's click ID. Without it the conversion can still be sent by hashed email (section 5), but only part of those are matched, so they are left out of the count. A bid strategy learns from its own conversions, so the volume that counts depends on how the campaigns are grouped. The table below counts per market, which holds only if a market's campaigns share one bid strategy. The count per campaign follows. What each platform asks for is a minimum to be eligible, not the volume at which bidding is stable (sources in `docs/platforms.md`):
+One stage per platform and market: the deepest that still meets what the platform asks for. The others are uploaded for observation only, so a customer is never counted twice. A stage after the lead counts only when the lead carries the platform's click ID. Without it the conversion can still be sent by hashed email (section 5), but only part of those are matched, so they are left out of the count. A bid strategy learns from its own conversions, so the volume that counts depends on how the campaigns are grouped. The table below counts per market: what a market's conversions would allow if they all fed one strategy. That is the case where a market runs one campaign per platform. In Google Ads it is not, so for Google read the column as a ceiling: the count per campaign, and the groupings the account could adopt, follow. What each platform asks for is a minimum to be eligible, not the volume at which bidding is stable (sources in `docs/platforms.md`):
 
 | Platform | Needs | Uses the value |
 |---|---|---|
 | Google Ads | 15 conversions in 30 days | Yes, to bid |
 | Microsoft Ads | 30 conversions in 30 days | Yes, to bid |
-| Meta | stage reached within 28 days of the lead, 200 leads a month in the account, reached by 1 % to 40 % of leads | Not documented for CRM stages |
+| Meta | stage reached within 28 days of the lead, 200 leads a month in the account, reached by 1% to 40% of leads | Not documented for CRM stages |
 | LinkedIn | 5 conversions in 14 days, stage reached within 30 days of the lead | No, for reporting only |
 
 | Market | Google Ads | Microsoft Ads | Meta | LinkedIn |
@@ -101,28 +101,37 @@ Detail for Google Ads, conversions it can receive per 30 days, over the last 90 
 
 The same count per campaign, for Google Ads (15 in 30 days needed):
 
-| Campaign | Leads | MQLs | Bid on, with its own strategy | Bid on, sharing one per market |
-|---|---|---|---|---|
-| `de_google_pmax` | 26.3 | 8.7 | Lead | MQL |
-| `de_google_search_brand` | 17.0 | 9.0 | Lead | MQL |
-| `de_google_search_generic` | 30.7 | 13.7 | Lead | MQL |
-| `fr_google_pmax` | 14.7 | 5.0 | None | MQL |
-| `fr_google_search_brand` | 21.0 | 13.3 | Lead | MQL |
-| `fr_google_search_generic` | 30.7 | 11.7 | Lead | MQL |
-| `it_google_pmax` | 6.0 | 1.0 | None | Lead |
-| `it_google_search_brand` | 5.0 | 2.7 | None | Lead |
-| `it_google_search_generic` | 18.7 | 6.0 | Lead | Lead |
-| `es_google_pmax` | 14.7 | 3.3 | None | Lead |
-| `es_google_search_brand` | 8.0 | 4.0 | None | Lead |
-| `es_google_search_generic` | 12.0 | 3.3 | None | Lead |
-| `be_google_pmax` | 8.3 | 2.0 | None | Lead |
-| `be_google_search_brand` | 7.3 | 3.7 | None | Lead |
-| `be_google_search_generic` | 11.3 | 5.3 | None | Lead |
-| `nl_google_pmax` | 5.7 | 0.7 | None | Lead |
-| `nl_google_search_brand` | 3.0 | 1.3 | None | Lead |
-| `nl_google_search_generic` | 8.0 | 2.0 | None | Lead |
+| Campaign | Leads | MQLs | Bid on, with its own strategy |
+|---|---|---|---|
+| `de_google_pmax` | 26.3 | 8.7 | Lead |
+| `de_google_search_brand` | 17.0 | 9.0 | Lead |
+| `de_google_search_generic` | 30.7 | 13.7 | Lead |
+| `fr_google_pmax` | 14.7 | 5.0 | None |
+| `fr_google_search_brand` | 21.0 | 13.3 | Lead |
+| `fr_google_search_generic` | 30.7 | 11.7 | Lead |
+| `it_google_pmax` | 6.0 | 1.0 | None |
+| `it_google_search_brand` | 5.0 | 2.7 | None |
+| `it_google_search_generic` | 18.7 | 6.0 | Lead |
+| `es_google_pmax` | 14.7 | 3.3 | None |
+| `es_google_search_brand` | 8.0 | 4.0 | None |
+| `es_google_search_generic` | 12.0 | 3.3 | None |
+| `be_google_pmax` | 8.3 | 2.0 | None |
+| `be_google_search_brand` | 7.3 | 3.7 | None |
+| `be_google_search_generic` | 11.3 | 5.3 | None |
+| `nl_google_pmax` | 5.7 | 0.7 | None |
+| `nl_google_search_brand` | 3.0 | 1.3 | None |
+| `nl_google_search_generic` | 8.0 | 2.0 | None |
 
-Bidding alone, 17 of 18 campaigns fall back a stage, and 12 do not reach the minimum even on leads. So the recommendation by market depends on a choice: the deeper stage, and in the small markets any value-based bidding at all, is only available where campaigns share one bid strategy. That has a cost, because brand search, generic search and Performance Max then chase one target. Where they stay apart, the lead is the stage to bid on, with the value of each lead set from what the form knows (section 1).
+With each campaign on its own strategy, as the account is built, 6 of 18 campaigns can bid on the value of a lead, 12 do not reach the minimum even on leads, and none reaches a deeper stage. For those 12, value-based bidding is not available at all: they stay on a volume strategy, with the value of each lead still sent for reporting.
+
+Volume can be pooled across markets instead. Two groupings, and what each costs:
+
+| Grouping | Campaigns | Leads | MQLs | Demos | Bid on | What it costs |
+|---|---|---|---|---|---|---|
+| Generic search, six markets in one portfolio bid strategy | 6 | 111.3 | 42.0 | 18.7 | Demo | One target for six markets. Budgets and reports stay per market |
+| Performance Max, six markets merged into one campaign | 6 | 75.7 | 20.7 | 7.3 | MQL | One budget and one target for six markets: the split between them is no longer set by hand |
+
+Portfolio bid strategies are not available for Performance Max, so its campaigns can only pool volume by being merged. Brand search is left out of both groupings: most of its conversions would arrive without the ad, and in a shared strategy they would pass for the result of the rest. With values that differ by market, company size and email type, one target across markets is workable: the bidder is told what each lead is worth, which is what a single target needs.
 
 Detail for Microsoft Ads, conversions it can receive per 30 days, over the last 90 days:
 
@@ -140,12 +149,12 @@ Without a click ID, the stages after the lead cannot be sent back to the platfor
 
 | Market | Leads without click ID, normally | Alarm | Drop started | Without click ID since | Leads affected |
 |---|---|---|---|---|---|
-| DE | 3.3 % | No |  |  |  |
-| FR | 4.7 % | No |  |  |  |
-| IT | 3.7 % | Yes, week of 2025-11-10 | Week of 2025-11-03 | 30.0 % (27.5 % to 32.5 %) | 166 of 554 |
-| ES | 2.7 % | No |  |  |  |
-| BE | 3.3 % | No |  |  |  |
-| NL | 3.0 % | No |  |  |  |
+| DE | 3.3% | No |  |  |  |
+| FR | 4.7% | No |  |  |  |
+| IT | 3.7% | Yes, week of 2025-11-10 | Week of 2025-11-03 | 30.0% (27.5% to 32.5%) | 166 of 554 |
+| ES | 2.7% | No |  |  |  |
+| BE | 3.3% | No |  |  |  |
+| NL | 3.0% | No |  |  |  |
 
 ### Platform tag against the CRM
 
@@ -158,6 +167,8 @@ Without a click ID, the stages after the lead cannot be sent back to the platfor
 
 A ratio between 0.85 and 1.05 is normal: the tag misses some leads to consent choices and blockers. Above that, the platform is claiming conversions the CRM cannot confirm.
 
+After the form is fixed, the weeks of the fault stay in the bidder's history. Where a campaign bids on an uploaded stage, mark them with a data exclusion in Google Ads so that Smart Bidding does not learn from weeks in which good clicks looked like bad ones. Where it bids on the lead that the tag records, as here, the fault did not touch what the bidder learns from: what it cost is depth, the stage that could have been used.
+
 ## 4. In euros
 
 These figures are conversion value, not revenue. The leads exist and may still close. What is at stake is how well the bidding system can tell good traffic from bad. Only leads from Google Ads and Microsoft Ads count here: the other platforms do not bid on the value.
@@ -166,12 +177,12 @@ These figures are conversion value, not revenue. The leads exist and may still c
 
 | Stage | Conversions in CRM | Without click ID | Their value | Beyond the normal loss | Can still be sent by hashed email |
 |---|---|---|---|---|---|
-| MQL | 135 | 39 | 14,084 € | 12,266 € | 4,395 € |
-| Demo | 46 | 16 | 17,206 € | 15,361 € | 3,259 € |
-| Opportunity | 28 | 8 | 13,270 € | 11,537 € | 783 € |
-| Won | 3 | 2 | 20,400 € | 19,259 € | 0 € |
+| MQL | 135 | 39 | €14,084 | €12,266 | €4,395 |
+| Demo | 46 | 16 | €17,206 | €15,361 | €3,259 |
+| Opportunity | 28 | 8 | €13,270 | €11,537 | €783 |
+| Won | 3 | 2 | €20,400 | €19,259 | €0 |
 
-The rows are the same customers at different stages, so they must not be added up. A conversion without a click ID can be sent with the hashed email only within 63 days of the click, so most of the gap is already out of reach; of what is left, only the part Google can match arrives (assumed 50 %). The fix is to capture the click ID again, not to recover the past.
+The rows are the same customers at different stages, so they must not be added up. A conversion without a click ID can be sent with the hashed email only within 63 days of the click, so most of the gap is already out of reach; of what is left, only the part Google can match arrives (assumed 50%). The fix is to capture the click ID again, not to recover the past.
 
 **Meta: conversions the CRM cannot confirm.** 712 lead conversions are credited to ads that were seen and not clicked. No euro figure is put on them: the platform does not bid on the value, and in a real account most of those people are in the CRM already, under the channel of their last click. This does not say those ads had no effect. It says these conversions are not extra leads, and that the platform's count should be compared on clicks only.
 
@@ -179,34 +190,36 @@ The rows are the same customers at different stages, so they must not be added u
 
 `google_upload_requests.json` holds 4 requests for the Data Manager API with the last 7 days of conversions, one request per conversion action. Nothing is sent: `validateOnly` is set and the file is checked locally. Each event carries today's value: no file of values already sent was given (`--sent`), so there is nothing in the platform to protect.
 
+The file covers the stages after the lead. The lead itself is counted by the tag on the site, so its value has to be set there: `docs/platforms.md` compares the three ways to do it, and lists the steps to switch the conversion a campaign bids on. Every event in the file is marked as consented, because the data has no consent column. A real pipeline must carry each lead's choice.
+
 | Conversion action | Events | Value | Sent with hashed email only |
 |---|---|---|---|
-| MQL | 24 | 10,261 € | 2 |
-| Demo | 11 | 13,420 € | 1 |
-| Opportunity | 7 | 10,836 € | 0 |
-| Won | 1 | 18,000 € | 0 |
+| MQL | 24 | €10,261 | 2 |
+| Demo | 11 | €13,420 | 1 |
+| Opportunity | 7 | €10,836 | 0 |
+| Won | 1 | €18,000 | 0 |
 
 The other platforms take the same values from `values.csv`. Tool, identifiers, format and time limits for Meta, Microsoft Ads and LinkedIn are in `docs/platforms.md`.
 
 ## 6. Compared with three months ago
 
-A value already in the platform is replaced only if it moved more than 15 % and the old value falls outside the new range. Against the values recomputed 91 days earlier, as a simulation of the rule (in real use, pass the last `values.csv` with `--sent`): 0 of 139 values change, 139 stay and 0 had no value before.
+A value already in the platform is replaced only if it moved more than 15% and the old value falls outside the new range. Against the values recomputed 91 days earlier, as a simulation of the rule (in real use, pass the last `values.csv` with `--sent`): 0 of 139 values change, 139 stay and 0 had no value before.
 
-The largest move is 38 % (MQL, NL, large company, free email), with the old value still inside the new range, so it stays.
+The largest move is 38% (MQL, NL, large company, free email), with the old value still inside the new range, so it stays.
 
 Backtest. The values computed then, applied to the 1,443 leads created between 2025-12-31 and 2026-03-31, against what those leads have brought since. The range is what chance alone gives when the values are right:
 
 | Market | Leads | Predicted | Range from chance | Actual |
 |---|---|---|---|---|
-| BE | 170 | 29,574 € | 6,678 € to 52,470 € | 21,600 € |
-| DE | 444 | 74,022 € | 38,110 € to 109,934 € | 81,600 € |
-| ES | 229 | 34,087 € | 8,612 € to 59,561 € | 79,200 € |
-| FR | 305 | 43,684 € | 16,125 € to 71,242 € | 50,400 € |
-| IT | 237 | 30,089 € | 6,185 € to 53,994 € | 22,800 € |
-| NL | 58 | 9,987 € | 0 € to 24,419 € | 20,400 € |
-| All | 1,443 | 221,443 € | 158,181 € to 284,705 € | 276,000 € |
+| BE | 170 | €29,574 | €6,678 to €52,470 | €21,600 |
+| DE | 444 | €74,022 | €38,110 to €109,934 | €81,600 |
+| ES | 229 | €34,087 | €8,612 to €59,561 | €79,200 |
+| FR | 305 | €43,684 | €16,125 to €71,242 | €50,400 |
+| IT | 237 | €30,089 | €6,185 to €53,994 | €22,800 |
+| NL | 58 | €9,987 | €0 to €24,419 | €20,400 |
+| All | 1,443 | €221,443 | €158,181 to €284,705 | €276,000 |
 
-Outside its range: ES. With six markets and 80 % ranges, one outside is what chance gives. One large contract is enough to do it.
+Outside its range: ES. With six markets and 80% ranges, one outside is what chance gives. One large contract is enough to do it.
 
 A few dozen deals decide these totals, so the ranges are wide. The test is partly generous: the early steps of these same leads were already in the data the values were computed from.
 
@@ -216,22 +229,24 @@ The values do not look at where a lead came from: the same company is worth the 
 
 | Platform | Channel | Leads | Won | Predicted | Actual | Actual / predicted | Range from chance | Reading |
 |---|---|---|---|---|---|---|---|---|
-| Google Ads | Performance Max | 1,218 | 23 | 207,883 € | 200,400 € | 0.96 | 143,896 € to 271,871 € | As expected |
-| Google Ads | Search, brand | 810 | 23 | 145,393 € | 165,600 € | 1.14 | 92,428 € to 198,358 € | As expected |
-| Google Ads | Search, generic | 1,871 | 55 | 331,450 € | 344,400 € | 1.04 | 251,442 € to 411,457 € | As expected |
-| LinkedIn | LinkedIn | 847 | 25 | 157,551 € | 162,000 € | 1.03 | 102,422 € to 212,681 € | As expected |
-| LinkedIn | LinkedIn retargeting | 56 | 2 | 11,493 € | 4,800 € | 0.42 | 0 € to 27,412 € | As expected |
-| Meta | Meta | 1,515 | 17 | 229,818 € | 115,200 € | 0.50 | 163,622 € to 296,015 € | Below |
-| Meta | Meta retargeting | 238 | 6 | 37,355 € | 40,800 € | 1.09 | 11,574 € to 63,137 € | As expected |
-| Microsoft Ads | Search | 140 | 3 | 28,093 € | 38,400 € | 1.37 | 4,291 € to 51,896 € | As expected |
+| Google Ads | Performance Max | 1,218 | 23 | €207,883 | €200,400 | 0.96 | €143,896 to €271,871 | As expected |
+| Google Ads | Search, brand | 810 | 23 | €145,393 | €165,600 | 1.14 | €92,428 to €198,358 | As expected |
+| Google Ads | Search, generic | 1,871 | 55 | €331,450 | €344,400 | 1.04 | €251,442 to €411,457 | As expected |
+| LinkedIn | LinkedIn | 847 | 25 | €157,551 | €162,000 | 1.03 | €102,422 to €212,681 | As expected |
+| LinkedIn | LinkedIn retargeting | 56 | 2 | €11,493 | €4,800 | 0.42 | €0 to €27,412 | As expected |
+| Meta | Meta | 1,515 | 17 | €229,818 | €115,200 | 0.50 | €163,622 to €296,015 | Below |
+| Meta | Meta retargeting | 238 | 6 | €37,355 | €40,800 | 1.09 | €11,574 to €63,137 | As expected |
+| Microsoft Ads | Search | 140 | 3 | €28,093 | €38,400 | 1.37 | €4,291 to €51,896 | As expected |
 
-A channel below its range brings leads that close worse than their company size and email suggest. That gap is not put into the value of the lead: inside one platform it would scale every conversion alike and change nothing in the bidding, and the channel recorded in the CRM is the last click, which flatters brand search. Where a channel sits clearly outside its range, the ratio is a starting point for its ROAS target and its budget. Where it sits inside, the data cannot tell it apart from the rest.
+A channel below its range brings leads that close worse than their company size and email suggest. That gap is not put into the value of the lead: inside one platform it would scale every conversion alike and change nothing in the bidding, and the channel recorded in the CRM is the last click, which flatters brand search. Where a channel is clearly outside its range, the ratio is a starting point for its ROAS target and its budget. Where it is inside, the data cannot tell it apart from the rest.
+
+`growth-budget-planner`, the second repo of this set, corrects lead values by channel and its ratios are not these. This table is the raw reading: value won over value predicted, in one step. The planner measures the gap in two steps and pulls the second, which rests on a few dozen deals, towards 1. The two agree on direction and differ in size, most where deals are few.
 
 ## 7. What the alarm would miss
 
 Weeks until the alarm fires after a drop in click-ID capture, by simulation. Small markets have few leads a week, so a small drop takes long to stand out from chance.
 
-| Market | Leads a week | 10 % drop | 20 % drop | 30 % drop |
+| Market | Leads a week | 10% drop | 20% drop | 30% drop |
 |---|---|---|---|---|
 | DE | 30 | 4 | 2 | 1 |
 | FR | 24 | 5 | 2 | 2 |
@@ -246,8 +261,8 @@ The data is synthetic and its problems were planted on purpose (see `docs/tallyb
 
 | Planted problem | Truth | Found |
 |---|---|---|
-| Italy loses click IDs | From 2025-11-03, 166 of 554 leads (30 %) | From the week of 2025-11-03, 166 of 554 leads (30 %), alarm after 2 weeks |
-| The Netherlands is tiny | 9 won deals; an opportunity is truly worth 2,042 € | 2,030 € (1,614 € to 2,471 €). Without blending it would be 2,047 € |
+| Italy loses click IDs | From 2025-11-03, 166 of 554 leads (30%) | From the week of 2025-11-03, 166 of 554 leads (30%), alarm after 2 weeks |
+| The Netherlands is tiny | 9 won deals; an opportunity is truly worth €2,042 | €2,030 (€1,614 to €2,471). Without blending it would be €2,047 |
 | Meta counts views | Reports 1.30 leads per CRM lead, 712 of them seen and not clicked | Flagged at 1.30; 712 seen and not clicked |
 
 Controls. Click-ID alarm in the 5 markets with no planted fault: 0 alarms. Tag check on the 13 platform and market pairs outside Meta: 0 flagged.
@@ -256,23 +271,38 @@ Value found / true value:
 
 | Market | Lead | MQL | Demo | Opportunity |
 |---|---|---|---|---|
-| DE | 182 € / 183 € | 423 € / 442 € | 1,174 € / 1,233 € | 1,921 € / 2,041 € |
-| FR | 171 € / 173 € | 432 € / 434 € | 1,180 € / 1,221 € | 1,970 € / 2,027 € |
-| IT | 140 € / 147 € | 382 € / 396 € | 1,074 € / 1,194 € | 1,763 € / 1,992 € |
-| ES | 169 € / 171 € | 449 € / 448 € | 1,263 € / 1,211 € | 1,949 € / 2,014 € |
-| BE | 193 € / 176 € | 456 € / 439 € | 1,300 € / 1,228 € | 2,193 € / 2,035 € |
-| NL | 171 € / 179 € | 440 € / 441 € | 1,156 € / 1,234 € | 2,030 € / 2,042 € |
+| DE | €182 / €183 | €423 / €442 | €1,174 / €1,233 | €1,921 / €2,041 |
+| FR | €171 / €173 | €432 / €434 | €1,180 / €1,221 | €1,970 / €2,027 |
+| IT | €140 / €147 | €382 / €396 | €1,074 / €1,194 | €1,763 / €1,992 |
+| ES | €169 / €171 | €449 / €448 | €1,263 / €1,211 | €1,949 / €2,014 |
+| BE | €193 / €176 | €456 / €439 | €1,300 / €1,228 | €2,193 / €2,035 |
+| NL | €171 / €179 | €440 / €441 | €1,156 / €1,234 | €2,030 / €2,042 |
 
-The true value lies inside the reported range in 24 of 24 cases. The ranges are cautious: on other random versions of this data they hold the truth nearer nine times in ten than the eight they promise.
+The true value lies inside the reported range in 24 of 24 cases. The ranges are cautious: on other random versions of this data they hold the truth nearer nine times in ten than the eight they promise. The cause is known: the uncertainty of the overall rate enters once for each of the three things a value depends on (market, company size, email type). It is left that way, because a range that is too wide only makes the change rule slower.
 
 That is the average of each market. The same check cell by cell (market, stage, company size and email type), which is what the bidder would receive:
 
 | Cells | Number | Average error | From, to | Truth inside the range |
 |---|---|---|---|---|
-| Business email | 72 | +3 % | -18 % to +36 % | 71 of 72 |
-| Free email | 67 | +56 % | +26 % to +104 % | 33 of 67 |
+| Business email | 72 | +3% | -18% to +36% | 71 of 72 |
+| Free email | 67 | +56% | +26% to +104% | 33 of 67 |
 
 Business-email values hold. Free-email values do not: only 12 free-email leads have ever won, the estimate is pulled towards the average, and their leads come mostly from the channel that closes worst, which the values do not look at. The direction is right (a free-email lead is worth well under half a business one) and the size is not: the true gap is wider than the one reported.
+
+How each channel's leads close, against the average lead (section 6). Planted is the product of the channel's planted effects on each step of the funnel:
+
+| Channel | Planted | Read | Won deals | Reading |
+|---|---|---|---|---|
+| Performance Max | 0.76 | 0.96 | 23 | Within chance |
+| Search, brand | 1.85 | 1.14 | 23 | Within chance |
+| Search, generic | 1.09 | 1.04 | 55 | Within chance |
+| LinkedIn | 1.14 | 1.03 | 25 | Within chance |
+| LinkedIn retargeting | 1.31 | 0.42 | 2 | Within chance |
+| Meta | 0.50 | 0.50 | 17 | Outside chance |
+| Meta retargeting | 1.25 | 1.09 | 6 | Within chance |
+| Search | 0.99 | 1.37 | 3 | Within chance |
+
+The one channel read as outside chance is the one planted furthest below the average, and its figure is close to the planted one. That agreement is partly luck: the read mixes the channel's own effect with the overvaluation of free-email leads above, of which that channel brings the most, and this data cannot separate the two. The other planted differences are too small for the deals available.
 
 What it does not get right:
 

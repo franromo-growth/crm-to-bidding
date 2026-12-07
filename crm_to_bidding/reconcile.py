@@ -26,7 +26,7 @@ from .values import Values
 
 
 def wilson(successes: int, n: int, z: float = 1.2816) -> tuple[float, float]:
-    """Range for a proportion that behaves well with small counts (80 % by default)."""
+    """Range for a proportion that behaves well with small counts (80% by default)."""
     if n == 0:
         return 0.0, 1.0
     p = successes / n
