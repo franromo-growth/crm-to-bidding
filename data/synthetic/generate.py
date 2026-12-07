@@ -249,7 +249,10 @@ CPC_SPIKE = dict(
 
 # Meta ads. The number of ads follows the budget of each market. Three kinds
 # of ad are planted where there is the volume to judge them:
-#   false winner  cheap leads, most of them on free email, which rarely qualify
+#   false winner  an offer ad: leads at little more than half the usual cost,
+#                 most of them on free email, and on any email they qualify
+#                 half as often. Sized so that a qualified lead costs about
+#                 1.7 times what it costs on the other ads of the campaign.
 #   fatigued      a long-running ad whose leads fade over its last weeks
 #   too new       launched in the last three weeks of the period
 META_ADS_PER_MARKET = {"DE": 12, "FR": 10, "ES": 6, "IT": 6, "BE": 4, "NL": 2}
@@ -261,6 +264,7 @@ FALSE_WINNER = dict(
     weight=2.0,
     leads_per_euro=1.8,
     free_email_share=0.75,
+    mql_factor=0.5,
 )
 FATIGUED = dict(
     markets=("DE", "FR", "IT"),
@@ -648,8 +652,39 @@ BRAND_CAREERS = dict(
     de="karriere", fr="recrutement", es="empleo", it="lavora con noi", nl="vacatures"
 )
 
+# The long tail. Most searches are typed a handful of times: a head term with a
+# year, a town, "online". Each variant keeps the intent of its head term, shows
+# in a few weeks only, and some are first typed late in the period.
+TAIL_ANY = {
+    "de": ("2026", "online", "berlin", "münchen", "hamburg"),
+    "fr": ("2026", "en ligne", "paris", "lyon", "lille"),
+    "es": ("2026", "online", "madrid", "barcelona", "valencia"),
+    "it": ("2026", "online", "milano", "roma", "torino"),
+    "nl": ("2026", "online", "amsterdam", "antwerpen", "utrecht"),
+}
+TAIL_BUYER = {
+    "de": ("für kmu", "cloud", "beste", "für startups"),
+    "fr": ("pour pme", "cloud", "meilleur", "pour startup"),
+    "es": ("para pymes", "cloud", "mejor", "para startups"),
+    "it": ("per pmi", "cloud", "migliore", "per startup"),
+    "nl": ("voor mkb", "cloud", "beste", "voor startups"),
+}
+TAIL_OTHER = {
+    "de": ("tipps", "beispiel", "forum"),
+    "fr": ("conseils", "exemple", "forum"),
+    "es": ("consejos", "ejemplo", "foro"),
+    "it": ("consigli", "esempio", "forum"),
+    "nl": ("tips", "voorbeeld", "forum"),
+}
+TAIL_WEIGHT = 0.12  # of its head term, in a week it shows
+TAIL_SHOWS = 0.30  # share of weeks a variant shows in
+TAIL_BORN_LATE = 0.35  # share of variants first typed after the period starts
+
 # 8. Meta ads by day. A fatigued ad loses click-through as well as leads.
 FATIGUE_CTR_DECAY = 0.04  # a week, from the day it starts to fade
+#    Every ad loses some click-through as its audience gets used to it: most
+#    of it in the first months, 12% in all.
+AGE_CTR_LOSS, AGE_CTR_WEEKS = 0.12, 20
 
 # 9. Monthly targets by market, set before the month: the plan's spend, and
 #    the leads it should bring with a little stretch.
@@ -1050,6 +1085,7 @@ def build_meta_ads(seed: int, campaigns: list[dict]) -> list[dict]:
                     angle=rng.choice(META_ANGLES),
                     leads_per_euro=noise(rng, 0.15),
                     free_email_share=FREE_EMAIL_SHARE["meta"],
+                    mql_factor={"free": 1.0, "business": 1.0},
                     **spec,
                 )
             )
@@ -1057,6 +1093,7 @@ def build_meta_ads(seed: int, campaigns: list[dict]) -> list[dict]:
         if ad["kind"] == "false_winner":
             ad["leads_per_euro"] = FALSE_WINNER["leads_per_euro"]
             ad["free_email_share"] = FALSE_WINNER["free_email_share"]
+            ad["mql_factor"] = dict.fromkeys(("free", "business"), FALSE_WINNER["mql_factor"])
     return ads
 
 
@@ -1107,15 +1144,28 @@ def term_catalogue(campaign: dict) -> list[dict]:
             continue
         for category, terms in SEARCH_TERMS[language].items():
             ranks = [1 / (n + 1) ** 0.7 for n in range(len(terms))]
+            buyer = not TERM_CATEGORIES[category]["waste"]
+            words = TAIL_ANY[language] + (TAIL_BUYER if buyer else TAIL_OTHER)[language]
             for term, rank in zip(terms, ranks, strict=True):
-                out.append(
-                    dict(
-                        term=term,
-                        language=language,
-                        category=category,
-                        weight=weight * TERM_CATEGORIES[category]["share"] * rank / sum(ranks),
+                head = weight * TERM_CATEGORIES[category]["share"] * rank / sum(ranks)
+                out.append(dict(term=term, language=language, category=category, weight=head))
+                for word in words:
+                    variant = f"{term} {word}"
+                    # A fixed draw for each variant, the same on every run.
+                    draw = int(hashlib.sha256(variant.encode()).hexdigest()[:8], 16) / 16**8
+                    late = draw < TAIL_BORN_LATE
+                    out.append(
+                        dict(
+                            term=variant,
+                            language=language,
+                            category=category,
+                            weight=head * TAIL_WEIGHT,
+                            tail=True,
+                            born=START + timedelta(days=7 * int(draw / TAIL_BORN_LATE * 70))
+                            if late
+                            else START,
+                        )
                     )
-                )
     # The plain brand name is the same search in every language.
     merged = {}
     for row in out:
@@ -1146,6 +1196,8 @@ def simulate_search_terms(seed: int, campaigns: list[dict], performance: dict) -
             weights = []
             for term in catalogue:
                 w = term["weight"] * noise(rng, 0.35)
+                if term.get("tail") and (start < term["born"] or rng.random() >= TAIL_SHOWS):
+                    w = 0.0
                 if (
                     campaign["campaign_id"] == NEW_WASTE["campaign_id"]
                     and term["category"] == NEW_WASTE["category"]
@@ -1201,10 +1253,11 @@ def simulate_meta_ads_daily(seed: int, ads: list[dict], performance: dict) -> li
                 continue
             ctr = []
             for ad in mine:
-                factor = 1.0
+                age = max(0, (day["date"] - ad["launched"]).days) / 7
+                factor = 1 - AGE_CTR_LOSS * (1 - math.exp(-age / AGE_CTR_WEEKS))
                 if ad["kind"] == "fatigued" and day["date"] >= FATIGUED["fades_from"]:
                     weeks = (day["date"] - FATIGUED["fades_from"]).days // 7 + 1
-                    factor = (1 - FATIGUE_CTR_DECAY) ** weeks
+                    factor *= (1 - FATIGUE_CTR_DECAY) ** weeks
                 ctr.append(factor)
             cost = split_whole(round(day["cost"] * 100), spend)
             shown = split_whole(day["impressions"], spend)
@@ -1296,9 +1349,11 @@ def monthly_targets(campaigns: list[dict], performance: dict) -> list[tuple]:
 def balance_free_email(ads: list[dict], performance: dict) -> None:
     """Keep each Meta campaign's share of free-email leads where the channel has it.
 
-    A false winner brings mostly free-email leads. The other ads of its campaign
-    are lowered so that the campaign as a whole stays at the channel's share,
-    and the value of a Meta lead by market does not move.
+    A false winner brings mostly free-email leads, and its leads qualify less
+    often. The other ads of its campaign are set so that the campaign as a
+    whole keeps the channel's share of free email and the channel's rate of
+    qualified leads for each kind of email, and the value of a Meta lead by
+    market does not move.
     """
     by_campaign = defaultdict(list)
     for ad in ads:
@@ -1318,6 +1373,20 @@ def balance_free_email(ads: list[dict], performance: dict) -> None:
         for ad in mine:
             if ad["kind"] != "false_winner":
                 ad["free_email_share"] = (FREE_EMAIL_SHARE["meta"] * total - planted) / rest
+        if not any(ad["kind"] == "false_winner" for ad in mine):
+            continue
+        for email in ("free", "business"):
+            of_email = {
+                a["ad_id"]: share[a["ad_id"]]
+                * (a["free_email_share"] if email == "free" else 1 - a["free_email_share"])
+                for a in mine
+            }
+            whole = sum(of_email.values())
+            weak = sum(of_email[a["ad_id"]] for a in mine if a["kind"] == "false_winner")
+            factor = (whole - FALSE_WINNER["mql_factor"] * weak) / (whole - weak)
+            for ad in mine:
+                if ad["kind"] != "false_winner":
+                    ad["mql_factor"] = dict(ad["mql_factor"], **{email: factor})
 
 
 def simulate_leads(
@@ -1329,6 +1398,8 @@ def simulate_leads(
     tier_weights = [TIERS[t]["lead_share"] for t in tier_names]
     for campaign in campaigns:
         rng = rng_for(seed, f"leads:{campaign['campaign_id']}")
+        # A stream of its own, so that an ad's quality moves nothing else.
+        quality = rng_for(seed, f"lead_quality:{campaign['campaign_id']}")
         market, channel = campaign["market"], campaign["channel"]
         mine = [ad for ad in ads if ad["campaign_id"] == campaign["campaign_id"]]
         for row in performance[campaign["campaign_id"]]:
@@ -1358,6 +1429,20 @@ def simulate_leads(
                     if rng.random() >= rates[stage]:
                         break
                     reached.append(stage)
+                factor = ad["mql_factor"][email_type] if ad else 1.0
+                if factor < 1 and len(reached) > 1:
+                    # Some leads that would have qualified do not.
+                    if quality.random() >= factor:
+                        reached = ["lead"]
+                elif factor > 1 and len(reached) == 1:
+                    # Some leads that would not have qualified do.
+                    extra = (factor - 1) * rates["mql"] / (1 - rates["mql"])
+                    if quality.random() < extra:
+                        reached.append("mql")
+                        for stage in STAGES[2:]:
+                            if quality.random() >= rates[stage]:
+                                break
+                            reached.append(stage)
                 cycle = rng.uniform(*TIERS[tier]["cycle"])
                 offsets = {
                     "mql": cycle * rng.uniform(0.03, 0.10),
@@ -1843,13 +1928,16 @@ def generate(out_dir: Path, seed: int = DEFAULT_SEED) -> dict:
             ],
         ),
         meta_ads=dict(
-            note="An ad's free-email share is what makes its leads weak: free-email leads "
-            "become MQLs half as often. Each campaign as a whole keeps the channel's share.",
+            note="A false winner's leads are weak twice over: most are on free email, which "
+            "becomes an MQL half as often, and on any email they qualify at mql_factor times "
+            "the usual rate. The other ads of its campaign make up the difference, so each "
+            "campaign as a whole keeps the channel's free-email share and MQL rates.",
             ads={
                 ad["ad_id"]: dict(
                     planted=ad["kind"] or None,
                     relative_leads_per_euro=round(ad["leads_per_euro"], 3),
                     free_email_share=round(ad["free_email_share"], 3),
+                    mql_factor={k: round(v, 3) for k, v in ad["mql_factor"].items()},
                     crm_leads=sum(1 for lead in leads if lead["ad_id"] == ad["ad_id"]),
                 )
                 for ad in ads

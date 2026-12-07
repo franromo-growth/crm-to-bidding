@@ -950,6 +950,7 @@ date,campaign_id,platform,conversion_action,conversions,of_which_view_through,co
 2025-02-21,fr_google_search_generic,google_ads,lead,1,0,0
 2025-02-21,fr_google_search_generic,google_ads,mql,2,0,0
 2025-02-21,fr_meta,meta_ads,lead,2,1,0
+2025-02-21,fr_meta,meta_ads,mql,1,0,0
 2025-02-21,it_google_search_generic,google_ads,lead,1,0,0
 2025-02-21,it_google_search_generic,google_ads,mql,1,0,0
 2025-02-21,it_linkedin,linkedin_ads,lead,1,0,0
@@ -1580,6 +1581,7 @@ date,campaign_id,platform,conversion_action,conversions,of_which_view_through,co
 2025-03-23,es_meta,meta_ads,lead,2,1,0
 2025-03-23,fr_google_search_generic,google_ads,opportunity,1,0,0
 2025-03-23,fr_linkedin_retargeting,linkedin_ads,lead,1,0,0
+2025-03-23,fr_meta,meta_ads,mql,1,0,0
 2025-03-23,it_google_pmax,google_ads,mql,1,0,0
 2025-03-23,it_google_search_generic,google_ads,demo,1,0,0
 2025-03-23,nl_linkedin,linkedin_ads,lead,1,0,0
@@ -1752,6 +1754,7 @@ date,campaign_id,platform,conversion_action,conversions,of_which_view_through,co
 2025-04-01,es_google_search_brand,google_ads,lead,2,0,0
 2025-04-01,es_google_search_brand,google_ads,demo,1,0,0
 2025-04-01,es_meta,meta_ads,lead,3,2,0
+2025-04-01,es_meta,meta_ads,mql,1,0,0
 2025-04-01,fr_google_search_generic,google_ads,mql,1,0,0
 2025-04-01,fr_google_search_generic,google_ads,demo,1,0,0
 2025-04-01,fr_linkedin,linkedin_ads,lead,1,0,0
@@ -2366,6 +2369,7 @@ date,campaign_id,platform,conversion_action,conversions,of_which_view_through,co
 2025-05-04,de_google_search_generic,google_ads,mql,1,0,0
 2025-05-04,de_google_search_generic,google_ads,demo,1,0,0
 2025-05-04,de_linkedin,linkedin_ads,mql,1,0,0
+2025-05-04,de_meta,meta_ads,mql,1,0,0
 2025-05-04,de_meta_retargeting,meta_ads,lead,1,0,0
 2025-05-04,de_microsoft_search,microsoft_ads,mql,1,0,0
 2025-05-04,es_google_search_brand,google_ads,lead,1,0,0
@@ -3110,6 +3114,7 @@ date,campaign_id,platform,conversion_action,conversions,of_which_view_through,co
 2025-06-08,fr_linkedin,linkedin_ads,mql,1,0,0
 2025-06-08,fr_linkedin,linkedin_ads,opportunity,1,0,0
 2025-06-08,fr_meta,meta_ads,lead,1,0,0
+2025-06-08,fr_meta,meta_ads,mql,1,0,0
 2025-06-08,it_meta,meta_ads,mql,1,0,0
 2025-06-08,it_meta_retargeting,meta_ads,lead,1,0,0
 2025-06-08,nl_google_search_generic,google_ads,lead,1,0,0
@@ -3364,6 +3369,7 @@ date,campaign_id,platform,conversion_action,conversions,of_which_view_through,co
 2025-06-22,de_linkedin,linkedin_ads,mql,1,0,0
 2025-06-22,es_google_pmax,google_ads,mql,1,0,0
 2025-06-22,es_google_search_generic,google_ads,mql,1,0,0
+2025-06-22,es_meta,meta_ads,mql,1,0,0
 2025-06-22,es_meta_retargeting,meta_ads,lead,1,0,0
 2025-06-22,fr_google_pmax,google_ads,mql,2,0,0
 2025-06-22,fr_google_search_brand,google_ads,mql,1,0,0
@@ -3430,7 +3436,7 @@ date,campaign_id,platform,conversion_action,conversions,of_which_view_through,co
 2025-06-25,fr_google_search_brand,google_ads,lead,1,0,0
 2025-06-25,fr_google_search_generic,google_ads,lead,1,0,0
 2025-06-25,fr_meta,meta_ads,lead,1,0,0
-2025-06-25,fr_meta,meta_ads,demo,1,0,0
+2025-06-25,fr_meta,meta_ads,demo,2,0,0
 2025-06-25,it_google_search_brand,google_ads,demo,1,0,0
 2025-06-25,it_google_search_generic,google_ads,mql,1,0,0
 2025-06-25,it_linkedin,linkedin_ads,demo,1,0,0
@@ -3759,6 +3765,7 @@ date,campaign_id,platform,conversion_action,conversions,of_which_view_through,co
 2025-07-11,es_google_search_generic,google_ads,opportunity,1,0,0
 2025-07-11,es_linkedin,linkedin_ads,lead,1,0,0
 2025-07-11,es_meta,meta_ads,lead,2,0,0
+2025-07-11,es_meta,meta_ads,demo,1,0,0
 2025-07-11,fr_google_pmax,google_ads,lead,1,0,0
 2025-07-11,fr_google_pmax,google_ads,mql,1,0,0
 2025-07-11,fr_google_search_brand,google_ads,mql,1,0,0
@@ -4913,6 +4920,7 @@ date,campaign_id,platform,conversion_action,conversions,of_which_view_through,co
 2025-09-12,de_meta_retargeting,meta_ads,lead,1,0,0
 2025-09-12,de_microsoft_search,microsoft_ads,lead,1,0,0
 2025-09-12,es_google_pmax,google_ads,lead,3,0,0
+2025-09-12,es_meta,meta_ads,mql,1,0,0
 2025-09-12,fr_google_pmax,google_ads,lead,2,0,0
 2025-09-12,fr_google_search_brand,google_ads,lead,1,0,0
 2025-09-12,fr_google_search_generic,google_ads,mql,1,0,0
@@ -5173,6 +5181,7 @@ date,campaign_id,platform,conversion_action,conversions,of_which_view_through,co
 2025-09-26,es_google_search_generic,google_ads,opportunity,1,0,0
 2025-09-26,es_meta,meta_ads,lead,2,0,0
 2025-09-26,es_meta,meta_ads,mql,1,0,0
+2025-09-26,es_meta,meta_ads,demo,1,0,0
 2025-09-26,fr_google_pmax,google_ads,lead,1,0,0
 2025-09-26,fr_google_pmax,google_ads,mql,1,0,0
 2025-09-26,fr_google_search_brand,google_ads,lead,1,0,0
@@ -5438,6 +5447,7 @@ date,campaign_id,platform,conversion_action,conversions,of_which_view_through,co
 2025-10-09,es_google_pmax,google_ads,lead,1,0,0
 2025-10-09,es_google_search_brand,google_ads,lead,1,0,0
 2025-10-09,es_meta,meta_ads,lead,1,1,0
+2025-10-09,es_meta,meta_ads,opportunity,1,0,0
 2025-10-09,fr_google_pmax,google_ads,lead,3,0,0
 2025-10-09,fr_google_pmax,google_ads,mql,1,0,0
 2025-10-09,fr_google_search_brand,google_ads,lead,2,0,0
@@ -5792,6 +5802,7 @@ date,campaign_id,platform,conversion_action,conversions,of_which_view_through,co
 2025-10-27,fr_google_pmax,google_ads,lead,1,0,0
 2025-10-27,fr_google_pmax,google_ads,mql,1,0,0
 2025-10-27,fr_linkedin_retargeting,linkedin_ads,demo,1,0,0
+2025-10-27,fr_meta,meta_ads,mql,1,0,0
 2025-10-27,it_google_search_brand,google_ads,mql,1,0,0
 2025-10-27,it_google_search_brand,google_ads,demo,1,0,0
 2025-10-27,it_google_search_generic,google_ads,lead,3,0,0
@@ -6268,6 +6279,7 @@ date,campaign_id,platform,conversion_action,conversions,of_which_view_through,co
 2025-11-21,de_microsoft_search,microsoft_ads,lead,1,0,0
 2025-11-21,es_google_pmax,google_ads,opportunity,1,0,0
 2025-11-21,es_google_search_generic,google_ads,lead,2,0,0
+2025-11-21,es_meta,meta_ads,mql,1,0,0
 2025-11-21,fr_google_search_brand,google_ads,lead,1,0,0
 2025-11-21,fr_meta,meta_ads,lead,2,0,0
 2025-11-21,fr_meta_retargeting,meta_ads,demo,1,0,0
@@ -6303,6 +6315,7 @@ date,campaign_id,platform,conversion_action,conversions,of_which_view_through,co
 2025-11-23,fr_google_search_brand,google_ads,lead,1,0,0
 2025-11-23,fr_linkedin,linkedin_ads,mql,1,0,0
 2025-11-23,fr_linkedin,linkedin_ads,demo,1,0,0
+2025-11-23,fr_meta,meta_ads,mql,1,0,0
 2025-11-23,fr_meta,meta_ads,opportunity,1,0,0
 2025-11-23,fr_meta_retargeting,meta_ads,mql,1,0,0
 2025-11-23,it_google_search_generic,google_ads,lead,1,0,0
@@ -6475,6 +6488,7 @@ date,campaign_id,platform,conversion_action,conversions,of_which_view_through,co
 2025-12-02,es_google_pmax,google_ads,lead,2,0,0
 2025-12-02,es_google_search_brand,google_ads,lead,1,0,0
 2025-12-02,es_google_search_generic,google_ads,mql,2,0,0
+2025-12-02,es_meta,meta_ads,demo,1,0,0
 2025-12-02,fr_google_search_brand,google_ads,lead,1,0,0
 2025-12-02,fr_google_search_generic,google_ads,lead,2,0,0
 2025-12-02,fr_google_search_generic,google_ads,demo,1,0,0
@@ -6502,6 +6516,7 @@ date,campaign_id,platform,conversion_action,conversions,of_which_view_through,co
 2025-12-03,fr_google_search_generic,google_ads,lead,2,0,0
 2025-12-03,fr_linkedin,linkedin_ads,lead,1,0,0
 2025-12-03,fr_meta,meta_ads,lead,3,0,0
+2025-12-03,fr_meta,meta_ads,demo,1,0,0
 2025-12-03,it_google_pmax,google_ads,lead,1,0,0
 2025-12-03,it_google_search_generic,google_ads,mql,1,0,0
 2025-12-03,it_meta,meta_ads,lead,1,1,0
@@ -6677,12 +6692,13 @@ date,campaign_id,platform,conversion_action,conversions,of_which_view_through,co
 2025-12-13,de_meta,meta_ads,demo,1,0,0
 2025-12-13,es_linkedin,linkedin_ads,lead,1,0,0
 2025-12-13,es_meta,meta_ads,lead,1,1,0
-2025-12-13,es_meta,meta_ads,mql,1,0,0
+2025-12-13,es_meta,meta_ads,mql,2,0,0
 2025-12-13,fr_google_pmax,google_ads,lead,1,0,0
 2025-12-13,fr_google_pmax,google_ads,mql,2,0,0
 2025-12-13,fr_google_search_brand,google_ads,mql,1,0,0
 2025-12-13,fr_linkedin,linkedin_ads,lead,2,0,0
 2025-12-13,fr_linkedin,linkedin_ads,mql,1,0,0
+2025-12-13,fr_meta,meta_ads,opportunity,1,0,0
 2025-12-13,it_google_pmax,google_ads,lead,1,0,0
 2025-12-13,it_meta,meta_ads,demo,1,0,0
 2025-12-13,nl_linkedin,linkedin_ads,mql,1,0,0
@@ -6853,6 +6869,7 @@ date,campaign_id,platform,conversion_action,conversions,of_which_view_through,co
 2025-12-22,es_google_search_generic,google_ads,lead,1,0,0
 2025-12-22,es_meta,meta_ads,lead,1,0,0
 2025-12-22,es_meta,meta_ads,mql,1,0,0
+2025-12-22,es_meta,meta_ads,demo,1,0,0
 2025-12-22,fr_google_pmax,google_ads,lead,1,0,0
 2025-12-22,fr_google_search_brand,google_ads,demo,1,0,0
 2025-12-22,fr_linkedin,linkedin_ads,lead,2,0,0
@@ -7485,7 +7502,6 @@ date,campaign_id,platform,conversion_action,conversions,of_which_view_through,co
 2026-01-25,es_google_search_generic,google_ads,mql,1,0,0
 2026-01-25,es_linkedin,linkedin_ads,mql,1,0,0
 2026-01-25,es_meta,meta_ads,lead,1,0,0
-2026-01-25,fr_meta,meta_ads,mql,1,0,0
 2026-01-25,fr_meta_retargeting,meta_ads,mql,1,0,0
 2026-01-25,it_google_search_brand,google_ads,lead,1,0,0
 2026-01-26,be_linkedin,linkedin_ads,lead,1,0,0
@@ -7611,6 +7627,7 @@ date,campaign_id,platform,conversion_action,conversions,of_which_view_through,co
 2026-01-30,es_google_search_generic,google_ads,lead,4,0,0
 2026-01-30,es_linkedin,linkedin_ads,lead,1,0,0
 2026-01-30,es_meta,meta_ads,lead,2,1,0
+2026-01-30,es_meta,meta_ads,mql,1,0,0
 2026-01-30,fr_google_pmax,google_ads,mql,1,0,0
 2026-01-30,fr_google_search_brand,google_ads,mql,1,0,0
 2026-01-30,fr_google_search_generic,google_ads,lead,2,0,0
@@ -7780,7 +7797,6 @@ date,campaign_id,platform,conversion_action,conversions,of_which_view_through,co
 2026-02-08,de_google_search_generic,google_ads,lead,1,0,0
 2026-02-08,de_google_search_generic,google_ads,mql,1,0,0
 2026-02-08,de_linkedin,linkedin_ads,opportunity,1,0,0
-2026-02-08,de_meta,meta_ads,mql,1,0,0
 2026-02-08,es_google_pmax,google_ads,lead,2,0,0
 2026-02-08,fr_google_pmax,google_ads,mql,1,0,0
 2026-02-08,fr_google_search_generic,google_ads,mql,1,0,0
@@ -7892,12 +7908,12 @@ date,campaign_id,platform,conversion_action,conversions,of_which_view_through,co
 2026-02-13,es_google_search_generic,google_ads,mql,2,0,0
 2026-02-13,es_linkedin,linkedin_ads,lead,1,0,0
 2026-02-13,es_meta,meta_ads,lead,5,4,0
+2026-02-13,es_meta,meta_ads,demo,1,0,0
 2026-02-13,fr_google_pmax,google_ads,lead,1,0,0
 2026-02-13,fr_google_pmax,google_ads,mql,1,0,0
 2026-02-13,fr_google_search_generic,google_ads,lead,1,0,0
 2026-02-13,fr_google_search_generic,google_ads,opportunity,1,0,0
 2026-02-13,fr_google_search_generic,google_ads,won,1,0,2400
-2026-02-13,fr_meta,meta_ads,mql,1,0,0
 2026-02-13,it_google_search_brand,google_ads,lead,1,0,0
 2026-02-13,it_meta,meta_ads,lead,1,0,0
 2026-02-13,nl_google_search_brand,google_ads,lead,1,0,0
@@ -8015,7 +8031,6 @@ date,campaign_id,platform,conversion_action,conversions,of_which_view_through,co
 2026-02-19,de_google_search_generic,google_ads,lead,1,0,0
 2026-02-19,de_linkedin,linkedin_ads,lead,2,0,0
 2026-02-19,de_meta,meta_ads,lead,1,0,0
-2026-02-19,de_meta,meta_ads,mql,1,0,0
 2026-02-19,de_meta,meta_ads,demo,1,0,0
 2026-02-19,de_meta_retargeting,meta_ads,lead,1,0,0
 2026-02-19,de_microsoft_search,microsoft_ads,lead,2,0,0
@@ -8282,6 +8297,7 @@ date,campaign_id,platform,conversion_action,conversions,of_which_view_through,co
 2026-03-04,de_microsoft_search,microsoft_ads,lead,1,0,0
 2026-03-04,es_google_pmax,google_ads,lead,1,0,0
 2026-03-04,es_google_search_generic,google_ads,lead,5,0,0
+2026-03-04,es_meta,meta_ads,opportunity,1,0,0
 2026-03-04,fr_google_pmax,google_ads,lead,1,0,0
 2026-03-04,fr_google_search_generic,google_ads,lead,2,0,0
 2026-03-04,fr_meta,meta_ads,lead,1,0,0
@@ -8353,7 +8369,6 @@ date,campaign_id,platform,conversion_action,conversions,of_which_view_through,co
 2026-03-07,es_meta,meta_ads,lead,1,0,0
 2026-03-07,fr_google_search_generic,google_ads,mql,1,0,0
 2026-03-07,fr_meta,meta_ads,lead,1,0,0
-2026-03-07,fr_meta,meta_ads,mql,1,0,0
 2026-03-07,it_google_search_brand,google_ads,mql,1,0,0
 2026-03-07,nl_google_pmax,google_ads,opportunity,1,0,0
 2026-03-08,be_google_search_generic,google_ads,opportunity,2,0,0
@@ -8495,6 +8510,7 @@ date,campaign_id,platform,conversion_action,conversions,of_which_view_through,co
 2026-03-14,be_meta,meta_ads,mql,1,0,0
 2026-03-14,de_google_search_brand,google_ads,demo,1,0,0
 2026-03-14,de_google_search_generic,google_ads,demo,1,0,0
+2026-03-14,de_meta,meta_ads,mql,1,0,0
 2026-03-14,es_google_search_brand,google_ads,mql,1,0,0
 2026-03-14,es_meta,meta_ads,lead,1,0,0
 2026-03-14,fr_google_search_generic,google_ads,won,1,0,2400
@@ -8619,7 +8635,6 @@ date,campaign_id,platform,conversion_action,conversions,of_which_view_through,co
 2026-03-20,es_meta,meta_ads,lead,1,0,0
 2026-03-20,fr_google_search_generic,google_ads,lead,1,0,0
 2026-03-20,fr_meta,meta_ads,lead,1,0,0
-2026-03-20,fr_meta,meta_ads,demo,1,0,0
 2026-03-20,it_google_pmax,google_ads,lead,1,0,0
 2026-03-20,it_google_search_generic,google_ads,lead,3,0,0
 2026-03-20,it_google_search_generic,google_ads,demo,1,0,0
@@ -8811,7 +8826,6 @@ date,campaign_id,platform,conversion_action,conversions,of_which_view_through,co
 2026-03-30,es_meta,meta_ads,lead,2,0,0
 2026-03-30,fr_google_search_generic,google_ads,lead,2,0,0
 2026-03-30,fr_meta,meta_ads,lead,2,0,0
-2026-03-30,fr_meta,meta_ads,opportunity,1,0,0
 2026-03-30,it_google_pmax,google_ads,lead,1,0,0
 2026-03-30,it_google_search_brand,google_ads,lead,2,0,0
 2026-03-30,it_google_search_generic,google_ads,lead,1,0,0
@@ -9264,7 +9278,6 @@ date,campaign_id,platform,conversion_action,conversions,of_which_view_through,co
 2026-04-23,fr_google_search_generic,google_ads,lead,1,0,0
 2026-04-23,fr_google_search_generic,google_ads,mql,1,0,0
 2026-04-23,fr_meta,meta_ads,lead,1,0,0
-2026-04-23,fr_meta,meta_ads,mql,1,0,0
 2026-04-23,it_google_search_brand,google_ads,mql,1,0,0
 2026-04-23,it_meta,meta_ads,lead,3,0,0
 2026-04-23,it_meta,meta_ads,mql,1,0,0
@@ -9303,7 +9316,6 @@ date,campaign_id,platform,conversion_action,conversions,of_which_view_through,co
 2026-04-25,fr_google_search_generic,google_ads,lead,1,0,0
 2026-04-25,fr_google_search_generic,google_ads,demo,1,0,0
 2026-04-25,fr_linkedin,linkedin_ads,mql,1,0,0
-2026-04-25,fr_meta,meta_ads,won,1,0,6000
 2026-04-25,fr_meta_retargeting,meta_ads,demo,1,0,0
 2026-04-25,it_google_pmax,google_ads,mql,1,0,0
 2026-04-25,it_meta,meta_ads,mql,1,0,0
@@ -9438,7 +9450,6 @@ date,campaign_id,platform,conversion_action,conversions,of_which_view_through,co
 2026-05-03,de_meta,meta_ads,mql,1,0,0
 2026-05-03,es_google_search_brand,google_ads,opportunity,1,0,0
 2026-05-03,es_google_search_generic,google_ads,lead,1,0,0
-2026-05-03,es_meta,meta_ads,mql,1,0,0
 2026-05-03,fr_google_search_brand,google_ads,mql,1,0,0
 2026-05-03,fr_google_search_generic,google_ads,lead,1,0,0
 2026-05-03,fr_linkedin,linkedin_ads,opportunity,1,0,0
@@ -9650,7 +9661,6 @@ date,campaign_id,platform,conversion_action,conversions,of_which_view_through,co
 2026-05-15,de_google_search_brand,google_ads,mql,1,0,0
 2026-05-15,de_linkedin,linkedin_ads,lead,1,0,0
 2026-05-15,de_meta,meta_ads,lead,1,0,0
-2026-05-15,de_meta,meta_ads,mql,1,0,0
 2026-05-15,de_meta_retargeting,meta_ads,lead,1,1,0
 2026-05-15,es_google_pmax,google_ads,lead,1,0,0
 2026-05-15,es_google_search_generic,google_ads,lead,1,0,0
@@ -9720,7 +9730,6 @@ date,campaign_id,platform,conversion_action,conversions,of_which_view_through,co
 2026-05-19,fr_google_search_generic,google_ads,opportunity,1,0,0
 2026-05-19,fr_linkedin,linkedin_ads,mql,1,0,0
 2026-05-19,fr_meta,meta_ads,lead,1,0,0
-2026-05-19,fr_meta,meta_ads,mql,2,0,0
 2026-05-19,it_google_search_brand,google_ads,lead,1,0,0
 2026-05-19,it_google_search_generic,google_ads,demo,1,0,0
 2026-05-19,it_meta,meta_ads,lead,1,0,0
@@ -9752,7 +9761,6 @@ date,campaign_id,platform,conversion_action,conversions,of_which_view_through,co
 2026-05-21,es_google_search_brand,google_ads,lead,1,0,0
 2026-05-21,es_linkedin,linkedin_ads,opportunity,1,0,0
 2026-05-21,es_meta,meta_ads,lead,2,2,0
-2026-05-21,es_meta,meta_ads,demo,1,0,0
 2026-05-21,fr_google_pmax,google_ads,lead,1,0,0
 2026-05-21,fr_google_search_brand,google_ads,lead,1,0,0
 2026-05-21,fr_google_search_brand,google_ads,mql,1,0,0
@@ -9835,6 +9843,7 @@ date,campaign_id,platform,conversion_action,conversions,of_which_view_through,co
 2026-05-26,es_google_pmax,google_ads,lead,1,0,0
 2026-05-26,es_google_search_brand,google_ads,lead,1,0,0
 2026-05-26,es_meta,meta_ads,lead,1,1,0
+2026-05-26,es_meta,meta_ads,mql,1,0,0
 2026-05-26,fr_google_pmax,google_ads,lead,1,0,0
 2026-05-26,fr_google_search_brand,google_ads,mql,1,0,0
 2026-05-26,fr_google_search_brand,google_ads,opportunity,1,0,0
@@ -9876,7 +9885,6 @@ date,campaign_id,platform,conversion_action,conversions,of_which_view_through,co
 2026-05-28,de_google_search_generic,google_ads,mql,1,0,0
 2026-05-28,de_linkedin,linkedin_ads,lead,2,0,0
 2026-05-28,de_linkedin_retargeting,linkedin_ads,lead,1,0,0
-2026-05-28,de_meta,meta_ads,mql,1,0,0
 2026-05-28,es_google_pmax,google_ads,lead,1,0,0
 2026-05-28,es_google_pmax,google_ads,mql,1,0,0
 2026-05-28,es_meta,meta_ads,lead,2,2,0
@@ -9905,7 +9913,6 @@ date,campaign_id,platform,conversion_action,conversions,of_which_view_through,co
 2026-05-29,fr_google_search_generic,google_ads,mql,1,0,0
 2026-05-29,fr_linkedin,linkedin_ads,mql,1,0,0
 2026-05-29,fr_meta,meta_ads,lead,1,0,0
-2026-05-29,fr_meta,meta_ads,mql,1,0,0
 2026-05-29,it_google_search_generic,google_ads,lead,1,0,0
 2026-05-29,it_linkedin,linkedin_ads,lead,1,0,0
 2026-05-29,it_meta,meta_ads,lead,1,1,0
@@ -9914,7 +9921,6 @@ date,campaign_id,platform,conversion_action,conversions,of_which_view_through,co
 2026-05-30,de_google_search_brand,google_ads,lead,1,0,0
 2026-05-30,de_google_search_generic,google_ads,lead,3,0,0
 2026-05-30,de_google_search_generic,google_ads,mql,2,0,0
-2026-05-30,es_meta,meta_ads,mql,1,0,0
 2026-05-30,es_meta,meta_ads,demo,1,0,0
 2026-05-30,fr_google_search_brand,google_ads,lead,1,0,0
 2026-05-30,fr_google_search_generic,google_ads,lead,1,0,0
@@ -10041,7 +10047,6 @@ date,campaign_id,platform,conversion_action,conversions,of_which_view_through,co
 2026-06-05,fr_google_search_generic,google_ads,lead,1,0,0
 2026-06-05,fr_google_search_generic,google_ads,mql,1,0,0
 2026-06-05,fr_meta,meta_ads,lead,2,0,0
-2026-06-05,fr_meta,meta_ads,demo,1,0,0
 2026-06-05,it_google_search_brand,google_ads,lead,1,0,0
 2026-06-05,it_google_search_generic,google_ads,lead,1,0,0
 2026-06-05,it_google_search_generic,google_ads,demo,1,0,0
@@ -10069,7 +10074,6 @@ date,campaign_id,platform,conversion_action,conversions,of_which_view_through,co
 2026-06-07,de_linkedin,linkedin_ads,mql,2,0,0
 2026-06-07,de_meta,meta_ads,lead,1,0,0
 2026-06-07,es_linkedin,linkedin_ads,mql,1,0,0
-2026-06-07,es_meta,meta_ads,mql,1,0,0
 2026-06-07,fr_meta,meta_ads,lead,2,1,0
 2026-06-07,fr_meta,meta_ads,mql,1,0,0
 2026-06-07,it_google_search_brand,google_ads,mql,1,0,0
@@ -10124,6 +10128,7 @@ date,campaign_id,platform,conversion_action,conversions,of_which_view_through,co
 2026-06-10,de_meta,meta_ads,demo,1,0,0
 2026-06-10,de_microsoft_search,microsoft_ads,lead,1,0,0
 2026-06-10,es_google_search_generic,google_ads,demo,1,0,0
+2026-06-10,es_meta,meta_ads,demo,1,0,0
 2026-06-10,fr_google_search_brand,google_ads,lead,1,0,0
 2026-06-10,fr_linkedin,linkedin_ads,lead,2,0,0
 2026-06-10,fr_linkedin,linkedin_ads,mql,1,0,0
@@ -10145,7 +10150,6 @@ date,campaign_id,platform,conversion_action,conversions,of_which_view_through,co
 2026-06-11,es_google_search_generic,google_ads,lead,1,0,0
 2026-06-11,es_linkedin,linkedin_ads,mql,1,0,0
 2026-06-11,es_linkedin,linkedin_ads,won,1,0,2400
-2026-06-11,es_meta,meta_ads,demo,1,0,0
 2026-06-11,fr_google_search_brand,google_ads,lead,1,0,0
 2026-06-11,fr_google_search_brand,google_ads,demo,1,0,0
 2026-06-11,fr_google_search_generic,google_ads,lead,1,0,0
@@ -10361,6 +10365,7 @@ date,campaign_id,platform,conversion_action,conversions,of_which_view_through,co
 2026-06-23,es_google_search_generic,google_ads,lead,1,0,0
 2026-06-23,es_linkedin,linkedin_ads,lead,1,0,0
 2026-06-23,es_meta,meta_ads,lead,2,1,0
+2026-06-23,es_meta,meta_ads,opportunity,1,0,0
 2026-06-23,fr_google_pmax,google_ads,lead,1,0,0
 2026-06-23,fr_google_search_brand,google_ads,lead,1,0,0
 2026-06-23,fr_google_search_brand,google_ads,mql,1,0,0
@@ -10450,7 +10455,6 @@ date,campaign_id,platform,conversion_action,conversions,of_which_view_through,co
 2026-06-28,es_google_search_generic,google_ads,lead,1,0,0
 2026-06-28,es_google_search_generic,google_ads,mql,1,0,0
 2026-06-28,es_google_search_generic,google_ads,opportunity,1,0,0
-2026-06-28,es_meta,meta_ads,mql,1,0,0
 2026-06-28,it_meta,meta_ads,lead,1,0,0
 2026-06-28,nl_linkedin,linkedin_ads,demo,1,0,0
 2026-06-29,be_google_search_brand,google_ads,mql,2,0,0

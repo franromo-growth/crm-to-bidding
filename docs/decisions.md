@@ -14,7 +14,7 @@ size and whether the email is on a company domain.
 **Why.** A bidding system takes a number per conversion. A handful of segments
 with a value each can be explained to sales, checked by hand and kept stable.
 A predictive score per lead needs far more closed deals than a company of this
-size has (169 in eighteen months), and nobody can check it by hand.
+size has (168 in eighteen months), and nobody can check it by hand.
 
 **Left out.** Lead scoring with a model. It is a different tool for a
 different data volume.
@@ -69,9 +69,9 @@ much the markets really differ beyond what chance explains, and kept between
 the opposite of what the evidence supports. In the committed run Italy's
 opportunities close at 20.7% counted directly and Belgium's at 32.5%,
 where every market was built to close at about the same rate. Blended they
-read 25.0% and 28.3%. The Netherlands, the smallest market, happens to sit
+read 24.8% and 28.1%. The Netherlands, the smallest market, happens to sit
 on the average in this run, so blending barely moves it: an opportunity
-there is worth 2,047 euros unblended, 2,030 blended, and 2,042 in truth.
+there is worth 2,057 euros unblended, 2,021 blended, and 2,042 in truth.
 
 **Two limits that were wrong at first.** With an upper limit of 2,000 the
 method decided that markets do not differ at all; 200 gave the same average
@@ -116,7 +116,7 @@ the last click, which credits brand search with demand other channels
 created; a value by channel would pay it for that. And it splits thin data
 eight more ways.
 
-**What the check shows.** Meta's leads closed at 0.50 of what their size and
+**What the check shows.** Meta's leads closed at 0.48 of what their size and
 email predict, outside what chance explains. Every other channel is inside
 its range.
 

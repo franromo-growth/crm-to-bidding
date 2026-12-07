@@ -228,8 +228,8 @@ class Readme(unittest.TestCase):
         for quoted, source in (
             ("15.7 a month against the 15 needed", "(15.7 conversions against the 15 needed"),
             ("71 of 72 inside their range", "| 71 of 72 |"),
-            ("56% too high on average", "| +56% |"),
-            ("only 12 free-email", "only 12 free-email"),
+            ("46% too high on average", "| +46% |"),
+            ("only 11 free-email", "only 11 free-email"),
         ):
             self.assertIn(quoted, " ".join(readme.split()))
             self.assertIn(source, report)

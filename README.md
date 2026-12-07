@@ -24,7 +24,7 @@ finds, next to the planted truth ([full report](reports/report.md)):
 | Planted problem | Truth | Found |
 |---|---|---|
 | Italy loses click IDs | From 2025-11-03, 166 of 554 leads (30%) | From the week of 2025-11-03, 166 of 554 leads (30%), alarm after 2 weeks |
-| The Netherlands is tiny | 9 won deals; an opportunity is truly worth €2,042 | €2,030 (€1,614 to €2,471). Without blending it would be €2,047 |
+| The Netherlands is tiny | 9 won deals; an opportunity is truly worth €2,042 | €2,021 (€1,595 to €2,456). Without blending it would be €2,057 |
 | Meta counts views | Reports 1.30 leads per CRM lead, 712 of them seen and not clicked | Flagged at 1.30; 712 seen and not clicked |
 
 Controls: no alarm in the five markets without a fault, no flag on the three
@@ -36,9 +36,9 @@ What a lead is worth in Germany, by what the form already knows:
 
 | Company size | Business email | Free email |
 |---|---|---|
-| 20-49 employees | €90 | €37 |
-| 50-199 employees | €159 | €65 |
-| 200-500 employees | €355 | €146 |
+| 20-49 employees | €90 | €35 |
+| 50-199 employees | €158 | €62 |
+| 200-500 employees | €358 | €140 |
 
 What follows from it:
 
@@ -49,14 +49,14 @@ What follows from it:
   leads. The report counts both and says what each grouping costs.
 - **Italy lost a stage, not just data.** With every conversion tracked it
   would reach the volume for qualified leads (15.7 a month against the 15
-  needed). €12,266 of qualified-lead value could not be sent back.
-- **Meta's leads close at half of what their profile predicts**, on 17 won
+  needed). €12,251 of qualified-lead value could not be sent back.
+- **Meta's leads close at half of what their profile predicts**, on 16 won
   deals. A cost-per-lead target for Meta should start at about half of
   these values.
 
 What it gets wrong is in the report too. Checked cell by cell against the
 truth, business-email values hold (71 of 72 inside their range) and
-free-email values come out 56% too high on average: only 12 free-email
+free-email values come out 46% too high on average: only 11 free-email
 leads have ever won. A planted difference between channels goes unseen for
 lack of deals, and the 80% ranges are wider than they need to be.
 
@@ -130,7 +130,7 @@ L000001,2025-01-01T08:30:01Z,DE,de_google_pmax,,gclid,Cj0KCQcMJEzO...,b50313bf33
 L000002,2025-01-01T09:43:45Z,ES,es_meta,es_meta_ad01,fbclid,IwARVRM2Gshf...,3f6c068260b2...,business,274,200-500
 ```
 
-The data is synthetic: 7,925 leads and 169 won deals over eighteen months,
+The data is synthetic: 7,925 leads and 168 won deals over eighteen months,
 six markets and four platforms, written by a seeded script.
 [docs/tallybrook.md](docs/tallybrook.md) describes the company and the planted
 problems. No email address is stored anywhere, only its SHA-256.
