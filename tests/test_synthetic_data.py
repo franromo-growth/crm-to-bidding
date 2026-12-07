@@ -10,6 +10,7 @@ import json
 import statistics
 import tempfile
 import unittest
+from datetime import date, timedelta
 from pathlib import Path
 
 GENERATOR = Path(__file__).resolve().parents[1] / "data" / "synthetic" / "generate.py"
@@ -28,6 +29,9 @@ FILES = [
     "meta_ads.csv",
     "delivery_weekly.csv",
     "non_paid_weekly.csv",
+    "search_terms.csv",
+    "meta_ads_daily.csv",
+    "targets_monthly.csv",
     "ground_truth.json",
 ]
 
@@ -497,6 +501,128 @@ class TallybrookData(unittest.TestCase):
         self.assertEqual(realised["won_acv_eur"], sum(int(d["acv_eur"]) for d in won))
         cost = sum(float(r["cost_eur"]) for r in self.performance)
         self.assertAlmostEqual(realised["cost_eur"], cost, places=1)
+
+    # --- planted for the day-to-day reviews --------------------------------
+
+    def _weekly(self):
+        out = {}
+        for r in self.performance:
+            day = date.fromisoformat(r["date"])
+            key = ((day - timedelta(days=day.weekday())).isoformat(), r["campaign_id"])
+            cell = out.setdefault(key, [0, 0, 0.0])
+            cell[0] += int(r["impressions"])
+            cell[1] += int(r["clicks"])
+            cell[2] += float(r["cost_eur"])
+        return out
+
+    def test_search_terms_stay_inside_their_campaign(self):
+        terms = read(self.dir, "search_terms.csv")
+        weekly, listed = self._weekly(), {}
+        for r in terms:
+            self.assertIn("search", self.campaigns[r["campaign_id"]]["channel"])
+            self.assertLessEqual(int(r["leads"]), int(r["clicks"]))
+            self.assertLessEqual(int(r["clicks"]), int(r["impressions"]))
+            cell = listed.setdefault((r["week_start"], r["campaign_id"]), [0, 0, 0.0])
+            cell[0] += int(r["impressions"])
+            cell[1] += int(r["clicks"])
+            cell[2] += float(r["cost_eur"])
+        share = self.truth["search_terms"]["listed_share_of_clicks"]
+        for key, (_, clicks, cost) in listed.items():
+            self.assertLessEqual(clicks, weekly[key][1])
+            self.assertLessEqual(cost, weekly[key][2] + 0.01)
+        total = sum(c[1] for c in listed.values())
+        of = sum(weekly[k][1] for k in listed)
+        self.assertAlmostEqual(total / of, share, delta=0.01)
+
+    def test_search_terms_carry_the_planted_waste(self):
+        terms = read(self.dir, "search_terms.csv")
+        truth = self.truth["search_terms"]
+        known = truth["terms"]
+        self.assertEqual({r["search_term"] for r in terms} - set(known), set())
+        self.assertEqual(
+            {t["language"] for t in known.values()}, {"de", "fr", "es", "it", "nl", "any"}
+        )
+        clicks = {"generic": [0, 0], "brand": [0, 0]}
+        for r in terms:
+            kind = "brand" if r["campaign_id"].endswith("brand") else "generic"
+            clicks[kind][0] += int(r["clicks"])
+            clicks[kind][1] += int(r["clicks"]) * known[r["search_term"]]["waste"]
+        self.assertAlmostEqual(clicks["generic"][1] / clicks["generic"][0], 0.16, delta=0.03)
+        self.assertAlmostEqual(clicks["brand"][1] / clicks["brand"][0], 0.27, delta=0.04)
+        # Searches that are easy to block by mistake are never waste, and they convert.
+        traps = [t for t, v in known.items() if v["easy_to_block_by_mistake"]]
+        self.assertGreaterEqual(len(traps), 30)
+        self.assertFalse(any(known[t]["waste"] for t in traps))
+        # The new waste in France: template searches triple from the planted week.
+        new = truth["new_waste"]
+        share = {}
+        for after in (False, True):
+            rows = [
+                r
+                for r in terms
+                if r["campaign_id"] == new["campaign_id"]
+                and (r["week_start"] >= new["start"]) == after
+            ]
+            mine = sum(
+                int(r["clicks"]) for r in rows if known[r["search_term"]]["category"] == "template"
+            )
+            share[after] = mine / sum(int(r["clicks"]) for r in rows)
+        self.assertGreater(share[True], 2.2 * share[False])
+
+    def test_meta_ads_add_up_to_their_campaign_every_day(self):
+        ads = {r["ad_id"]: r for r in read(self.dir, "meta_ads.csv")}
+        total = {}
+        for r in read(self.dir, "meta_ads_daily.csv"):
+            ad = ads[r["ad_id"]]
+            self.assertGreaterEqual(r["date"], ad["launched_on"])
+            if ad["paused_on"]:
+                self.assertLess(r["date"], ad["paused_on"])
+            cell = total.setdefault((r["date"], ad["campaign_id"]), [0, 0, 0.0])
+            cell[0] += int(r["impressions"])
+            cell[1] += int(r["clicks"])
+            cell[2] += float(r["cost_eur"])
+        campaigns = {ad["campaign_id"] for ad in ads.values()}
+        for r in self.performance:
+            if r["campaign_id"] in campaigns and float(r["cost_eur"]) > 0:
+                got = total[(r["date"], r["campaign_id"])]
+                self.assertEqual(got[1], int(r["clicks"]))
+                self.assertAlmostEqual(got[2], float(r["cost_eur"]), places=2)
+
+    def test_a_fatigued_ad_loses_click_through(self):
+        truth = self.truth["meta_ads"]["ads"]
+        fatigued = {k for k, v in truth.items() if v["planted"] == "fatigued"}
+        self.assertEqual(len(fatigued), 3)
+        rate = {k: {"before": [0, 0], "after": [0, 0]} for k in fatigued}
+        for r in read(self.dir, "meta_ads_daily.csv"):
+            if r["ad_id"] in fatigued:
+                cell = rate[r["ad_id"]]["after" if r["date"] >= "2026-06-01" else "before"]
+                if r["date"] < "2026-04-01" or r["date"] >= "2026-06-01":
+                    cell[0] += int(r["clicks"])
+                    cell[1] += int(r["impressions"])
+        for cells in rate.values():
+            before = cells["before"][0] / cells["before"][1]
+            after = cells["after"][0] / cells["after"][1]
+            self.assertLess(after, 0.8 * before)
+
+    def test_targets_are_the_plan_without_the_accidents(self):
+        targets = read(self.dir, "targets_monthly.csv")
+        self.assertEqual(len(targets), 18 * 6)
+        spend, leads = {}, {}
+        for r in self.performance:
+            key = (r["date"][:7], self.campaigns[r["campaign_id"]]["market"])
+            spend[key] = spend.get(key, 0.0) + float(r["cost_eur"])
+        for lead in self.leads:
+            key = (lead["created_at"][:7], lead["market"])
+            leads[key] = leads.get(key, 0) + 1
+        ratio = sum(leads.values()) / sum(int(r["target_leads"]) for r in targets)
+        self.assertAlmostEqual(ratio, 1 / self.truth["targets"]["stretch"], delta=0.04)
+        for r in targets:
+            key = (r["month"], r["market"])
+            holdout = key in (("2026-02", "FR"), ("2026-03", "FR"))
+            if not holdout:
+                self.assertAlmostEqual(spend[key] / float(r["budget_eur"]), 1.0, delta=0.03)
+        # The brand test in France shows as spend under budget.
+        self.assertLess(spend[("2026-02", "FR")] / 14300, 0.97)
 
 
 if __name__ == "__main__":

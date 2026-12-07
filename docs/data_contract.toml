@@ -144,3 +144,43 @@ columns = [
   {name = "audience_reached_share", type = "number", required = false, min = 0, max = 1, description = "Meta and LinkedIn only. Share of the target audience reached in the last four weeks (audience reached ratio in Meta, audience penetration in LinkedIn)."},
   {name = "audience_size", type = "integer", required = false, min = 0, description = "Meta and LinkedIn only. Size of the target audience."},
 ]
+
+[tables.search_terms]
+file = "search_terms.csv"
+optional = true
+description = "What people typed before clicking an ad of a search campaign, by week. The platforms do not list every search, so the rows of a campaign add up to less than the campaign."
+primary_key = ["week_start", "campaign_id", "search_term"]
+columns = [
+  {name = "week_start", type = "date", description = "Monday of the week, in UTC."},
+  {name = "campaign_id", type = "string", references = "campaigns.campaign_id", description = "Search campaign."},
+  {name = "search_term", type = "string", description = "The search as typed, lower case, in the language of the searcher."},
+  {name = "impressions", type = "integer", min = 0, description = "Times an ad was shown for the search."},
+  {name = "clicks", type = "integer", min = 0, description = "Clicks on the ads."},
+  {name = "cost_eur", type = "number", min = 0, description = "Media cost, without fees or taxes."},
+  {name = "leads", type = "integer", min = 0, description = "Leads the platform credits to the search."},
+]
+
+[tables.meta_ads_daily]
+file = "meta_ads_daily.csv"
+optional = true
+description = "What each Meta ad spent and delivered each day. The ads of a campaign add up to the campaign's row in daily_performance. Leads by ad are in leads.ad_id."
+primary_key = ["date", "ad_id"]
+columns = [
+  {name = "date", type = "date", description = "Day, in UTC."},
+  {name = "ad_id", type = "string", references = "meta_ads.ad_id", description = "Ad."},
+  {name = "impressions", type = "integer", min = 0, description = "Times the ad was shown."},
+  {name = "clicks", type = "integer", min = 0, description = "Clicks on the ad."},
+  {name = "cost_eur", type = "number", min = 0, description = "Media cost, without fees or taxes."},
+]
+
+[tables.targets_monthly]
+file = "targets_monthly.csv"
+optional = true
+description = "The plan: budget and lead target for each market and month, set before the month starts."
+primary_key = ["month", "market"]
+columns = [
+  {name = "month", type = "string", pattern = "[0-9]{4}-[0-9]{2}", description = "Calendar month, as YYYY-MM."},
+  {name = "market", type = "string", references = "markets.market", description = "Market."},
+  {name = "budget_eur", type = "number", min = 0, description = "Media budget planned for the month."},
+  {name = "target_leads", type = "integer", min = 0, description = "Leads in the CRM the plan expects from that budget."},
+]

@@ -157,3 +157,46 @@ One row per: `week_start`, `campaign_id`.
 | `frequency_7d` | number | no | min 0 | Meta and LinkedIn only. Average times a person reached that week saw the ads. |
 | `audience_reached_share` | number | no | min 0; max 1 | Meta and LinkedIn only. Share of the target audience reached in the last four weeks (audience reached ratio in Meta, audience penetration in LinkedIn). |
 | `audience_size` | integer | no | min 0 | Meta and LinkedIn only. Size of the target audience. |
+
+## search_terms
+
+File: `search_terms.csv` (optional). What people typed before clicking an ad of a search campaign, by week. The platforms do not list every search, so the rows of a campaign add up to less than the campaign.
+
+One row per: `week_start`, `campaign_id`, `search_term`.
+
+| Column | Type | Required | Rules | Meaning |
+|---|---|---|---|---|
+| `week_start` | date | yes |  | Monday of the week, in UTC. |
+| `campaign_id` | string | yes | must exist in `campaigns.campaign_id` | Search campaign. |
+| `search_term` | string | yes |  | The search as typed, lower case, in the language of the searcher. |
+| `impressions` | integer | yes | min 0 | Times an ad was shown for the search. |
+| `clicks` | integer | yes | min 0 | Clicks on the ads. |
+| `cost_eur` | number | yes | min 0 | Media cost, without fees or taxes. |
+| `leads` | integer | yes | min 0 | Leads the platform credits to the search. |
+
+## meta_ads_daily
+
+File: `meta_ads_daily.csv` (optional). What each Meta ad spent and delivered each day. The ads of a campaign add up to the campaign's row in daily_performance. Leads by ad are in leads.ad_id.
+
+One row per: `date`, `ad_id`.
+
+| Column | Type | Required | Rules | Meaning |
+|---|---|---|---|---|
+| `date` | date | yes |  | Day, in UTC. |
+| `ad_id` | string | yes | must exist in `meta_ads.ad_id` | Ad. |
+| `impressions` | integer | yes | min 0 | Times the ad was shown. |
+| `clicks` | integer | yes | min 0 | Clicks on the ad. |
+| `cost_eur` | number | yes | min 0 | Media cost, without fees or taxes. |
+
+## targets_monthly
+
+File: `targets_monthly.csv` (optional). The plan: budget and lead target for each market and month, set before the month starts.
+
+One row per: `month`, `market`.
+
+| Column | Type | Required | Rules | Meaning |
+|---|---|---|---|---|
+| `month` | string | yes | pattern `[0-9]{4}-[0-9]{2}` | Calendar month, as YYYY-MM. |
+| `market` | string | yes | must exist in `markets.market` | Market. |
+| `budget_eur` | number | yes | min 0 | Media budget planned for the month. |
+| `target_leads` | integer | yes | min 0 | Leads in the CRM the plan expects from that budget. |

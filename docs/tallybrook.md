@@ -70,6 +70,12 @@ Day to day:
 | A capped budget | Performance Max in France spent 60% less from 8 to 11 June 2026 | A weekly review should report it |
 | A jump in click prices | Generic search in Germany paid 35% more per click from 15 to 28 June 2026, for the same spend | A weekly review should report it, and nothing in the weeks without a cause |
 | Meta ads that mislead | Of 40 Meta ads, three bring cheap leads that rarely qualify (most on free email), three have faded over their last weeks and three started in the last three weeks | An ad review should judge by what leads become, and know when it is too early |
+| Searches that waste money | Search terms are listed by week for every search campaign, in five languages (Belgium searches in two). About a sixth of the listed clicks of a generic campaign are wasted: job seekers, free templates, definitions, private budgeting, and the same word with another meaning (bank fees, shipping costs, health claims). In brand campaigns about a quarter are existing customers looking for the login or for support. From 6 April 2026 template searches triple in generic search in France | A search-term review should find the waste in every language, and should not block the searches that only look like it: free trials, prices, comparisons with a competitor |
+
+`meta_ads_daily.csv` splits each Meta campaign's day between its ads, and
+`targets_monthly.csv` holds the plan: the budget and the leads each market
+was expected to bring each month, set without knowing about the incidents
+or the brand test.
 
 The other markets, platforms, weeks and ads are the control: they carry only
 the normal background noise described below, and an analysis should raise no

@@ -301,6 +301,360 @@ BID_STRATEGY = {
 }
 
 # Share of leads the platform tag sees at form submit (consent, blockers).
+# 7. Search terms. What people typed, by week, for every search campaign. The
+#    platforms do not list every term, so part of the clicks has no row.
+SEARCH_TERMS_VISIBLE = 0.82
+# category: share of the listed clicks of a generic campaign, leads per click
+# against the campaign's average, cost per click against it, and whether the
+# clicks are wasted. Sizes fixed here, before any tool read the table.
+TERM_CATEGORIES = {
+    "core": dict(share=0.50, leads=1.3, cpc=1.15, waste=False),
+    "adjacent": dict(share=0.16, leads=0.9, cpc=1.0, waste=False),
+    # Words such as "free" or "excel" that a careless negative list blocks.
+    "trial": dict(share=0.11, leads=1.6, cpc=1.25, waste=False),
+    "compare": dict(share=0.07, leads=0.8, cpc=1.3, waste=False),
+    "job": dict(share=0.025, leads=0.02, cpc=0.6, waste=True),
+    # Converts now and then, with people who wanted a spreadsheet.
+    "template": dict(share=0.055, leads=0.25, cpc=0.55, waste=True),
+    "informational": dict(share=0.035, leads=0.05, cpc=0.5, waste=True),
+    "consumer": dict(share=0.015, leads=0.03, cpc=0.6, waste=True),
+    # The same word with another meaning: bank fees, shipping costs, health claims.
+    "other_meaning": dict(share=0.02, leads=0.0, cpc=0.5, waste=True),
+    "competitor_login": dict(share=0.01, leads=0.0, cpc=0.9, waste=True),
+    # Brand campaigns only.
+    "brand": dict(share=None, leads=1.2, cpc=1.0, waste=False),
+    "customer": dict(share=None, leads=0.0, cpc=1.0, waste=True),
+}
+TERM_TRAPS = {"trial", "compare"}  # relevant, and easy to block by mistake
+# A broad keyword added in one campaign: its template searches triple.
+NEW_WASTE = dict(
+    campaign_id="fr_google_search_generic", category="template", start=date(2026, 4, 6), factor=3.0
+)
+TERM_LANGUAGES = {"DE": {"de": 1.0}, "FR": {"fr": 1.0}, "ES": {"es": 1.0}, "IT": {"it": 1.0}}
+TERM_LANGUAGES |= {"BE": {"nl": 0.55, "fr": 0.45}, "NL": {"nl": 1.0}}
+SEARCH_TERMS = {
+    "de": {
+        "core": [
+            "spesenabrechnung software",
+            "reisekostenabrechnung software",
+            "spesen app",
+            "reisekosten app",
+            "spesenabrechnung digital",
+            "belege scannen app firma",
+            "spesenmanagement tool",
+            "reisekostenabrechnung online",
+            "ausgabenverwaltung software",
+            "spesentool kmu",
+        ],
+        "adjacent": [
+            "rechnungsprogramm kleinunternehmen",
+            "rechnungssoftware kmu",
+            "eingangsrechnungen digitalisieren",
+            "rechnungsfreigabe software",
+            "belegerfassung software",
+        ],
+        "trial": [
+            "spesenabrechnung software kostenlos testen",
+            "reisekosten software preise",
+            "spesen app kostenlose testversion",
+            "spesenabrechnung excel ablösen",
+        ],
+        "compare": ["spendoro alternative", "ledgerly vs quittio", "spesensoftware vergleich"],
+        "job": [
+            "buchhalter stellenangebote",
+            "reisekostenabrechnung job",
+            "sachbearbeiter spesen gehalt",
+            "ausbildung buchhaltung",
+        ],
+        "template": [
+            "spesenabrechnung vorlage excel kostenlos",
+            "reisekostenabrechnung formular pdf",
+            "rechnung vorlage word",
+            "spesenabrechnung muster",
+            "quittung vorlage kostenlos",
+        ],
+        "informational": [
+            "was ist eine spesenabrechnung",
+            "verpflegungspauschale 2026",
+            "kilometerpauschale berechnen",
+            "reisekosten steuerlich absetzen",
+        ],
+        "consumer": ["haushaltsbuch app", "ausgaben tracker privat", "taschengeld app"],
+        "other_meaning": [
+            "spesen bank überweisung",
+            "kontoführung spesen vergleich",
+            "depot spesen",
+            "spesenritter bedeutung",
+        ],
+        "competitor_login": ["spendoro login", "ledgerly kundenservice"],
+    },
+    "fr": {
+        "core": [
+            "logiciel note de frais",
+            "application note de frais",
+            "gestion des notes de frais",
+            "logiciel frais professionnels",
+            "note de frais dématérialisée",
+            "scanner justificatifs application entreprise",
+            "outil gestion des dépenses",
+            "logiciel gestion des dépenses pme",
+            "note de frais en ligne",
+            "automatisation notes de frais",
+        ],
+        "adjacent": [
+            "logiciel facturation pme",
+            "logiciel factures fournisseurs",
+            "dématérialisation factures",
+            "validation factures logiciel",
+            "saisie automatique factures",
+        ],
+        "trial": [
+            "logiciel note de frais essai gratuit",
+            "logiciel note de frais tarif",
+            "application note de frais démo",
+            "remplacer excel notes de frais",
+        ],
+        "compare": [
+            "alternative spendoro",
+            "ledgerly ou quittio",
+            "comparatif logiciel note de frais",
+        ],
+        "job": [
+            "offre emploi comptable",
+            "gestionnaire notes de frais salaire",
+            "formation comptabilité",
+            "assistant comptable recrutement",
+        ],
+        "template": [
+            "modèle note de frais excel gratuit",
+            "note de frais pdf à imprimer",
+            "modèle facture word",
+            "exemple note de frais",
+            "formulaire note de frais gratuit",
+        ],
+        "informational": [
+            "qu'est-ce qu'une note de frais",
+            "barème kilométrique 2026",
+            "indemnités repas urssaf",
+            "frais réels impôts",
+        ],
+        "consumer": [
+            "application budget personnel",
+            "suivi dépenses famille",
+            "appli comptes perso",
+        ],
+        "other_meaning": [
+            "frais de port colissimo",
+            "frais de notaire calcul",
+            "frais bancaires comparatif",
+            "frais de scolarité",
+        ],
+        "competitor_login": ["spendoro connexion", "ledgerly service client"],
+    },
+    "es": {
+        "core": [
+            "software gestión de gastos",
+            "app notas de gastos",
+            "programa gastos de empresa",
+            "gestión de gastos de viaje",
+            "digitalizar tickets empresa",
+            "software hojas de gastos",
+            "control de gastos empleados",
+            "gestión de gastos pymes",
+            "liquidación de gastos online",
+            "automatizar notas de gastos",
+        ],
+        "adjacent": [
+            "programa de facturación pymes",
+            "software facturas proveedores",
+            "digitalización de facturas",
+            "aprobación de facturas software",
+            "factura electrónica programa",
+        ],
+        "trial": [
+            "software gestión de gastos prueba gratis",
+            "app notas de gastos precio",
+            "programa gastos demo",
+            "sustituir excel hoja de gastos",
+        ],
+        "compare": ["alternativa a spendoro", "ledgerly o quittio", "comparativa software gastos"],
+        "job": [
+            "ofertas empleo contable",
+            "administrativo contable sueldo",
+            "curso contabilidad",
+            "trabajo auxiliar administrativo",
+        ],
+        "template": [
+            "plantilla hoja de gastos excel gratis",
+            "nota de gastos pdf",
+            "plantilla factura word",
+            "modelo nota de gastos",
+            "plantilla recibo gratis",
+        ],
+        "informational": [
+            "qué es una nota de gastos",
+            "dietas exentas 2026",
+            "kilometraje irpf",
+            "gastos deducibles autónomos",
+        ],
+        "consumer": ["app gastos personales", "control gastos familia", "app ahorro"],
+        "other_meaning": [
+            "gastos de envío correos",
+            "gastos de comunidad",
+            "gastos hipoteca reclamar",
+            "gastos de notaría",
+        ],
+        "competitor_login": ["spendoro iniciar sesión", "ledgerly atención al cliente"],
+    },
+    "it": {
+        "core": [
+            "software nota spese",
+            "app nota spese",
+            "gestione note spese",
+            "software rimborsi spese",
+            "nota spese digitale",
+            "scansione scontrini app aziendale",
+            "gestione spese aziendali",
+            "software trasferte dipendenti",
+            "nota spese online",
+            "automazione note spese",
+        ],
+        "adjacent": [
+            "programma fatturazione pmi",
+            "software fatture fornitori",
+            "digitalizzazione fatture",
+            "approvazione fatture software",
+            "fatturazione elettronica programma",
+        ],
+        "trial": [
+            "software nota spese prova gratuita",
+            "app nota spese prezzi",
+            "software rimborsi spese demo",
+            "sostituire excel nota spese",
+        ],
+        "compare": [
+            "alternativa a spendoro",
+            "ledgerly o quittio",
+            "confronto software nota spese",
+        ],
+        "job": [
+            "offerte lavoro contabile",
+            "impiegato amministrativo stipendio",
+            "corso contabilità",
+            "lavoro addetto note spese",
+        ],
+        "template": [
+            "modello nota spese excel gratis",
+            "nota spese pdf da stampare",
+            "modello fattura word",
+            "fac simile nota spese",
+            "modulo rimborso spese gratis",
+        ],
+        "informational": [
+            "cos'è la nota spese",
+            "rimborso chilometrico 2026",
+            "trasferta esente tasse",
+            "spese deducibili partita iva",
+        ],
+        "consumer": ["app spese personali", "bilancio familiare app", "app risparmio"],
+        "other_meaning": [
+            "spese bancarie conto corrente",
+            "spese di spedizione poste",
+            "spese condominiali",
+            "spese notarili calcolo",
+        ],
+        "competitor_login": ["spendoro accesso", "ledgerly assistenza clienti"],
+    },
+    "nl": {
+        "core": [
+            "declaratie software",
+            "onkosten app",
+            "onkostendeclaratie software",
+            "reiskosten declareren app",
+            "digitaal declareren",
+            "bonnetjes scannen app zakelijk",
+            "uitgavenbeheer software",
+            "declaraties mkb",
+            "onkosten declareren online",
+            "declaraties automatiseren",
+        ],
+        "adjacent": [
+            "factuurprogramma mkb",
+            "inkoopfacturen software",
+            "facturen digitaliseren",
+            "factuur goedkeuring software",
+            "factuurverwerking automatisch",
+        ],
+        "trial": [
+            "declaratie software gratis proberen",
+            "onkosten app prijzen",
+            "declaratie software demo",
+            "excel declaraties vervangen",
+        ],
+        "compare": [
+            "spendoro alternatief",
+            "ledgerly of quittio",
+            "declaratie software vergelijken",
+        ],
+        "job": [
+            "vacature boekhouder",
+            "administratief medewerker salaris",
+            "opleiding boekhouden",
+            "vacature financiële administratie",
+        ],
+        "template": [
+            "declaratieformulier excel gratis",
+            "onkostendeclaratie formulier pdf",
+            "factuur sjabloon word",
+            "voorbeeld declaratie",
+            "kwitantie sjabloon gratis",
+        ],
+        "informational": [
+            "wat is een onkostendeclaratie",
+            "kilometervergoeding 2026",
+            "onbelaste reiskostenvergoeding",
+            "zakelijke kosten aftrekken",
+        ],
+        "consumer": ["huishoudboekje app", "uitgaven bijhouden privé", "spaar app"],
+        "other_meaning": [
+            "declaratie zorgverzekering indienen",
+            "declaratie tandarts",
+            "verzendkosten postnl",
+            "notariskosten berekenen",
+        ],
+        "competitor_login": ["spendoro inloggen", "ledgerly klantenservice"],
+    },
+}
+# Brand campaigns: (term, category, relative clicks). {words} differ by language.
+BRAND_TERMS = (
+    ("tallybrook", "brand", 10.0),
+    ("tally brook", "brand", 1.5),
+    ("tallybrook {price}", "brand", 2.0),
+    ("tallybrook {reviews}", "brand", 1.5),
+    ("tallybrook app", "brand", 1.5),
+    ("tallybrook login", "customer", 3.5),
+    ("tallybrook {support}", "customer", 1.5),
+    ("tallybrook {cancel}", "customer", 0.4),
+    ("tallybrook {careers}", "job", 0.6),
+)
+BRAND_WORDS = {
+    "de": dict(price="preise", reviews="erfahrungen", support="hilfe", cancel="kündigen"),
+    "fr": dict(price="tarifs", reviews="avis", support="assistance", cancel="résilier"),
+    "es": dict(price="precios", reviews="opiniones", support="soporte", cancel="darse de baja"),
+    "it": dict(price="prezzi", reviews="recensioni", support="assistenza", cancel="disdetta"),
+    "nl": dict(price="prijzen", reviews="ervaringen", support="helpdesk", cancel="opzeggen"),
+}
+BRAND_CAREERS = dict(
+    de="karriere", fr="recrutement", es="empleo", it="lavora con noi", nl="vacatures"
+)
+
+# 8. Meta ads by day. A fatigued ad loses click-through as well as leads.
+FATIGUE_CTR_DECAY = 0.04  # a week, from the day it starts to fade
+
+# 9. Monthly targets by market, set before the month: the plan's spend, and
+#    the leads it should bring with a little stretch.
+TARGET_STRETCH = 1.05
+
 TAG_OBSERVATION_RATE = 0.95
 # Share of hashed emails a platform could match (enhanced conversions for leads).
 EMAIL_MATCH_PERCENT = 55
@@ -545,6 +899,7 @@ def simulate_performance(seed: int, campaign: dict, demand: dict):
                     expected=0.0 if off else expected,
                     # What the campaign would have done had it not been switched off.
                     withheld_clicks=clicks if off else 0,
+                    withheld_cost=spend if off else 0.0,
                     withheld_expected=expected if off else 0.0,
                 )
             )
@@ -719,6 +1074,223 @@ def ad_lead_weight(ad: dict, day: date) -> float:
         weeks = (day - FATIGUED["fades_from"]).days // 7 + 1
         weight *= (1 - FATIGUED["weekly_decay"]) ** weeks
     return weight
+
+
+def split_whole(total: int, weights: list[float]) -> list[int]:
+    """Split a whole number in proportion to the weights, exactly."""
+    whole = sum(weights)
+    if total <= 0 or whole <= 0:
+        return [0] * len(weights)
+    exact = [total * w / whole for w in weights]
+    parts = [int(x) for x in exact]
+    by_remainder = sorted(range(len(parts)), key=lambda i: (parts[i] - exact[i], i))
+    for i in by_remainder[: total - sum(parts)]:
+        parts[i] += 1
+    return parts
+
+
+def term_catalogue(campaign: dict) -> list[dict]:
+    """The search terms a campaign can show for, with their relative clicks."""
+    out = []
+    for language, weight in TERM_LANGUAGES[campaign["market"]].items():
+        if campaign["channel"] == BRAND_CHANNEL:
+            words = dict(BRAND_WORDS[language], careers=BRAND_CAREERS[language])
+            for template, category, clicks in BRAND_TERMS:
+                out.append(
+                    dict(
+                        term=template.format(**words),
+                        language=language,
+                        category=category,
+                        weight=weight * clicks,
+                    )
+                )
+            continue
+        for category, terms in SEARCH_TERMS[language].items():
+            ranks = [1 / (n + 1) ** 0.7 for n in range(len(terms))]
+            for term, rank in zip(terms, ranks, strict=True):
+                out.append(
+                    dict(
+                        term=term,
+                        language=language,
+                        category=category,
+                        weight=weight * TERM_CATEGORIES[category]["share"] * rank / sum(ranks),
+                    )
+                )
+    # The plain brand name is the same search in every language.
+    merged = {}
+    for row in out:
+        if row["term"] in merged:
+            merged[row["term"]]["weight"] += row["weight"]
+        else:
+            merged[row["term"]] = row
+    return list(merged.values())
+
+
+def simulate_search_terms(seed: int, campaigns: list[dict], performance: dict) -> list[tuple]:
+    """Weekly search terms of each search campaign, inside the campaign's own totals."""
+    rows = []
+    for campaign in campaigns:
+        if campaign["channel"] not in SEARCH_CHANNELS:
+            continue
+        rng = rng_for(seed, f"search_terms:{campaign['campaign_id']}")
+        catalogue = term_catalogue(campaign)
+        weeks = defaultdict(lambda: dict(clicks=0, impressions=0, cost=0.0, leads=0))
+        for row in performance[campaign["campaign_id"]]:
+            week = weeks[row["date"] - timedelta(days=row["date"].weekday())]
+            for key in ("clicks", "impressions", "cost", "leads"):
+                week[key] += row[key]
+        for start in sorted(weeks):
+            week = weeks[start]
+            if week["clicks"] == 0:
+                continue
+            weights = []
+            for term in catalogue:
+                w = term["weight"] * noise(rng, 0.35)
+                if (
+                    campaign["campaign_id"] == NEW_WASTE["campaign_id"]
+                    and term["category"] == NEW_WASTE["category"]
+                    and start >= NEW_WASTE["start"]
+                ):
+                    w *= NEW_WASTE["factor"]
+                weights.append(w)
+            clicks = split_whole(round(week["clicks"] * SEARCH_TERMS_VISIBLE), weights)
+            spec = [TERM_CATEGORIES[t["category"]] for t in catalogue]
+            cost = split_whole(
+                round(week["cost"] * SEARCH_TERMS_VISIBLE * 100),
+                [c * s["cpc"] for c, s in zip(clicks, spec, strict=True)],
+            )
+            # Wasted searches are clicked less often, so they take more impressions.
+            shown = split_whole(
+                round(week["impressions"] * SEARCH_TERMS_VISIBLE),
+                [c * (2.0 if s["waste"] else 1.0) for c, s in zip(clicks, spec, strict=True)],
+            )
+            # The week's leads fall on the listed terms, or on the clicks with no row.
+            pull = [c * s["leads"] for c, s in zip(clicks, spec, strict=True)]
+            pull.append(week["clicks"] - sum(clicks))
+            leads = [0] * len(pull)
+            for _ in range(week["leads"]):
+                leads[rng.choices(range(len(pull)), pull)[0]] += 1
+            for i, term in enumerate(catalogue):
+                if clicks[i] == 0:
+                    continue
+                rows.append(
+                    (
+                        start.isoformat(),
+                        campaign["campaign_id"],
+                        term["term"],
+                        max(shown[i], clicks[i]),
+                        clicks[i],
+                        f"{cost[i] / 100:.2f}",
+                        min(leads[i], clicks[i]),
+                    )
+                )
+    return rows
+
+
+def simulate_meta_ads_daily(seed: int, ads: list[dict], performance: dict) -> list[tuple]:
+    """Each Meta campaign's day, split between the ads running that day."""
+    by_campaign = defaultdict(list)
+    for ad in ads:
+        by_campaign[ad["campaign_id"]].append(ad)
+    rows = []
+    for campaign_id, mine in by_campaign.items():
+        rng = rng_for(seed, f"ads_daily:{campaign_id}")
+        for day in performance[campaign_id]:
+            spend = [ad_spend_weight(ad, day["date"]) * noise(rng, 0.15) for ad in mine]
+            if sum(spend) == 0:
+                continue
+            ctr = []
+            for ad in mine:
+                factor = 1.0
+                if ad["kind"] == "fatigued" and day["date"] >= FATIGUED["fades_from"]:
+                    weeks = (day["date"] - FATIGUED["fades_from"]).days // 7 + 1
+                    factor = (1 - FATIGUE_CTR_DECAY) ** weeks
+                ctr.append(factor)
+            cost = split_whole(round(day["cost"] * 100), spend)
+            shown = split_whole(day["impressions"], spend)
+            clicks = split_whole(day["clicks"], [s * c for s, c in zip(spend, ctr, strict=True)])
+            for i, ad in enumerate(mine):
+                if spend[i] == 0:
+                    continue
+                rows.append(
+                    (
+                        day["date"].isoformat(),
+                        ad["ad_id"],
+                        max(shown[i], clicks[i]),
+                        clicks[i],
+                        f"{cost[i] / 100:.2f}",
+                    )
+                )
+    return sorted(rows)
+
+
+def _search_terms_truth(campaigns: list[dict], rows: list[tuple]) -> dict:
+    """What each listed term is, and how much of the listed spend is wasted."""
+    terms, of_campaign = {}, {}
+    for campaign in campaigns:
+        if campaign["channel"] in SEARCH_CHANNELS:
+            for t in term_catalogue(campaign):
+                waste = TERM_CATEGORIES[t["category"]]["waste"]
+                terms[t["term"]] = dict(
+                    # The plain brand name is typed alike everywhere.
+                    language="any" if t["term"] in ("tallybrook", "tally brook") else t["language"],
+                    category=t["category"],
+                    waste=waste,
+                    easy_to_block_by_mistake=t["category"] in TERM_TRAPS,
+                )
+                of_campaign[(campaign["campaign_id"], t["term"])] = waste
+    spend = defaultdict(lambda: [0.0, 0.0])
+    for _, campaign_id, term, _, _, cost, _ in rows:
+        cell = spend[campaign_id]
+        cell[0] += float(cost)
+        cell[1] += float(cost) if of_campaign[(campaign_id, term)] else 0.0
+    return dict(
+        listed_share_of_clicks=SEARCH_TERMS_VISIBLE,
+        categories={
+            k: dict(waste=v["waste"], leads_per_click_against_average=v["leads"])
+            for k, v in TERM_CATEGORIES.items()
+        },
+        new_waste=dict(
+            campaign_id=NEW_WASTE["campaign_id"],
+            category=NEW_WASTE["category"],
+            start=NEW_WASTE["start"].isoformat(),
+            factor=NEW_WASTE["factor"],
+        ),
+        wasted_share_of_listed_cost={
+            campaign_id: round(wasted / total, 4) for campaign_id, (total, wasted) in spend.items()
+        },
+        terms=terms,
+    )
+
+
+def monthly_targets(campaigns: list[dict], performance: dict) -> list[tuple]:
+    """Budget and lead target by month and market, as planned before the month.
+
+    The plan knows the calendar and not the accidents: it has no budget cap,
+    no price rise and no campaign switched off for a test.
+    """
+    plan = defaultdict(lambda: [0.0, 0.0])
+    for campaign in campaigns:
+        capped = campaign["campaign_id"] == BUDGET_CAP["campaign_id"]
+        spiked = campaign["campaign_id"] == CPC_SPIKE["campaign_id"]
+        for row in performance[campaign["campaign_id"]]:
+            cost = row["cost"] + row["withheld_cost"]
+            leads = row["expected"] + row["withheld_expected"]
+            if capped and BUDGET_CAP["start"] <= row["date"] <= BUDGET_CAP["end"]:
+                cost /= BUDGET_CAP["spend"]
+                leads /= BUDGET_CAP["spend"] ** campaign["curve_b"]
+            if spiked and CPC_SPIKE["start"] <= row["date"] <= CPC_SPIKE["end"]:
+                leads *= CPC_SPIKE["cpc"]
+            cell = plan[(row["date"].strftime("%Y-%m"), campaign["market"])]
+            cell[0] += cost
+            cell[1] += leads
+    order = list(MARKETS)
+    return [
+        (month, market, round(cost / 100) * 100, round(leads * TARGET_STRETCH))
+        for (month, market), (cost, leads) in sorted(
+            plan.items(), key=lambda item: (item[0][0], order.index(item[0][1]))
+        )
+    ]
 
 
 def balance_free_email(ads: list[dict], performance: dict) -> None:
@@ -1038,6 +1610,23 @@ def generate(out_dir: Path, seed: int = DEFAULT_SEED) -> dict:
         ["week_start", "market", "organic_brand_clicks", "non_paid_leads"],
         non_paid,
     )
+    search_terms = simulate_search_terms(seed, campaigns, performance)
+    write_csv(
+        out_dir / "search_terms.csv",
+        ["week_start", "campaign_id", "search_term", "impressions", "clicks", "cost_eur", "leads"],
+        search_terms,
+    )
+    write_csv(
+        out_dir / "meta_ads_daily.csv",
+        ["date", "ad_id", "impressions", "clicks", "cost_eur"],
+        simulate_meta_ads_daily(seed, ads, performance),
+    )
+    targets = monthly_targets(campaigns, performance)
+    write_csv(
+        out_dir / "targets_monthly.csv",
+        ["month", "market", "budget_eur", "target_leads"],
+        targets,
+    )
 
     # Funnel events and deals, censored at the end of the period.
     events, deals = [], []
@@ -1265,6 +1854,12 @@ def generate(out_dir: Path, seed: int = DEFAULT_SEED) -> dict:
                 )
                 for ad in ads
             },
+        ),
+        search_terms=_search_terms_truth(campaigns, search_terms),
+        targets=dict(
+            stretch=TARGET_STRETCH,
+            note="Budget and leads of the plan: the calendar's demand, and none of the "
+            "incidents or the brand test.",
         ),
         email_matching=dict(
             rule="int(email_sha256[:8], 16) % 100 < match_percent",

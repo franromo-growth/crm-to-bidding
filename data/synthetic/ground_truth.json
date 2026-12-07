@@ -587,6 +587,1568 @@
       }
     }
   },
+  "search_terms": {
+    "listed_share_of_clicks": 0.82,
+    "categories": {
+      "core": {
+        "waste": false,
+        "leads_per_click_against_average": 1.3
+      },
+      "adjacent": {
+        "waste": false,
+        "leads_per_click_against_average": 0.9
+      },
+      "trial": {
+        "waste": false,
+        "leads_per_click_against_average": 1.6
+      },
+      "compare": {
+        "waste": false,
+        "leads_per_click_against_average": 0.8
+      },
+      "job": {
+        "waste": true,
+        "leads_per_click_against_average": 0.02
+      },
+      "template": {
+        "waste": true,
+        "leads_per_click_against_average": 0.25
+      },
+      "informational": {
+        "waste": true,
+        "leads_per_click_against_average": 0.05
+      },
+      "consumer": {
+        "waste": true,
+        "leads_per_click_against_average": 0.03
+      },
+      "other_meaning": {
+        "waste": true,
+        "leads_per_click_against_average": 0.0
+      },
+      "competitor_login": {
+        "waste": true,
+        "leads_per_click_against_average": 0.0
+      },
+      "brand": {
+        "waste": false,
+        "leads_per_click_against_average": 1.2
+      },
+      "customer": {
+        "waste": true,
+        "leads_per_click_against_average": 0.0
+      }
+    },
+    "new_waste": {
+      "campaign_id": "fr_google_search_generic",
+      "category": "template",
+      "start": "2026-04-06",
+      "factor": 3.0
+    },
+    "wasted_share_of_listed_cost": {
+      "de_google_search_brand": 0.2671,
+      "de_google_search_generic": 0.0874,
+      "de_microsoft_search": 0.0769,
+      "fr_google_search_brand": 0.2652,
+      "fr_google_search_generic": 0.0947,
+      "es_google_search_brand": 0.2654,
+      "es_google_search_generic": 0.0857,
+      "it_google_search_brand": 0.2684,
+      "it_google_search_generic": 0.0823,
+      "be_google_search_brand": 0.2451,
+      "be_google_search_generic": 0.052,
+      "nl_google_search_brand": 0.2479,
+      "nl_google_search_generic": 0.0524
+    },
+    "terms": {
+      "tallybrook": {
+        "language": "any",
+        "category": "brand",
+        "waste": false,
+        "easy_to_block_by_mistake": false
+      },
+      "tally brook": {
+        "language": "any",
+        "category": "brand",
+        "waste": false,
+        "easy_to_block_by_mistake": false
+      },
+      "tallybrook preise": {
+        "language": "de",
+        "category": "brand",
+        "waste": false,
+        "easy_to_block_by_mistake": false
+      },
+      "tallybrook erfahrungen": {
+        "language": "de",
+        "category": "brand",
+        "waste": false,
+        "easy_to_block_by_mistake": false
+      },
+      "tallybrook app": {
+        "language": "nl",
+        "category": "brand",
+        "waste": false,
+        "easy_to_block_by_mistake": false
+      },
+      "tallybrook login": {
+        "language": "nl",
+        "category": "customer",
+        "waste": true,
+        "easy_to_block_by_mistake": false
+      },
+      "tallybrook hilfe": {
+        "language": "de",
+        "category": "customer",
+        "waste": true,
+        "easy_to_block_by_mistake": false
+      },
+      "tallybrook kündigen": {
+        "language": "de",
+        "category": "customer",
+        "waste": true,
+        "easy_to_block_by_mistake": false
+      },
+      "tallybrook karriere": {
+        "language": "de",
+        "category": "job",
+        "waste": true,
+        "easy_to_block_by_mistake": false
+      },
+      "spesenabrechnung software": {
+        "language": "de",
+        "category": "core",
+        "waste": false,
+        "easy_to_block_by_mistake": false
+      },
+      "reisekostenabrechnung software": {
+        "language": "de",
+        "category": "core",
+        "waste": false,
+        "easy_to_block_by_mistake": false
+      },
+      "spesen app": {
+        "language": "de",
+        "category": "core",
+        "waste": false,
+        "easy_to_block_by_mistake": false
+      },
+      "reisekosten app": {
+        "language": "de",
+        "category": "core",
+        "waste": false,
+        "easy_to_block_by_mistake": false
+      },
+      "spesenabrechnung digital": {
+        "language": "de",
+        "category": "core",
+        "waste": false,
+        "easy_to_block_by_mistake": false
+      },
+      "belege scannen app firma": {
+        "language": "de",
+        "category": "core",
+        "waste": false,
+        "easy_to_block_by_mistake": false
+      },
+      "spesenmanagement tool": {
+        "language": "de",
+        "category": "core",
+        "waste": false,
+        "easy_to_block_by_mistake": false
+      },
+      "reisekostenabrechnung online": {
+        "language": "de",
+        "category": "core",
+        "waste": false,
+        "easy_to_block_by_mistake": false
+      },
+      "ausgabenverwaltung software": {
+        "language": "de",
+        "category": "core",
+        "waste": false,
+        "easy_to_block_by_mistake": false
+      },
+      "spesentool kmu": {
+        "language": "de",
+        "category": "core",
+        "waste": false,
+        "easy_to_block_by_mistake": false
+      },
+      "rechnungsprogramm kleinunternehmen": {
+        "language": "de",
+        "category": "adjacent",
+        "waste": false,
+        "easy_to_block_by_mistake": false
+      },
+      "rechnungssoftware kmu": {
+        "language": "de",
+        "category": "adjacent",
+        "waste": false,
+        "easy_to_block_by_mistake": false
+      },
+      "eingangsrechnungen digitalisieren": {
+        "language": "de",
+        "category": "adjacent",
+        "waste": false,
+        "easy_to_block_by_mistake": false
+      },
+      "rechnungsfreigabe software": {
+        "language": "de",
+        "category": "adjacent",
+        "waste": false,
+        "easy_to_block_by_mistake": false
+      },
+      "belegerfassung software": {
+        "language": "de",
+        "category": "adjacent",
+        "waste": false,
+        "easy_to_block_by_mistake": false
+      },
+      "spesenabrechnung software kostenlos testen": {
+        "language": "de",
+        "category": "trial",
+        "waste": false,
+        "easy_to_block_by_mistake": true
+      },
+      "reisekosten software preise": {
+        "language": "de",
+        "category": "trial",
+        "waste": false,
+        "easy_to_block_by_mistake": true
+      },
+      "spesen app kostenlose testversion": {
+        "language": "de",
+        "category": "trial",
+        "waste": false,
+        "easy_to_block_by_mistake": true
+      },
+      "spesenabrechnung excel ablösen": {
+        "language": "de",
+        "category": "trial",
+        "waste": false,
+        "easy_to_block_by_mistake": true
+      },
+      "spendoro alternative": {
+        "language": "de",
+        "category": "compare",
+        "waste": false,
+        "easy_to_block_by_mistake": true
+      },
+      "ledgerly vs quittio": {
+        "language": "de",
+        "category": "compare",
+        "waste": false,
+        "easy_to_block_by_mistake": true
+      },
+      "spesensoftware vergleich": {
+        "language": "de",
+        "category": "compare",
+        "waste": false,
+        "easy_to_block_by_mistake": true
+      },
+      "buchhalter stellenangebote": {
+        "language": "de",
+        "category": "job",
+        "waste": true,
+        "easy_to_block_by_mistake": false
+      },
+      "reisekostenabrechnung job": {
+        "language": "de",
+        "category": "job",
+        "waste": true,
+        "easy_to_block_by_mistake": false
+      },
+      "sachbearbeiter spesen gehalt": {
+        "language": "de",
+        "category": "job",
+        "waste": true,
+        "easy_to_block_by_mistake": false
+      },
+      "ausbildung buchhaltung": {
+        "language": "de",
+        "category": "job",
+        "waste": true,
+        "easy_to_block_by_mistake": false
+      },
+      "spesenabrechnung vorlage excel kostenlos": {
+        "language": "de",
+        "category": "template",
+        "waste": true,
+        "easy_to_block_by_mistake": false
+      },
+      "reisekostenabrechnung formular pdf": {
+        "language": "de",
+        "category": "template",
+        "waste": true,
+        "easy_to_block_by_mistake": false
+      },
+      "rechnung vorlage word": {
+        "language": "de",
+        "category": "template",
+        "waste": true,
+        "easy_to_block_by_mistake": false
+      },
+      "spesenabrechnung muster": {
+        "language": "de",
+        "category": "template",
+        "waste": true,
+        "easy_to_block_by_mistake": false
+      },
+      "quittung vorlage kostenlos": {
+        "language": "de",
+        "category": "template",
+        "waste": true,
+        "easy_to_block_by_mistake": false
+      },
+      "was ist eine spesenabrechnung": {
+        "language": "de",
+        "category": "informational",
+        "waste": true,
+        "easy_to_block_by_mistake": false
+      },
+      "verpflegungspauschale 2026": {
+        "language": "de",
+        "category": "informational",
+        "waste": true,
+        "easy_to_block_by_mistake": false
+      },
+      "kilometerpauschale berechnen": {
+        "language": "de",
+        "category": "informational",
+        "waste": true,
+        "easy_to_block_by_mistake": false
+      },
+      "reisekosten steuerlich absetzen": {
+        "language": "de",
+        "category": "informational",
+        "waste": true,
+        "easy_to_block_by_mistake": false
+      },
+      "haushaltsbuch app": {
+        "language": "de",
+        "category": "consumer",
+        "waste": true,
+        "easy_to_block_by_mistake": false
+      },
+      "ausgaben tracker privat": {
+        "language": "de",
+        "category": "consumer",
+        "waste": true,
+        "easy_to_block_by_mistake": false
+      },
+      "taschengeld app": {
+        "language": "de",
+        "category": "consumer",
+        "waste": true,
+        "easy_to_block_by_mistake": false
+      },
+      "spesen bank überweisung": {
+        "language": "de",
+        "category": "other_meaning",
+        "waste": true,
+        "easy_to_block_by_mistake": false
+      },
+      "kontoführung spesen vergleich": {
+        "language": "de",
+        "category": "other_meaning",
+        "waste": true,
+        "easy_to_block_by_mistake": false
+      },
+      "depot spesen": {
+        "language": "de",
+        "category": "other_meaning",
+        "waste": true,
+        "easy_to_block_by_mistake": false
+      },
+      "spesenritter bedeutung": {
+        "language": "de",
+        "category": "other_meaning",
+        "waste": true,
+        "easy_to_block_by_mistake": false
+      },
+      "spendoro login": {
+        "language": "de",
+        "category": "competitor_login",
+        "waste": true,
+        "easy_to_block_by_mistake": false
+      },
+      "ledgerly kundenservice": {
+        "language": "de",
+        "category": "competitor_login",
+        "waste": true,
+        "easy_to_block_by_mistake": false
+      },
+      "tallybrook tarifs": {
+        "language": "fr",
+        "category": "brand",
+        "waste": false,
+        "easy_to_block_by_mistake": false
+      },
+      "tallybrook avis": {
+        "language": "fr",
+        "category": "brand",
+        "waste": false,
+        "easy_to_block_by_mistake": false
+      },
+      "tallybrook assistance": {
+        "language": "fr",
+        "category": "customer",
+        "waste": true,
+        "easy_to_block_by_mistake": false
+      },
+      "tallybrook résilier": {
+        "language": "fr",
+        "category": "customer",
+        "waste": true,
+        "easy_to_block_by_mistake": false
+      },
+      "tallybrook recrutement": {
+        "language": "fr",
+        "category": "job",
+        "waste": true,
+        "easy_to_block_by_mistake": false
+      },
+      "logiciel note de frais": {
+        "language": "fr",
+        "category": "core",
+        "waste": false,
+        "easy_to_block_by_mistake": false
+      },
+      "application note de frais": {
+        "language": "fr",
+        "category": "core",
+        "waste": false,
+        "easy_to_block_by_mistake": false
+      },
+      "gestion des notes de frais": {
+        "language": "fr",
+        "category": "core",
+        "waste": false,
+        "easy_to_block_by_mistake": false
+      },
+      "logiciel frais professionnels": {
+        "language": "fr",
+        "category": "core",
+        "waste": false,
+        "easy_to_block_by_mistake": false
+      },
+      "note de frais dématérialisée": {
+        "language": "fr",
+        "category": "core",
+        "waste": false,
+        "easy_to_block_by_mistake": false
+      },
+      "scanner justificatifs application entreprise": {
+        "language": "fr",
+        "category": "core",
+        "waste": false,
+        "easy_to_block_by_mistake": false
+      },
+      "outil gestion des dépenses": {
+        "language": "fr",
+        "category": "core",
+        "waste": false,
+        "easy_to_block_by_mistake": false
+      },
+      "logiciel gestion des dépenses pme": {
+        "language": "fr",
+        "category": "core",
+        "waste": false,
+        "easy_to_block_by_mistake": false
+      },
+      "note de frais en ligne": {
+        "language": "fr",
+        "category": "core",
+        "waste": false,
+        "easy_to_block_by_mistake": false
+      },
+      "automatisation notes de frais": {
+        "language": "fr",
+        "category": "core",
+        "waste": false,
+        "easy_to_block_by_mistake": false
+      },
+      "logiciel facturation pme": {
+        "language": "fr",
+        "category": "adjacent",
+        "waste": false,
+        "easy_to_block_by_mistake": false
+      },
+      "logiciel factures fournisseurs": {
+        "language": "fr",
+        "category": "adjacent",
+        "waste": false,
+        "easy_to_block_by_mistake": false
+      },
+      "dématérialisation factures": {
+        "language": "fr",
+        "category": "adjacent",
+        "waste": false,
+        "easy_to_block_by_mistake": false
+      },
+      "validation factures logiciel": {
+        "language": "fr",
+        "category": "adjacent",
+        "waste": false,
+        "easy_to_block_by_mistake": false
+      },
+      "saisie automatique factures": {
+        "language": "fr",
+        "category": "adjacent",
+        "waste": false,
+        "easy_to_block_by_mistake": false
+      },
+      "logiciel note de frais essai gratuit": {
+        "language": "fr",
+        "category": "trial",
+        "waste": false,
+        "easy_to_block_by_mistake": true
+      },
+      "logiciel note de frais tarif": {
+        "language": "fr",
+        "category": "trial",
+        "waste": false,
+        "easy_to_block_by_mistake": true
+      },
+      "application note de frais démo": {
+        "language": "fr",
+        "category": "trial",
+        "waste": false,
+        "easy_to_block_by_mistake": true
+      },
+      "remplacer excel notes de frais": {
+        "language": "fr",
+        "category": "trial",
+        "waste": false,
+        "easy_to_block_by_mistake": true
+      },
+      "alternative spendoro": {
+        "language": "fr",
+        "category": "compare",
+        "waste": false,
+        "easy_to_block_by_mistake": true
+      },
+      "ledgerly ou quittio": {
+        "language": "fr",
+        "category": "compare",
+        "waste": false,
+        "easy_to_block_by_mistake": true
+      },
+      "comparatif logiciel note de frais": {
+        "language": "fr",
+        "category": "compare",
+        "waste": false,
+        "easy_to_block_by_mistake": true
+      },
+      "offre emploi comptable": {
+        "language": "fr",
+        "category": "job",
+        "waste": true,
+        "easy_to_block_by_mistake": false
+      },
+      "gestionnaire notes de frais salaire": {
+        "language": "fr",
+        "category": "job",
+        "waste": true,
+        "easy_to_block_by_mistake": false
+      },
+      "formation comptabilité": {
+        "language": "fr",
+        "category": "job",
+        "waste": true,
+        "easy_to_block_by_mistake": false
+      },
+      "assistant comptable recrutement": {
+        "language": "fr",
+        "category": "job",
+        "waste": true,
+        "easy_to_block_by_mistake": false
+      },
+      "modèle note de frais excel gratuit": {
+        "language": "fr",
+        "category": "template",
+        "waste": true,
+        "easy_to_block_by_mistake": false
+      },
+      "note de frais pdf à imprimer": {
+        "language": "fr",
+        "category": "template",
+        "waste": true,
+        "easy_to_block_by_mistake": false
+      },
+      "modèle facture word": {
+        "language": "fr",
+        "category": "template",
+        "waste": true,
+        "easy_to_block_by_mistake": false
+      },
+      "exemple note de frais": {
+        "language": "fr",
+        "category": "template",
+        "waste": true,
+        "easy_to_block_by_mistake": false
+      },
+      "formulaire note de frais gratuit": {
+        "language": "fr",
+        "category": "template",
+        "waste": true,
+        "easy_to_block_by_mistake": false
+      },
+      "qu'est-ce qu'une note de frais": {
+        "language": "fr",
+        "category": "informational",
+        "waste": true,
+        "easy_to_block_by_mistake": false
+      },
+      "barème kilométrique 2026": {
+        "language": "fr",
+        "category": "informational",
+        "waste": true,
+        "easy_to_block_by_mistake": false
+      },
+      "indemnités repas urssaf": {
+        "language": "fr",
+        "category": "informational",
+        "waste": true,
+        "easy_to_block_by_mistake": false
+      },
+      "frais réels impôts": {
+        "language": "fr",
+        "category": "informational",
+        "waste": true,
+        "easy_to_block_by_mistake": false
+      },
+      "application budget personnel": {
+        "language": "fr",
+        "category": "consumer",
+        "waste": true,
+        "easy_to_block_by_mistake": false
+      },
+      "suivi dépenses famille": {
+        "language": "fr",
+        "category": "consumer",
+        "waste": true,
+        "easy_to_block_by_mistake": false
+      },
+      "appli comptes perso": {
+        "language": "fr",
+        "category": "consumer",
+        "waste": true,
+        "easy_to_block_by_mistake": false
+      },
+      "frais de port colissimo": {
+        "language": "fr",
+        "category": "other_meaning",
+        "waste": true,
+        "easy_to_block_by_mistake": false
+      },
+      "frais de notaire calcul": {
+        "language": "fr",
+        "category": "other_meaning",
+        "waste": true,
+        "easy_to_block_by_mistake": false
+      },
+      "frais bancaires comparatif": {
+        "language": "fr",
+        "category": "other_meaning",
+        "waste": true,
+        "easy_to_block_by_mistake": false
+      },
+      "frais de scolarité": {
+        "language": "fr",
+        "category": "other_meaning",
+        "waste": true,
+        "easy_to_block_by_mistake": false
+      },
+      "spendoro connexion": {
+        "language": "fr",
+        "category": "competitor_login",
+        "waste": true,
+        "easy_to_block_by_mistake": false
+      },
+      "ledgerly service client": {
+        "language": "fr",
+        "category": "competitor_login",
+        "waste": true,
+        "easy_to_block_by_mistake": false
+      },
+      "tallybrook precios": {
+        "language": "es",
+        "category": "brand",
+        "waste": false,
+        "easy_to_block_by_mistake": false
+      },
+      "tallybrook opiniones": {
+        "language": "es",
+        "category": "brand",
+        "waste": false,
+        "easy_to_block_by_mistake": false
+      },
+      "tallybrook soporte": {
+        "language": "es",
+        "category": "customer",
+        "waste": true,
+        "easy_to_block_by_mistake": false
+      },
+      "tallybrook darse de baja": {
+        "language": "es",
+        "category": "customer",
+        "waste": true,
+        "easy_to_block_by_mistake": false
+      },
+      "tallybrook empleo": {
+        "language": "es",
+        "category": "job",
+        "waste": true,
+        "easy_to_block_by_mistake": false
+      },
+      "software gestión de gastos": {
+        "language": "es",
+        "category": "core",
+        "waste": false,
+        "easy_to_block_by_mistake": false
+      },
+      "app notas de gastos": {
+        "language": "es",
+        "category": "core",
+        "waste": false,
+        "easy_to_block_by_mistake": false
+      },
+      "programa gastos de empresa": {
+        "language": "es",
+        "category": "core",
+        "waste": false,
+        "easy_to_block_by_mistake": false
+      },
+      "gestión de gastos de viaje": {
+        "language": "es",
+        "category": "core",
+        "waste": false,
+        "easy_to_block_by_mistake": false
+      },
+      "digitalizar tickets empresa": {
+        "language": "es",
+        "category": "core",
+        "waste": false,
+        "easy_to_block_by_mistake": false
+      },
+      "software hojas de gastos": {
+        "language": "es",
+        "category": "core",
+        "waste": false,
+        "easy_to_block_by_mistake": false
+      },
+      "control de gastos empleados": {
+        "language": "es",
+        "category": "core",
+        "waste": false,
+        "easy_to_block_by_mistake": false
+      },
+      "gestión de gastos pymes": {
+        "language": "es",
+        "category": "core",
+        "waste": false,
+        "easy_to_block_by_mistake": false
+      },
+      "liquidación de gastos online": {
+        "language": "es",
+        "category": "core",
+        "waste": false,
+        "easy_to_block_by_mistake": false
+      },
+      "automatizar notas de gastos": {
+        "language": "es",
+        "category": "core",
+        "waste": false,
+        "easy_to_block_by_mistake": false
+      },
+      "programa de facturación pymes": {
+        "language": "es",
+        "category": "adjacent",
+        "waste": false,
+        "easy_to_block_by_mistake": false
+      },
+      "software facturas proveedores": {
+        "language": "es",
+        "category": "adjacent",
+        "waste": false,
+        "easy_to_block_by_mistake": false
+      },
+      "digitalización de facturas": {
+        "language": "es",
+        "category": "adjacent",
+        "waste": false,
+        "easy_to_block_by_mistake": false
+      },
+      "aprobación de facturas software": {
+        "language": "es",
+        "category": "adjacent",
+        "waste": false,
+        "easy_to_block_by_mistake": false
+      },
+      "factura electrónica programa": {
+        "language": "es",
+        "category": "adjacent",
+        "waste": false,
+        "easy_to_block_by_mistake": false
+      },
+      "software gestión de gastos prueba gratis": {
+        "language": "es",
+        "category": "trial",
+        "waste": false,
+        "easy_to_block_by_mistake": true
+      },
+      "app notas de gastos precio": {
+        "language": "es",
+        "category": "trial",
+        "waste": false,
+        "easy_to_block_by_mistake": true
+      },
+      "programa gastos demo": {
+        "language": "es",
+        "category": "trial",
+        "waste": false,
+        "easy_to_block_by_mistake": true
+      },
+      "sustituir excel hoja de gastos": {
+        "language": "es",
+        "category": "trial",
+        "waste": false,
+        "easy_to_block_by_mistake": true
+      },
+      "alternativa a spendoro": {
+        "language": "it",
+        "category": "compare",
+        "waste": false,
+        "easy_to_block_by_mistake": true
+      },
+      "ledgerly o quittio": {
+        "language": "it",
+        "category": "compare",
+        "waste": false,
+        "easy_to_block_by_mistake": true
+      },
+      "comparativa software gastos": {
+        "language": "es",
+        "category": "compare",
+        "waste": false,
+        "easy_to_block_by_mistake": true
+      },
+      "ofertas empleo contable": {
+        "language": "es",
+        "category": "job",
+        "waste": true,
+        "easy_to_block_by_mistake": false
+      },
+      "administrativo contable sueldo": {
+        "language": "es",
+        "category": "job",
+        "waste": true,
+        "easy_to_block_by_mistake": false
+      },
+      "curso contabilidad": {
+        "language": "es",
+        "category": "job",
+        "waste": true,
+        "easy_to_block_by_mistake": false
+      },
+      "trabajo auxiliar administrativo": {
+        "language": "es",
+        "category": "job",
+        "waste": true,
+        "easy_to_block_by_mistake": false
+      },
+      "plantilla hoja de gastos excel gratis": {
+        "language": "es",
+        "category": "template",
+        "waste": true,
+        "easy_to_block_by_mistake": false
+      },
+      "nota de gastos pdf": {
+        "language": "es",
+        "category": "template",
+        "waste": true,
+        "easy_to_block_by_mistake": false
+      },
+      "plantilla factura word": {
+        "language": "es",
+        "category": "template",
+        "waste": true,
+        "easy_to_block_by_mistake": false
+      },
+      "modelo nota de gastos": {
+        "language": "es",
+        "category": "template",
+        "waste": true,
+        "easy_to_block_by_mistake": false
+      },
+      "plantilla recibo gratis": {
+        "language": "es",
+        "category": "template",
+        "waste": true,
+        "easy_to_block_by_mistake": false
+      },
+      "qué es una nota de gastos": {
+        "language": "es",
+        "category": "informational",
+        "waste": true,
+        "easy_to_block_by_mistake": false
+      },
+      "dietas exentas 2026": {
+        "language": "es",
+        "category": "informational",
+        "waste": true,
+        "easy_to_block_by_mistake": false
+      },
+      "kilometraje irpf": {
+        "language": "es",
+        "category": "informational",
+        "waste": true,
+        "easy_to_block_by_mistake": false
+      },
+      "gastos deducibles autónomos": {
+        "language": "es",
+        "category": "informational",
+        "waste": true,
+        "easy_to_block_by_mistake": false
+      },
+      "app gastos personales": {
+        "language": "es",
+        "category": "consumer",
+        "waste": true,
+        "easy_to_block_by_mistake": false
+      },
+      "control gastos familia": {
+        "language": "es",
+        "category": "consumer",
+        "waste": true,
+        "easy_to_block_by_mistake": false
+      },
+      "app ahorro": {
+        "language": "es",
+        "category": "consumer",
+        "waste": true,
+        "easy_to_block_by_mistake": false
+      },
+      "gastos de envío correos": {
+        "language": "es",
+        "category": "other_meaning",
+        "waste": true,
+        "easy_to_block_by_mistake": false
+      },
+      "gastos de comunidad": {
+        "language": "es",
+        "category": "other_meaning",
+        "waste": true,
+        "easy_to_block_by_mistake": false
+      },
+      "gastos hipoteca reclamar": {
+        "language": "es",
+        "category": "other_meaning",
+        "waste": true,
+        "easy_to_block_by_mistake": false
+      },
+      "gastos de notaría": {
+        "language": "es",
+        "category": "other_meaning",
+        "waste": true,
+        "easy_to_block_by_mistake": false
+      },
+      "spendoro iniciar sesión": {
+        "language": "es",
+        "category": "competitor_login",
+        "waste": true,
+        "easy_to_block_by_mistake": false
+      },
+      "ledgerly atención al cliente": {
+        "language": "es",
+        "category": "competitor_login",
+        "waste": true,
+        "easy_to_block_by_mistake": false
+      },
+      "tallybrook prezzi": {
+        "language": "it",
+        "category": "brand",
+        "waste": false,
+        "easy_to_block_by_mistake": false
+      },
+      "tallybrook recensioni": {
+        "language": "it",
+        "category": "brand",
+        "waste": false,
+        "easy_to_block_by_mistake": false
+      },
+      "tallybrook assistenza": {
+        "language": "it",
+        "category": "customer",
+        "waste": true,
+        "easy_to_block_by_mistake": false
+      },
+      "tallybrook disdetta": {
+        "language": "it",
+        "category": "customer",
+        "waste": true,
+        "easy_to_block_by_mistake": false
+      },
+      "tallybrook lavora con noi": {
+        "language": "it",
+        "category": "job",
+        "waste": true,
+        "easy_to_block_by_mistake": false
+      },
+      "software nota spese": {
+        "language": "it",
+        "category": "core",
+        "waste": false,
+        "easy_to_block_by_mistake": false
+      },
+      "app nota spese": {
+        "language": "it",
+        "category": "core",
+        "waste": false,
+        "easy_to_block_by_mistake": false
+      },
+      "gestione note spese": {
+        "language": "it",
+        "category": "core",
+        "waste": false,
+        "easy_to_block_by_mistake": false
+      },
+      "software rimborsi spese": {
+        "language": "it",
+        "category": "core",
+        "waste": false,
+        "easy_to_block_by_mistake": false
+      },
+      "nota spese digitale": {
+        "language": "it",
+        "category": "core",
+        "waste": false,
+        "easy_to_block_by_mistake": false
+      },
+      "scansione scontrini app aziendale": {
+        "language": "it",
+        "category": "core",
+        "waste": false,
+        "easy_to_block_by_mistake": false
+      },
+      "gestione spese aziendali": {
+        "language": "it",
+        "category": "core",
+        "waste": false,
+        "easy_to_block_by_mistake": false
+      },
+      "software trasferte dipendenti": {
+        "language": "it",
+        "category": "core",
+        "waste": false,
+        "easy_to_block_by_mistake": false
+      },
+      "nota spese online": {
+        "language": "it",
+        "category": "core",
+        "waste": false,
+        "easy_to_block_by_mistake": false
+      },
+      "automazione note spese": {
+        "language": "it",
+        "category": "core",
+        "waste": false,
+        "easy_to_block_by_mistake": false
+      },
+      "programma fatturazione pmi": {
+        "language": "it",
+        "category": "adjacent",
+        "waste": false,
+        "easy_to_block_by_mistake": false
+      },
+      "software fatture fornitori": {
+        "language": "it",
+        "category": "adjacent",
+        "waste": false,
+        "easy_to_block_by_mistake": false
+      },
+      "digitalizzazione fatture": {
+        "language": "it",
+        "category": "adjacent",
+        "waste": false,
+        "easy_to_block_by_mistake": false
+      },
+      "approvazione fatture software": {
+        "language": "it",
+        "category": "adjacent",
+        "waste": false,
+        "easy_to_block_by_mistake": false
+      },
+      "fatturazione elettronica programma": {
+        "language": "it",
+        "category": "adjacent",
+        "waste": false,
+        "easy_to_block_by_mistake": false
+      },
+      "software nota spese prova gratuita": {
+        "language": "it",
+        "category": "trial",
+        "waste": false,
+        "easy_to_block_by_mistake": true
+      },
+      "app nota spese prezzi": {
+        "language": "it",
+        "category": "trial",
+        "waste": false,
+        "easy_to_block_by_mistake": true
+      },
+      "software rimborsi spese demo": {
+        "language": "it",
+        "category": "trial",
+        "waste": false,
+        "easy_to_block_by_mistake": true
+      },
+      "sostituire excel nota spese": {
+        "language": "it",
+        "category": "trial",
+        "waste": false,
+        "easy_to_block_by_mistake": true
+      },
+      "confronto software nota spese": {
+        "language": "it",
+        "category": "compare",
+        "waste": false,
+        "easy_to_block_by_mistake": true
+      },
+      "offerte lavoro contabile": {
+        "language": "it",
+        "category": "job",
+        "waste": true,
+        "easy_to_block_by_mistake": false
+      },
+      "impiegato amministrativo stipendio": {
+        "language": "it",
+        "category": "job",
+        "waste": true,
+        "easy_to_block_by_mistake": false
+      },
+      "corso contabilità": {
+        "language": "it",
+        "category": "job",
+        "waste": true,
+        "easy_to_block_by_mistake": false
+      },
+      "lavoro addetto note spese": {
+        "language": "it",
+        "category": "job",
+        "waste": true,
+        "easy_to_block_by_mistake": false
+      },
+      "modello nota spese excel gratis": {
+        "language": "it",
+        "category": "template",
+        "waste": true,
+        "easy_to_block_by_mistake": false
+      },
+      "nota spese pdf da stampare": {
+        "language": "it",
+        "category": "template",
+        "waste": true,
+        "easy_to_block_by_mistake": false
+      },
+      "modello fattura word": {
+        "language": "it",
+        "category": "template",
+        "waste": true,
+        "easy_to_block_by_mistake": false
+      },
+      "fac simile nota spese": {
+        "language": "it",
+        "category": "template",
+        "waste": true,
+        "easy_to_block_by_mistake": false
+      },
+      "modulo rimborso spese gratis": {
+        "language": "it",
+        "category": "template",
+        "waste": true,
+        "easy_to_block_by_mistake": false
+      },
+      "cos'è la nota spese": {
+        "language": "it",
+        "category": "informational",
+        "waste": true,
+        "easy_to_block_by_mistake": false
+      },
+      "rimborso chilometrico 2026": {
+        "language": "it",
+        "category": "informational",
+        "waste": true,
+        "easy_to_block_by_mistake": false
+      },
+      "trasferta esente tasse": {
+        "language": "it",
+        "category": "informational",
+        "waste": true,
+        "easy_to_block_by_mistake": false
+      },
+      "spese deducibili partita iva": {
+        "language": "it",
+        "category": "informational",
+        "waste": true,
+        "easy_to_block_by_mistake": false
+      },
+      "app spese personali": {
+        "language": "it",
+        "category": "consumer",
+        "waste": true,
+        "easy_to_block_by_mistake": false
+      },
+      "bilancio familiare app": {
+        "language": "it",
+        "category": "consumer",
+        "waste": true,
+        "easy_to_block_by_mistake": false
+      },
+      "app risparmio": {
+        "language": "it",
+        "category": "consumer",
+        "waste": true,
+        "easy_to_block_by_mistake": false
+      },
+      "spese bancarie conto corrente": {
+        "language": "it",
+        "category": "other_meaning",
+        "waste": true,
+        "easy_to_block_by_mistake": false
+      },
+      "spese di spedizione poste": {
+        "language": "it",
+        "category": "other_meaning",
+        "waste": true,
+        "easy_to_block_by_mistake": false
+      },
+      "spese condominiali": {
+        "language": "it",
+        "category": "other_meaning",
+        "waste": true,
+        "easy_to_block_by_mistake": false
+      },
+      "spese notarili calcolo": {
+        "language": "it",
+        "category": "other_meaning",
+        "waste": true,
+        "easy_to_block_by_mistake": false
+      },
+      "spendoro accesso": {
+        "language": "it",
+        "category": "competitor_login",
+        "waste": true,
+        "easy_to_block_by_mistake": false
+      },
+      "ledgerly assistenza clienti": {
+        "language": "it",
+        "category": "competitor_login",
+        "waste": true,
+        "easy_to_block_by_mistake": false
+      },
+      "tallybrook prijzen": {
+        "language": "nl",
+        "category": "brand",
+        "waste": false,
+        "easy_to_block_by_mistake": false
+      },
+      "tallybrook ervaringen": {
+        "language": "nl",
+        "category": "brand",
+        "waste": false,
+        "easy_to_block_by_mistake": false
+      },
+      "tallybrook helpdesk": {
+        "language": "nl",
+        "category": "customer",
+        "waste": true,
+        "easy_to_block_by_mistake": false
+      },
+      "tallybrook opzeggen": {
+        "language": "nl",
+        "category": "customer",
+        "waste": true,
+        "easy_to_block_by_mistake": false
+      },
+      "tallybrook vacatures": {
+        "language": "nl",
+        "category": "job",
+        "waste": true,
+        "easy_to_block_by_mistake": false
+      },
+      "declaratie software": {
+        "language": "nl",
+        "category": "core",
+        "waste": false,
+        "easy_to_block_by_mistake": false
+      },
+      "onkosten app": {
+        "language": "nl",
+        "category": "core",
+        "waste": false,
+        "easy_to_block_by_mistake": false
+      },
+      "onkostendeclaratie software": {
+        "language": "nl",
+        "category": "core",
+        "waste": false,
+        "easy_to_block_by_mistake": false
+      },
+      "reiskosten declareren app": {
+        "language": "nl",
+        "category": "core",
+        "waste": false,
+        "easy_to_block_by_mistake": false
+      },
+      "digitaal declareren": {
+        "language": "nl",
+        "category": "core",
+        "waste": false,
+        "easy_to_block_by_mistake": false
+      },
+      "bonnetjes scannen app zakelijk": {
+        "language": "nl",
+        "category": "core",
+        "waste": false,
+        "easy_to_block_by_mistake": false
+      },
+      "uitgavenbeheer software": {
+        "language": "nl",
+        "category": "core",
+        "waste": false,
+        "easy_to_block_by_mistake": false
+      },
+      "declaraties mkb": {
+        "language": "nl",
+        "category": "core",
+        "waste": false,
+        "easy_to_block_by_mistake": false
+      },
+      "onkosten declareren online": {
+        "language": "nl",
+        "category": "core",
+        "waste": false,
+        "easy_to_block_by_mistake": false
+      },
+      "declaraties automatiseren": {
+        "language": "nl",
+        "category": "core",
+        "waste": false,
+        "easy_to_block_by_mistake": false
+      },
+      "factuurprogramma mkb": {
+        "language": "nl",
+        "category": "adjacent",
+        "waste": false,
+        "easy_to_block_by_mistake": false
+      },
+      "inkoopfacturen software": {
+        "language": "nl",
+        "category": "adjacent",
+        "waste": false,
+        "easy_to_block_by_mistake": false
+      },
+      "facturen digitaliseren": {
+        "language": "nl",
+        "category": "adjacent",
+        "waste": false,
+        "easy_to_block_by_mistake": false
+      },
+      "factuur goedkeuring software": {
+        "language": "nl",
+        "category": "adjacent",
+        "waste": false,
+        "easy_to_block_by_mistake": false
+      },
+      "factuurverwerking automatisch": {
+        "language": "nl",
+        "category": "adjacent",
+        "waste": false,
+        "easy_to_block_by_mistake": false
+      },
+      "declaratie software gratis proberen": {
+        "language": "nl",
+        "category": "trial",
+        "waste": false,
+        "easy_to_block_by_mistake": true
+      },
+      "onkosten app prijzen": {
+        "language": "nl",
+        "category": "trial",
+        "waste": false,
+        "easy_to_block_by_mistake": true
+      },
+      "declaratie software demo": {
+        "language": "nl",
+        "category": "trial",
+        "waste": false,
+        "easy_to_block_by_mistake": true
+      },
+      "excel declaraties vervangen": {
+        "language": "nl",
+        "category": "trial",
+        "waste": false,
+        "easy_to_block_by_mistake": true
+      },
+      "spendoro alternatief": {
+        "language": "nl",
+        "category": "compare",
+        "waste": false,
+        "easy_to_block_by_mistake": true
+      },
+      "ledgerly of quittio": {
+        "language": "nl",
+        "category": "compare",
+        "waste": false,
+        "easy_to_block_by_mistake": true
+      },
+      "declaratie software vergelijken": {
+        "language": "nl",
+        "category": "compare",
+        "waste": false,
+        "easy_to_block_by_mistake": true
+      },
+      "vacature boekhouder": {
+        "language": "nl",
+        "category": "job",
+        "waste": true,
+        "easy_to_block_by_mistake": false
+      },
+      "administratief medewerker salaris": {
+        "language": "nl",
+        "category": "job",
+        "waste": true,
+        "easy_to_block_by_mistake": false
+      },
+      "opleiding boekhouden": {
+        "language": "nl",
+        "category": "job",
+        "waste": true,
+        "easy_to_block_by_mistake": false
+      },
+      "vacature financiële administratie": {
+        "language": "nl",
+        "category": "job",
+        "waste": true,
+        "easy_to_block_by_mistake": false
+      },
+      "declaratieformulier excel gratis": {
+        "language": "nl",
+        "category": "template",
+        "waste": true,
+        "easy_to_block_by_mistake": false
+      },
+      "onkostendeclaratie formulier pdf": {
+        "language": "nl",
+        "category": "template",
+        "waste": true,
+        "easy_to_block_by_mistake": false
+      },
+      "factuur sjabloon word": {
+        "language": "nl",
+        "category": "template",
+        "waste": true,
+        "easy_to_block_by_mistake": false
+      },
+      "voorbeeld declaratie": {
+        "language": "nl",
+        "category": "template",
+        "waste": true,
+        "easy_to_block_by_mistake": false
+      },
+      "kwitantie sjabloon gratis": {
+        "language": "nl",
+        "category": "template",
+        "waste": true,
+        "easy_to_block_by_mistake": false
+      },
+      "wat is een onkostendeclaratie": {
+        "language": "nl",
+        "category": "informational",
+        "waste": true,
+        "easy_to_block_by_mistake": false
+      },
+      "kilometervergoeding 2026": {
+        "language": "nl",
+        "category": "informational",
+        "waste": true,
+        "easy_to_block_by_mistake": false
+      },
+      "onbelaste reiskostenvergoeding": {
+        "language": "nl",
+        "category": "informational",
+        "waste": true,
+        "easy_to_block_by_mistake": false
+      },
+      "zakelijke kosten aftrekken": {
+        "language": "nl",
+        "category": "informational",
+        "waste": true,
+        "easy_to_block_by_mistake": false
+      },
+      "huishoudboekje app": {
+        "language": "nl",
+        "category": "consumer",
+        "waste": true,
+        "easy_to_block_by_mistake": false
+      },
+      "uitgaven bijhouden privé": {
+        "language": "nl",
+        "category": "consumer",
+        "waste": true,
+        "easy_to_block_by_mistake": false
+      },
+      "spaar app": {
+        "language": "nl",
+        "category": "consumer",
+        "waste": true,
+        "easy_to_block_by_mistake": false
+      },
+      "declaratie zorgverzekering indienen": {
+        "language": "nl",
+        "category": "other_meaning",
+        "waste": true,
+        "easy_to_block_by_mistake": false
+      },
+      "declaratie tandarts": {
+        "language": "nl",
+        "category": "other_meaning",
+        "waste": true,
+        "easy_to_block_by_mistake": false
+      },
+      "verzendkosten postnl": {
+        "language": "nl",
+        "category": "other_meaning",
+        "waste": true,
+        "easy_to_block_by_mistake": false
+      },
+      "notariskosten berekenen": {
+        "language": "nl",
+        "category": "other_meaning",
+        "waste": true,
+        "easy_to_block_by_mistake": false
+      },
+      "spendoro inloggen": {
+        "language": "nl",
+        "category": "competitor_login",
+        "waste": true,
+        "easy_to_block_by_mistake": false
+      },
+      "ledgerly klantenservice": {
+        "language": "nl",
+        "category": "competitor_login",
+        "waste": true,
+        "easy_to_block_by_mistake": false
+      }
+    }
+  },
+  "targets": {
+    "stretch": 1.05,
+    "note": "Budget and leads of the plan: the calendar's demand, and none of the incidents or the brand test."
+  },
   "email_matching": {
     "rule": "int(email_sha256[:8], 16) % 100 < match_percent",
     "match_percent": 55,
