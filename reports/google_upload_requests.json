@@ -22,61 +22,44 @@
       },
       "events": [
         {
-          "eventTimestamp": "2026-06-24T04:00:18Z",
-          "transactionId": "L007951-mql",
+          "eventTimestamp": "2026-06-24T16:54:30Z",
+          "transactionId": "L007771-mql",
           "eventSource": "WEB",
-          "conversionValue": 198.93,
+          "conversionValue": 640.36,
           "currency": "EUR",
           "adIdentifiers": {
-            "gclid": "Cj0KCQ7ZlIStOjvzFWJX8Mw56yd0U3dcqU3JgqLF7ofI1ACcru3lo0BfJDH3mt7y"
+            "gbraid": "0AAAAA2TH3UJTR2zdidw9ZPDoJmMnC1LCqtza8S1PHR9in"
           },
           "userData": {
             "userIdentifiers": [
               {
-                "emailAddress": "9af3f3950b50a8e11e88dd7e4cda5b3244d65dbd053e782fabb4e7a5881ed0ef"
+                "emailAddress": "7c710d29cd7df6fd82416c2f81c395629a79f99117ce279a364b73c6b60d4ff5"
               }
             ]
           }
         },
         {
-          "eventTimestamp": "2026-06-24T08:08:43Z",
-          "transactionId": "L007942-mql",
+          "eventTimestamp": "2026-06-24T19:06:49Z",
+          "transactionId": "L007802-mql",
           "eventSource": "WEB",
-          "conversionValue": 310.71,
+          "conversionValue": 342.92,
           "currency": "EUR",
           "adIdentifiers": {
-            "gclid": "Cj0KCQbfpqpM7mrskO8DqKuipc6vJfFNGjjgmv9amZR-awnem31X5JMZvxL93sTr"
+            "gclid": "Cj0KCQTwc7DUhk0kZvDTOmq9J4EIEnV2xlMmYMhe5aD2B2RcIMR_VAzQHen7k5KN"
           },
           "userData": {
             "userIdentifiers": [
               {
-                "emailAddress": "b74b1a91a0c5c8c79fdf0d6da132cffa1e26fb7f62584bc47e1ce2310a7626e2"
-              }
-            ]
-          }
-        },
-        {
-          "eventTimestamp": "2026-06-24T15:04:00Z",
-          "transactionId": "L007933-mql",
-          "eventSource": "WEB",
-          "conversionValue": 721.58,
-          "currency": "EUR",
-          "adIdentifiers": {
-            "gclid": "Cj0KCQyhV5V1xDqIGdmfStjvQxhp6sd4N5OnhHNychdLdnRGT0ejRTxl_vqaXQjn"
-          },
-          "userData": {
-            "userIdentifiers": [
-              {
-                "emailAddress": "195ad9058f0cc174a8f116e51fb5d9ecc7cc8edca544c57448b48376c2802353"
+                "emailAddress": "03e7320553183e6bf3ca4190eb6744bdb0e08acf9dbc0128a1b98a8d86838384"
               }
             ]
           }
         },
         {
           "eventTimestamp": "2026-06-24T19:56:27Z",
-          "transactionId": "L007947-mql",
+          "transactionId": "L007812-mql",
           "eventSource": "WEB",
-          "conversionValue": 356.78,
+          "conversionValue": 359.88,
           "currency": "EUR",
           "adIdentifiers": {
             "gclid": "Cj0KCQeNchiZIIb47ePpbIuHpFDRYPeDFyNkTTuWDcnoT6lJKO2PUVzGkIXnMyBO"
@@ -84,64 +67,50 @@
           "userData": {
             "userIdentifiers": [
               {
-                "emailAddress": "6d117954dcf629323db5f398cac21b373a08c2275312666b12a27f6ca9a53192"
+                "emailAddress": "4a7eb4843c2a88ee6f083f5fbd4c6b6fecba947d4e452de9a8d8f6e62031ab59"
               }
             ]
           }
         },
         {
-          "eventTimestamp": "2026-06-25T02:39:09Z",
-          "transactionId": "L007939-mql",
+          "eventTimestamp": "2026-06-25T03:50:30Z",
+          "transactionId": "L007827-mql",
           "eventSource": "WEB",
-          "conversionValue": 200.05,
+          "conversionValue": 197.9,
           "currency": "EUR",
           "adIdentifiers": {
-            "gclid": "Cj0KCQUl6l3m5m3mvAXx69DjMWRaG9OfHIO5RO4HxRg-3Fm3IecxPwfgJVPwVy52"
+            "gclid": "Cj0KCQd7mOaM87UhKB7HUofAjG8uPifWCvGc2PJrDpUKHi9271dnmWyK8z58Fa9N"
           },
           "userData": {
             "userIdentifiers": [
               {
-                "emailAddress": "c619b86d0d206fa91f236ab1b52b9646c6bd25cb2f3fff70ea9998e3524e74b4"
+                "emailAddress": "24c4d46f0cc8f361f7b324f02fbb750c1deec1912e56670b794464c8bce1b090"
               }
             ]
           }
         },
         {
-          "eventTimestamp": "2026-06-25T03:07:06Z",
-          "transactionId": "L007959-mql",
+          "eventTimestamp": "2026-06-25T07:57:22Z",
+          "transactionId": "L007779-mql",
           "eventSource": "WEB",
-          "conversionValue": 279.1,
-          "currency": "EUR",
-          "userData": {
-            "userIdentifiers": [
-              {
-                "emailAddress": "1b8876b3aa10a7ee25db2884f52cf331a8f89e534588c439baa0a536f7b0452e"
-              }
-            ]
-          }
-        },
-        {
-          "eventTimestamp": "2026-06-25T08:52:47Z",
-          "transactionId": "L007936-mql",
-          "eventSource": "WEB",
-          "conversionValue": 336.0,
+          "conversionValue": 357.72,
           "currency": "EUR",
           "adIdentifiers": {
-            "gclid": "Cj0KCQtlADV4AFoNz-tlh9mC3p3z_b2yl2I4DyHremfgZ8KPSE22r2gDwtWd3hUy"
+            "gclid": "Cj0KCQnej4t8DgRbK42GGrPpBtt7wCOnkvCWHhrHvDKrL7RbGrzOZWY6dKhQa5IH"
           },
           "userData": {
             "userIdentifiers": [
               {
-                "emailAddress": "dfaafb74521d9cd2657e35b26a7c9834d4fe31db6aa53f1779c502cf48ab5863"
+                "emailAddress": "3841845a889862e7318b72e52c2851eba4db69d3ec6194bd35ed27e10d8d0193"
               }
             ]
           }
         },
         {
           "eventTimestamp": "2026-06-25T11:11:49Z",
-          "transactionId": "L007941-mql",
+          "transactionId": "L007810-mql",
           "eventSource": "WEB",
-          "conversionValue": 331.34,
+          "conversionValue": 334.19,
           "currency": "EUR",
           "adIdentifiers": {
             "gclid": "Cj0KCQjXi1bmE2uf0jCGW3uBLKC8r6vgsBbKHh3yeKtHsEZRxQXaL_fyFE4StCN-"
@@ -149,135 +118,180 @@
           "userData": {
             "userIdentifiers": [
               {
-                "emailAddress": "c0aebc2dd54072606a96494d75743d2b0b8f06c246b8291cbcfd33e23a9ad8c1"
+                "emailAddress": "ed616f94f64d15a3d85743856697bf6320b6a5d510ae6f7961c85658bf2d07a2"
               }
             ]
           }
         },
         {
-          "eventTimestamp": "2026-06-25T20:16:14Z",
-          "transactionId": "L007966-mql",
+          "eventTimestamp": "2026-06-25T17:32:27Z",
+          "transactionId": "L007841-mql",
           "eventSource": "WEB",
-          "conversionValue": 190.71,
+          "conversionValue": 178.64,
           "currency": "EUR",
-          "adIdentifiers": {
-            "gclid": "Cj0KCQFNn4Yzwd6UafNj88XArIpbgSz_huJXR59g5ZrqxeJRjB6gpWSWO3MLZVDD"
-          },
           "userData": {
             "userIdentifiers": [
               {
-                "emailAddress": "1da04de53ad36b7583d36fa47c3b953f981e579cc9fc0f3be5833250555c70d7"
+                "emailAddress": "e42e827367dd6584bcecd260f4092ba00a9b628160afc78ea655b0fe53b2d4da"
               }
             ]
           }
         },
         {
-          "eventTimestamp": "2026-06-26T04:49:30Z",
-          "transactionId": "L007972-mql",
+          "eventTimestamp": "2026-06-26T13:06:26Z",
+          "transactionId": "L007821-mql",
           "eventSource": "WEB",
-          "conversionValue": 352.45,
+          "conversionValue": 344.04,
           "currency": "EUR",
           "adIdentifiers": {
-            "gclid": "Cj0KCQWOT4RH__BeNyJmdsafkpJY1lOYXlBjtUA-Yi27EikTVLUV69uwdPzorAlp"
+            "gclid": "Cj0KCQ6LPsZW5k2EX1YYIIc7ECXLsvQBLvYEW9BbutX1binlvFkVnNTc4CaNESnG"
           },
           "userData": {
             "userIdentifiers": [
               {
-                "emailAddress": "251ca058813c110662c699243c465d139a2d7a431755c14aef79b64211bd6d1b"
+                "emailAddress": "c0e86681d78846f98f10d328e40356c009dc4bdf630ea6c3c3aa58696ae4899c"
               }
             ]
           }
         },
         {
-          "eventTimestamp": "2026-06-26T10:25:38Z",
-          "transactionId": "L007988-mql",
+          "eventTimestamp": "2026-06-26T15:28:15Z",
+          "transactionId": "L007811-mql",
           "eventSource": "WEB",
-          "conversionValue": 198.93,
+          "conversionValue": 578.03,
           "currency": "EUR",
-          "adIdentifiers": {
-            "gclid": "Cj0KCQQ6c6_5475H_k89sxkjALQZplAzkAQQu9828Le7_yYlnjSanb62Y_RpruMQ"
-          },
           "userData": {
             "userIdentifiers": [
               {
-                "emailAddress": "8aedec415286587b3376727734ee1e295b9b21e85772947d802ca87cd1f98aaa"
+                "emailAddress": "a489c09f6a4a652995b0e6f2e0f51c5a48cf72e7c5c5758bf35c8dd6d1cec86b"
               }
             ]
           }
         },
         {
-          "eventTimestamp": "2026-06-27T14:15:43Z",
-          "transactionId": "L007998-mql",
+          "eventTimestamp": "2026-06-26T15:31:52Z",
+          "transactionId": "L007822-mql",
           "eventSource": "WEB",
-          "conversionValue": 171.31,
+          "conversionValue": 344.04,
           "currency": "EUR",
           "adIdentifiers": {
-            "gclid": "Cj0KCQtCL02gcj78haam3Hrk9Flk1-RX3DzGSufqko5Z-WfOdIPPOWIb3_04cE0q"
+            "gclid": "Cj0KCQ6E4GjbZRuZW1oqTjKW9AwABVuhfOsp1KO5nbMtWVA6-lkThVBtFGSX6-wJ"
           },
           "userData": {
             "userIdentifiers": [
               {
-                "emailAddress": "fc140f484ac0b460e6b2060989bb34fa467b339b3b6c5c3ead21c1ec96f76bba"
+                "emailAddress": "bc8ae5b7d4299c29b75baeca062034ba4ebdc1619c5389daffdcc24479a103b1"
               }
             ]
           }
         },
         {
-          "eventTimestamp": "2026-06-27T20:35:24Z",
-          "transactionId": "L008017-mql",
+          "eventTimestamp": "2026-06-27T01:30:19Z",
+          "transactionId": "L007819-mql",
           "eventSource": "WEB",
-          "conversionValue": 687.89,
+          "conversionValue": 640.36,
           "currency": "EUR",
           "adIdentifiers": {
-            "gclid": "Cj0KCQx3dCIm1qxKwXR1X2JUNEf1m-1rHtDoddum5P8vXqmUUXV4GoL65yYeG2PL"
+            "gclid": "Cj0KCQoTb7qgm_gyBQ5Sd1-CDvvafbxkM_Wcjrr_d6pGSOCrVseZQdL4ToyI_tM7"
           },
           "userData": {
             "userIdentifiers": [
               {
-                "emailAddress": "a072f18a39b04aa3e241ebd0cf018bc0a194b25aa5b19a636a87609ccf709cc5"
+                "emailAddress": "7f4a758bfb4582944eefe80c60e3a93e80253737c1e5281fef465be48075b06e"
               }
             ]
           }
         },
         {
-          "eventTimestamp": "2026-06-28T05:53:04Z",
-          "transactionId": "L007980-mql",
+          "eventTimestamp": "2026-06-27T06:28:09Z",
+          "transactionId": "L007820-mql",
           "eventSource": "WEB",
-          "conversionValue": 200.05,
+          "conversionValue": 642.46,
           "currency": "EUR",
           "adIdentifiers": {
-            "gclid": "Cj0KCQBQplqs0FeR9M94gxQJ2RFI0NxPM-xASmCIng2i-bbGyInTIar4odurwxfS"
+            "gclid": "Cj0KCQ3PRdC-e5_BNuXhwowpY7nU4R9on3cxt0Gleqr1Z19nVtx2MEIggJM0ZJa_"
           },
           "userData": {
             "userIdentifiers": [
               {
-                "emailAddress": "da60bdaaecb28b7823b899a593bf8c51cfde77c390b22ac2746e07120a1d4ef2"
+                "emailAddress": "2f16296308b0562bc7be9c08e314a9f87abcca886dfb4c519f9f369ea81ad46a"
               }
             ]
           }
         },
         {
-          "eventTimestamp": "2026-06-28T07:55:44Z",
-          "transactionId": "L008006-mql",
+          "eventTimestamp": "2026-06-27T14:16:18Z",
+          "transactionId": "L007839-mql",
           "eventSource": "WEB",
-          "conversionValue": 352.45,
+          "conversionValue": 197.9,
           "currency": "EUR",
           "adIdentifiers": {
-            "gbraid": "0AAAAA29gYxPIn99keh4IGG7aYI1-Yt54gkpkz1PmIqbfm"
+            "gclid": "Cj0KCQcz4waTol6Q-duuWa2rI6VV7dgm9ad9ahfCYBJbT2rjACUR-A2jzwtBHxqF"
           },
           "userData": {
             "userIdentifiers": [
               {
-                "emailAddress": "3cf3531629368ec27371c94d6acdaf4ebfd4c2254131955d6921a5690fc3c1e4"
+                "emailAddress": "13a3d9e4b417b08aac092e754697bc7a031888bba9ecf3097fb7b7591be44bcb"
+              }
+            ]
+          }
+        },
+        {
+          "eventTimestamp": "2026-06-27T14:29:42Z",
+          "transactionId": "L007842-mql",
+          "eventSource": "WEB",
+          "conversionValue": 206.44,
+          "currency": "EUR",
+          "adIdentifiers": {
+            "gclid": "Cj0KCQX05K0erZDcLVt9Dt-ayHIjCXSRJQrn-4nyRChGmcnBM8QH5uYFurn4zuNa"
+          },
+          "userData": {
+            "userIdentifiers": [
+              {
+                "emailAddress": "5fec7717d3c73901d8d077201a5422c074c374ff72eadee46378e7340cf4c582"
+              }
+            ]
+          }
+        },
+        {
+          "eventTimestamp": "2026-06-27T19:24:40Z",
+          "transactionId": "L007823-mql",
+          "eventSource": "WEB",
+          "conversionValue": 197.9,
+          "currency": "EUR",
+          "adIdentifiers": {
+            "gclid": "Cj0KCQ_BIqjDCEAD9ah6LaLG8IPispGr5ZAEhInLZt_BU4tRkH2Fawq1gs4Jwv1A"
+          },
+          "userData": {
+            "userIdentifiers": [
+              {
+                "emailAddress": "b8a2842f27f89edae6c2fac2f96480a902fd21455f6a187c0238284b5163e7ef"
+              }
+            ]
+          }
+        },
+        {
+          "eventTimestamp": "2026-06-27T22:09:42Z",
+          "transactionId": "L007850-mql",
+          "eventSource": "WEB",
+          "conversionValue": 342.92,
+          "currency": "EUR",
+          "adIdentifiers": {
+            "gclid": "Cj0KCQ4Bl5bNwPradF4jo7siNT2UJQWSHROgyR8A1BNXINtNinoGOyMCVh6mseIN"
+          },
+          "userData": {
+            "userIdentifiers": [
+              {
+                "emailAddress": "d0a7c8cefef1d9c1d8cfb06021dba0b0e67ece54981d6aa486db0807780dbf4a"
               }
             ]
           }
         },
         {
           "eventTimestamp": "2026-06-28T08:17:59Z",
-          "transactionId": "L007949-mql",
+          "transactionId": "L007814-mql",
           "eventSource": "WEB",
-          "conversionValue": 356.78,
+          "conversionValue": 359.88,
           "currency": "EUR",
           "adIdentifiers": {
             "gclid": "Cj0KCQsPNsSIG1Hyoluxj3nD-1aJDo-QmKVaDaLrC1W5qQPqp4ArdUbHD8QSB6Wq"
@@ -285,33 +299,50 @@
           "userData": {
             "userIdentifiers": [
               {
-                "emailAddress": "be772c02cc087c87379290b850e2b5e698a9cc6f05893462b4ded40293e9baf9"
+                "emailAddress": "193e496c92c4c8ad3b9fbc051ee14b0a2c2781ea9898fc768034959c939c2996"
               }
             ]
           }
         },
         {
-          "eventTimestamp": "2026-06-28T09:56:49Z",
-          "transactionId": "L007977-mql",
+          "eventTimestamp": "2026-06-28T10:46:37Z",
+          "transactionId": "L007868-mql",
           "eventSource": "WEB",
-          "conversionValue": 687.89,
+          "conversionValue": 642.46,
           "currency": "EUR",
           "adIdentifiers": {
-            "gclid": "Cj0KCQA4SZRO5gZDcDlCUdUTin1FYClsuoGdifOspQQjdJfYeZfW255UD6VUg-PN"
+            "gclid": "Cj0KCQyZUlXOt704Yga5S6rITnzKc68QlTbj2-OEOeLPims-wY2vy5uDINgS2FY4"
           },
           "userData": {
             "userIdentifiers": [
               {
-                "emailAddress": "5536115629b5812ec1f8429775cbcfbc8bca8b42b0da68f4f13bd94467c7fdbc"
+                "emailAddress": "36d3cb0ca84d1d59b547f4bb4284dbf2504c60afa3a2861b37d1ed4344aa5bf4"
+              }
+            ]
+          }
+        },
+        {
+          "eventTimestamp": "2026-06-28T12:33:31Z",
+          "transactionId": "L007846-mql",
+          "eventSource": "WEB",
+          "conversionValue": 642.46,
+          "currency": "EUR",
+          "adIdentifiers": {
+            "gclid": "Cj0KCQIm2-z9k3MdLEy3wn-dgIwUV4DPVuOmP2MZRgNeRLKqXh6PriioDD90g_44"
+          },
+          "userData": {
+            "userIdentifiers": [
+              {
+                "emailAddress": "a7064e55325bb238c242c4f7186e14f7c9c51fc57a3403bc660215ff3ba8733c"
               }
             ]
           }
         },
         {
           "eventTimestamp": "2026-06-29T00:26:16Z",
-          "transactionId": "L007992-mql",
+          "transactionId": "L007848-mql",
           "eventSource": "WEB",
-          "conversionValue": 356.78,
+          "conversionValue": 359.88,
           "currency": "EUR",
           "adIdentifiers": {
             "gbraid": "0AAAAAtq82aX8K3KHe_ygfa6czAmOIgHZVk-Denc8TVzhQ"
@@ -319,50 +350,16 @@
           "userData": {
             "userIdentifiers": [
               {
-                "emailAddress": "749f4302e8c5ab4211924f1b7b15745c2d6a560b952492b1d4836512e442e248"
-              }
-            ]
-          }
-        },
-        {
-          "eventTimestamp": "2026-06-29T06:00:48Z",
-          "transactionId": "L008018-mql",
-          "eventSource": "WEB",
-          "conversionValue": 190.71,
-          "currency": "EUR",
-          "adIdentifiers": {
-            "gbraid": "0AAAAAmQb5iZDcxjpAJ1RkixuelUJI9D11R9Fc2tUsDJCz"
-          },
-          "userData": {
-            "userIdentifiers": [
-              {
-                "emailAddress": "52f83af6cc028138d978c0a8ba19c06fb70fa74744f2957e9f0b25c046c13555"
-              }
-            ]
-          }
-        },
-        {
-          "eventTimestamp": "2026-06-29T06:43:12Z",
-          "transactionId": "L007986-mql",
-          "eventSource": "WEB",
-          "conversionValue": 687.89,
-          "currency": "EUR",
-          "adIdentifiers": {
-            "gclid": "Cj0KCQ8CWgWJfUQ_n3lpqIFuv2aJ17BwGyL4kkkfXd3rJSE5LkquiOKAlv8HRPe2"
-          },
-          "userData": {
-            "userIdentifiers": [
-              {
-                "emailAddress": "2f01c0fc42fe0d626904cc7caf53dafa268e45c6c116ea4d1382c698ea563f30"
+                "emailAddress": "e6ce8e6853d5505029c5d6a11f67e3f75c4687b69217faadb40d8a1b5cb01674"
               }
             ]
           }
         },
         {
           "eventTimestamp": "2026-06-29T09:15:10Z",
-          "transactionId": "L008007-mql",
+          "transactionId": "L007861-mql",
           "eventSource": "WEB",
-          "conversionValue": 331.34,
+          "conversionValue": 334.19,
           "currency": "EUR",
           "adIdentifiers": {
             "gbraid": "0AAAAAPobDwuIprUSHf8y1hN5dAJSZshlHP5rn4iZyx8MP"
@@ -370,16 +367,16 @@
           "userData": {
             "userIdentifiers": [
               {
-                "emailAddress": "c2af6c46d5a640f82d9a3224cbc2dffe4305c5f2ec367218729bee3a964f242a"
+                "emailAddress": "c18541b2c1ef2c0ea77ff25c79c44ad4475e37761f7baed417293598818468dc"
               }
             ]
           }
         },
         {
           "eventTimestamp": "2026-06-29T10:08:08Z",
-          "transactionId": "L007994-mql",
+          "transactionId": "L007849-mql",
           "eventSource": "WEB",
-          "conversionValue": 730.43,
+          "conversionValue": 672.03,
           "currency": "EUR",
           "adIdentifiers": {
             "gclid": "Cj0KCQJoxIO1X6QAIwmW-pKYZeHP19hnwRjVNb4zBohbIgogyWuKG5sUGF4OySWf"
@@ -387,58 +384,41 @@
           "userData": {
             "userIdentifiers": [
               {
-                "emailAddress": "da6dfd6e39a372904a00cfd7b49a8198e9c1a8aa1a96c7621181224be121cad8"
+                "emailAddress": "02647699e724eb636f5aecaede425da6bb4940f0eced8e1b71d3c370b058c33f"
               }
             ]
           }
         },
         {
-          "eventTimestamp": "2026-06-29T19:20:49Z",
-          "transactionId": "L008008-mql",
+          "eventTimestamp": "2026-06-29T10:32:44Z",
+          "transactionId": "L007869-mql",
           "eventSource": "WEB",
-          "conversionValue": 350.49,
+          "conversionValue": 197.9,
           "currency": "EUR",
           "adIdentifiers": {
-            "gclid": "Cj0KCQKVE-Xtb9W3nsGZAoSoSL-xAs9NGRoEDCFB8qcFhI7wz3qyP28LGiv2klqZ"
+            "gclid": "Cj0KCQiVSdYRXtfRS3MbGv2gMytceXkpVCYZfttTm2TqIGbqKUWqea04DVTCLl6l"
           },
           "userData": {
             "userIdentifiers": [
               {
-                "emailAddress": "26e98900571cdbbb9a26eb27f2ea84825303f1c36165dbba0a09a29983568b9d"
+                "emailAddress": "a8f6cfe3d4f97a987cd7c3ca0e6410e80a01fad23fda2979d0099e87f5affb3a"
               }
             ]
           }
         },
         {
-          "eventTimestamp": "2026-06-30T05:16:17Z",
-          "transactionId": "L008031-mql",
+          "eventTimestamp": "2026-06-30T14:52:18Z",
+          "transactionId": "L007876-mql",
           "eventSource": "WEB",
-          "conversionValue": 352.45,
+          "conversionValue": 357.72,
           "currency": "EUR",
           "adIdentifiers": {
-            "gclid": "Cj0KCQliMhxIrvYMGNIZVH7Z8RL9aZLuoBCSV8iJJwoOqyeotWhCOfYFHAvdbd1e"
+            "gclid": "Cj0KCQVoIl-9Ej5SLOl6H-ASHfl2z5ZNtNf0Q5AV1ENuVu9tzFi26eIGjctXe9Ae"
           },
           "userData": {
             "userIdentifiers": [
               {
-                "emailAddress": "3ed3b53b1e2a72a17f720cabc887a759904a2c601a2bcd1abca68ac60db0ee78"
-              }
-            ]
-          }
-        },
-        {
-          "eventTimestamp": "2026-06-30T20:18:04Z",
-          "transactionId": "L008022-mql",
-          "eventSource": "WEB",
-          "conversionValue": 350.49,
-          "currency": "EUR",
-          "adIdentifiers": {
-            "gbraid": "0AAAAAhgJmgPkrbCvJYEOnJZwmojdWLzCgcNc7m6GKQS9w"
-          },
-          "userData": {
-            "userIdentifiers": [
-              {
-                "emailAddress": "55060c57823d5c0fce66c10cbdd3d98d8cf8f9561fa9d87eb924fa29bd0cba87"
+                "emailAddress": "23251eaaf8c6fafc86f3b4b19f084653b28702374cf1d3f9b126b58b6431a3eb"
               }
             ]
           }
@@ -467,95 +447,126 @@
       },
       "events": [
         {
-          "eventTimestamp": "2026-06-24T14:38:56Z",
-          "transactionId": "L007759-demo",
+          "eventTimestamp": "2026-06-24T01:35:08Z",
+          "transactionId": "L007662-demo",
           "eventSource": "WEB",
-          "conversionValue": 509.68,
+          "conversionValue": 1786.57,
           "currency": "EUR",
           "adIdentifiers": {
-            "gclid": "Cj0KCQiDbz8uljvMEuS7NVpcV8FMcS9FrRdCOMtTWzbX2VyocFTunRsblD8nK2Dj"
+            "gclid": "Cj0KCQX-bj_zRwjU9Q6bT4HUXo-vsDML9ckwBh-aYh2v8a0AJwI6GO640jv3AZJ4"
           },
           "userData": {
             "userIdentifiers": [
               {
-                "emailAddress": "bf6b7d797189536682b2816bcfdcbae5605d77c9ee4d2367463ff8c51f12599e"
+                "emailAddress": "170b847d3371a4460710d5df345089af042a5096072c2033cca3d7c38b2a9db3"
               }
             ]
           }
         },
         {
-          "eventTimestamp": "2026-06-25T01:18:57Z",
-          "transactionId": "L007752-demo",
+          "eventTimestamp": "2026-06-24T20:41:16Z",
+          "transactionId": "L007644-demo",
           "eventSource": "WEB",
-          "conversionValue": 1010.88,
+          "conversionValue": 1864.85,
           "currency": "EUR",
           "adIdentifiers": {
-            "gclid": "Cj0KCQyKbYDIG2dGPrD_K7AwbzTojPBfis01nqVwsKtfHVuejfarjl1s1qqzMWos"
+            "gclid": "Cj0KCQinR5AIIaYvonEBZCJGiRtxfJCSdM2csjo_M9D0GOUG2AYDQTUEilPlH_KL"
           },
           "userData": {
             "userIdentifiers": [
               {
-                "emailAddress": "028854c602badd4c574466b04e7bc393b956f71074e570dd98596e6c5054f54f"
+                "emailAddress": "b6ff651ca6b91e275c4cb0949a4d1b00f0662f7f4450c1664e8f8b58d036a724"
               }
             ]
           }
         },
         {
-          "eventTimestamp": "2026-06-26T01:07:28Z",
-          "transactionId": "L007828-demo",
+          "eventTimestamp": "2026-06-25T11:48:34Z",
+          "transactionId": "L007667-demo",
           "eventSource": "WEB",
-          "conversionValue": 976.2,
+          "conversionValue": 1786.57,
           "currency": "EUR",
           "adIdentifiers": {
-            "gclid": "Cj0KCQKxmT_thD1Ff_T2oHvXHO0QttRT_k5bQ2iO2x9WrMInrqCAmVBLvxJdgP3n"
+            "gclid": "Cj0KCQViEGK1YMo8SD6_TTeIHaq8yEeBSKQIGYNtLzGiRRdxeSg05kuM8bpTDqkk"
           },
           "userData": {
             "userIdentifiers": [
               {
-                "emailAddress": "3a86f7ea0ca4c5716678bd381f2927387f5f2d26ba78c99a34df394866516cba"
+                "emailAddress": "4ac8cb1595486ff7c1e30a6846ef5444397b03d3b3048b9733e3c46386798a30"
               }
             ]
           }
         },
         {
-          "eventTimestamp": "2026-06-26T11:42:24Z",
-          "transactionId": "L007726-demo",
+          "eventTimestamp": "2026-06-25T20:40:22Z",
+          "transactionId": "L007755-demo",
           "eventSource": "WEB",
-          "conversionValue": 1987.49,
+          "conversionValue": 513.88,
           "currency": "EUR",
           "adIdentifiers": {
-            "gclid": "Cj0KCQz958pEVnDv-WH0GQMCLwEY8-M1I5n6aqcA7oofyn6jpeGyYbu7AuXE2ic5"
+            "gclid": "Cj0KCQmedN1Zu4qfySx70wZMqH7_RET0Oq-rwru7FhroHxdG3Dir65nA83FRKtlA"
           },
           "userData": {
             "userIdentifiers": [
               {
-                "emailAddress": "fc626dfd6159825e7eea181a9af2b416ddac31ba03337f3a3824a75f38138c7e"
+                "emailAddress": "9dae47a3e24ceb5c577235daf9ecb143594d677336503998554cd3b37090a2f9"
               }
             ]
           }
         },
         {
-          "eventTimestamp": "2026-06-26T19:52:59Z",
-          "transactionId": "L007855-demo",
+          "eventTimestamp": "2026-06-25T22:14:26Z",
+          "transactionId": "L007611-demo",
           "eventSource": "WEB",
-          "conversionValue": 1006.18,
+          "conversionValue": 1027.5,
           "currency": "EUR",
           "adIdentifiers": {
-            "gclid": "Cj0KCQTHO10XN0IDnNH6pIHyWwHpM4Dgd8M255EtuUKnZ7BAKH0SzPxC1iRSx-nf"
+            "gclid": "Cj0KCQgc3h3Q9_ILiqPaHY5kXLuen-v7MH_LH-9Ev5Q_FRsveJ2ytr8pOS6r-FA3"
           },
           "userData": {
             "userIdentifiers": [
               {
-                "emailAddress": "31b0dbcf6e0e1dceea25a6484c320b701126ff92c966ee635798dbcd7fa22391"
+                "emailAddress": "452a322c57a52229e3c0d712b483d20464d980e8774192d4b01ad97412f8c3c1"
+              }
+            ]
+          }
+        },
+        {
+          "eventTimestamp": "2026-06-26T20:47:44Z",
+          "transactionId": "L007712-demo",
+          "eventSource": "WEB",
+          "conversionValue": 1027.5,
+          "currency": "EUR",
+          "adIdentifiers": {
+            "gclid": "Cj0KCQY78PD9EVCRL4M0hiuvT9hPZd36fcd6CPTx7zFlOkcosWteTRefpXkXLUbf"
+          },
+          "userData": {
+            "userIdentifiers": [
+              {
+                "emailAddress": "8e326b9d4abea8297fc4de4329a1972fb3972fbcb838eb46f95c5b38eac5f219"
+              }
+            ]
+          }
+        },
+        {
+          "eventTimestamp": "2026-06-26T23:26:36Z",
+          "transactionId": "L007568-demo",
+          "eventSource": "WEB",
+          "conversionValue": 1717.14,
+          "currency": "EUR",
+          "userData": {
+            "userIdentifiers": [
+              {
+                "emailAddress": "8a5ed1e8dbc3f8509871b686a2904a94852ac3ee96806672df71a91ba052327e"
               }
             ]
           }
         },
         {
           "eventTimestamp": "2026-06-28T02:31:39Z",
-          "transactionId": "L007827-demo",
+          "transactionId": "L007693-demo",
           "eventSource": "WEB",
-          "conversionValue": 528.13,
+          "conversionValue": 550.93,
           "currency": "EUR",
           "adIdentifiers": {
             "gclid": "Cj0KCQmgHn9y0ksGM6l6rXZ9U6cN5xFk88pUYJAWWfW7MUSnrjsWrmE-4YBrXKQI"
@@ -563,16 +574,16 @@
           "userData": {
             "userIdentifiers": [
               {
-                "emailAddress": "2cd26ded6908ca713e07ef3fbb6e72865524fa25d1b3127b72fe17bebf179d26"
+                "emailAddress": "739eda5b3878cb041520008b4476b2920a32a515ed3c80210bff7dd9d9ba4355"
               }
             ]
           }
         },
         {
-          "eventTimestamp": "2026-06-28T13:22:38Z",
-          "transactionId": "L007901-demo",
+          "eventTimestamp": "2026-06-29T13:22:38Z",
+          "transactionId": "L007795-demo",
           "eventSource": "WEB",
-          "conversionValue": 494.49,
+          "conversionValue": 517.74,
           "currency": "EUR",
           "adIdentifiers": {
             "gclid": "Cj0KCQEaoFqn8L4X_eSbUl8V5O-sC74SLtVxlpSk73hXTAxV8bqzpwjX50DQi5l2"
@@ -580,58 +591,41 @@
           "userData": {
             "userIdentifiers": [
               {
-                "emailAddress": "b47177a4d05c61c1c275d736242cbb0009b597aa91dfca50cb958e9df5387eac"
+                "emailAddress": "1fac1d36c57c94dd0821a15d4f8d0b38182ca062238fb970f9b22a305d760b94"
               }
             ]
           }
         },
         {
-          "eventTimestamp": "2026-06-28T22:01:49Z",
-          "transactionId": "L007782-demo",
+          "eventTimestamp": "2026-06-30T01:07:28Z",
+          "transactionId": "L007748-demo",
           "eventSource": "WEB",
-          "conversionValue": 976.2,
+          "conversionValue": 984.37,
           "currency": "EUR",
           "adIdentifiers": {
-            "gclid": "Cj0KCQm0pN32RBq3m9sDwPLc7KhMgzknkjDnBE9713NxV1zC-9jOWHvgyBQP--lb"
+            "gclid": "Cj0KCQKxmT_thD1Ff_T2oHvXHO0QttRT_k5bQ2iO2x9WrMInrqCAmVBLvxJdgP3n"
           },
           "userData": {
             "userIdentifiers": [
               {
-                "emailAddress": "f96589aa52ff2bb8096ded34640c04c7b08c0257fd35b64ca0d06144335d0dff"
+                "emailAddress": "251491deda84a6c07c5a41ac14ee0520d608551aac618e727ac56836b94dd726"
               }
             ]
           }
         },
         {
-          "eventTimestamp": "2026-06-29T17:34:56Z",
-          "transactionId": "L007873-demo",
+          "eventTimestamp": "2026-06-30T16:13:06Z",
+          "transactionId": "L007725-demo",
           "eventSource": "WEB",
-          "conversionValue": 512.06,
+          "conversionValue": 946.11,
           "currency": "EUR",
           "adIdentifiers": {
-            "gclid": "Cj0KCQl_T0f_7FGaMxrqcRrPgWcrJc9MtZSGd7JPXHWCLv1bTNaKaHZkwX9Ctu6O"
+            "gclid": "Cj0KCQaGg5M8mDgN-VRPddOkUJltTfMgzfqaR2bVD0IVS4cEg6KKXJzR1CfQ1OiQ"
           },
           "userData": {
             "userIdentifiers": [
               {
-                "emailAddress": "4631197d9bc4f52a1648ac604f21764426ad611a172286046c106095bdbe8fbf"
-              }
-            ]
-          }
-        },
-        {
-          "eventTimestamp": "2026-06-30T10:40:46Z",
-          "transactionId": "L007966-demo",
-          "eventSource": "WEB",
-          "conversionValue": 494.49,
-          "currency": "EUR",
-          "adIdentifiers": {
-            "gclid": "Cj0KCQFNn4Yzwd6UafNj88XArIpbgSz_huJXR59g5ZrqxeJRjB6gpWSWO3MLZVDD"
-          },
-          "userData": {
-            "userIdentifiers": [
-              {
-                "emailAddress": "1da04de53ad36b7583d36fa47c3b953f981e579cc9fc0f3be5833250555c70d7"
+                "emailAddress": "ed3fddb8c3ee80801bf37ef1ebfc9f718d5c05c5aab7eba11e1ec4ba22ee2b9f"
               }
             ]
           }
@@ -660,61 +654,78 @@
       },
       "events": [
         {
-          "eventTimestamp": "2026-06-25T05:09:00Z",
-          "transactionId": "L007637-opportunity",
+          "eventTimestamp": "2026-06-24T05:26:30Z",
+          "transactionId": "L007423-opportunity",
           "eventSource": "WEB",
-          "conversionValue": 1618.08,
+          "conversionValue": 3059.56,
           "currency": "EUR",
           "adIdentifiers": {
-            "gclid": "Cj0KCQmjvbpcvWRdguBrTB8XF2uAXE-rpOK1tdluPWnJyuROZw_RREnd2eSXk1x-"
+            "gclid": "Cj0KCQOWRNT0-5Woe5XYXl_pr-hBw_AX5UsL8AM_UCmp4k058lHiyF6noaDW76OV"
           },
           "userData": {
             "userIdentifiers": [
               {
-                "emailAddress": "96362c09eec6715c52f51463f1f32c90d2fc902aab302b826bd91a8a285d1249"
+                "emailAddress": "b9b9befea889b8b052c16b8a5dd8467c1a45021ee4c5c89a7ec49aa12926d0ab"
               }
             ]
           }
         },
         {
-          "eventTimestamp": "2026-06-26T17:11:17Z",
-          "transactionId": "L007595-opportunity",
+          "eventTimestamp": "2026-06-25T06:21:49Z",
+          "transactionId": "L007603-opportunity",
           "eventSource": "WEB",
-          "conversionValue": 1578.84,
+          "conversionValue": 1669.01,
           "currency": "EUR",
           "adIdentifiers": {
-            "gclid": "Cj0KCQ4Bl5bNwPradF4jo7siNT2UJQWSHROgyR8A1BNXINtNinoGOyMCVh6mseIN"
+            "gclid": "Cj0KCQowNSjt3j7mVTtw3yqxHcbTfL1EQIEnT0aN9Ld4E6uDrPeeqTim4xT5Izd4"
           },
           "userData": {
             "userIdentifiers": [
               {
-                "emailAddress": "64325046df8c0d639879c3c15924d80a281e87d9f9e34f4ef54f6a275abcddbd"
+                "emailAddress": "e6b431f04e708419dee936a05a4b77a48a37450fbf3b467c87ea24efb486a238"
               }
             ]
           }
         },
         {
-          "eventTimestamp": "2026-06-27T12:14:21Z",
-          "transactionId": "L007613-opportunity",
+          "eventTimestamp": "2026-06-26T23:23:25Z",
+          "transactionId": "L007601-opportunity",
           "eventSource": "WEB",
-          "conversionValue": 1578.84,
+          "conversionValue": 890.61,
           "currency": "EUR",
           "adIdentifiers": {
-            "gclid": "Cj0KCQe-0pESGwsOn9--M2Vek9kjhHpT8qy3VywylAw0aIwVlPcIqVY95AOaHqRE"
+            "gbraid": "0AAAAAFqT_-TX_3Mf_rQQhOvAXOlkbVvd809QX5w50GyM2"
           },
           "userData": {
             "userIdentifiers": [
               {
-                "emailAddress": "4d28d863e40494684b3ce60f1afd5bc8a5931147de4456ea97dffc1f290acb4c"
+                "emailAddress": "bb9289b574e2833666907b4dd47db5a7bd65356c0b02f9c01b54a9f27d4ed6c1"
+              }
+            ]
+          }
+        },
+        {
+          "eventTimestamp": "2026-06-28T11:59:41Z",
+          "transactionId": "L007571-opportunity",
+          "eventSource": "WEB",
+          "conversionValue": 839.3,
+          "currency": "EUR",
+          "adIdentifiers": {
+            "gclid": "Cj0KCQUgNqB1A6EcJ7893wMt3zaKTYAgC5hjUByuxCDmrhySCJyDWubevHFzJ1WN"
+          },
+          "userData": {
+            "userIdentifiers": [
+              {
+                "emailAddress": "59f763087a47411a0d4aae1fd9bc08b394949f1cbfcac7cb1e8bf18a8da5d8fe"
               }
             ]
           }
         },
         {
           "eventTimestamp": "2026-06-29T00:55:19Z",
-          "transactionId": "L007810-opportunity",
+          "transactionId": "L007683-opportunity",
           "eventSource": "WEB",
-          "conversionValue": 1526.67,
+          "conversionValue": 1553.71,
           "currency": "EUR",
           "adIdentifiers": {
             "gclid": "Cj0KCQBp3Osi7wSGD0TgJyv1q88XKOfV7oSihrwCqRwbUbH7rAp4nhR8CspBSOWy"
@@ -722,33 +733,16 @@
           "userData": {
             "userIdentifiers": [
               {
-                "emailAddress": "b838c670340628adffcc74712138b8d3af5023cc24ba456321c7bf1f82e8cadc"
-              }
-            ]
-          }
-        },
-        {
-          "eventTimestamp": "2026-06-29T05:02:55Z",
-          "transactionId": "L007653-opportunity",
-          "eventSource": "WEB",
-          "conversionValue": 3313.96,
-          "currency": "EUR",
-          "adIdentifiers": {
-            "gclid": "Cj0KCQpQ_kM8oSyiPfpchO8fLn9EfuJPHET0JlvSYSSCy5G_dRzvbUu110Y9ekyK"
-          },
-          "userData": {
-            "userIdentifiers": [
-              {
-                "emailAddress": "a7b092cd4b9d52630eff1490ac826223eefc747362dc7b153c317497756a6f17"
+                "emailAddress": "e7fbb4f95dfcb1138da7c6e3199756c1795dfa84dec9e0ac64ffee0d889023e6"
               }
             ]
           }
         },
         {
           "eventTimestamp": "2026-06-29T18:49:50Z",
-          "transactionId": "L007711-opportunity",
+          "transactionId": "L007570-opportunity",
           "eventSource": "WEB",
-          "conversionValue": 1658.3,
+          "conversionValue": 1686.52,
           "currency": "EUR",
           "adIdentifiers": {
             "gbraid": "0AAAAAA6-fgmjRhaBa8baXV3v2xh5oXxBsJXN7z-SUd1Hw"
@@ -756,41 +750,24 @@
           "userData": {
             "userIdentifiers": [
               {
-                "emailAddress": "89a8ef9767e65d4af3231243bfb60619fa574b1535d94a01b933f688cdfd2ef1"
+                "emailAddress": "cbf9c527187265573a1fd237246dfd4ffe2c89f52a42e88a085fd225f8a26ecf"
               }
             ]
           }
         },
         {
-          "eventTimestamp": "2026-06-29T19:01:19Z",
-          "transactionId": "L007750-opportunity",
+          "eventTimestamp": "2026-06-30T02:50:17Z",
+          "transactionId": "L007679-opportunity",
           "eventSource": "WEB",
-          "conversionValue": 1557.41,
+          "conversionValue": 842.65,
           "currency": "EUR",
           "adIdentifiers": {
-            "gclid": "Cj0KCQyXiDcH5ZKo7KjoOrvXwpZ7pkIiaf8iEGjR4DoijrX4lfVrMm05dbepn4l6"
+            "gclid": "Cj0KCQralVsh-G7ghRzZiYxoIqOoh9MYPKc--06DuLST0L_CGcL9XClA-O08wPSO"
           },
           "userData": {
             "userIdentifiers": [
               {
-                "emailAddress": "5735bd00960de7e81994a1d681f5dd3d676efdc7d6a9c4df614e1c8a2d870e0a"
-              }
-            ]
-          }
-        },
-        {
-          "eventTimestamp": "2026-06-30T16:42:33Z",
-          "transactionId": "L007603-opportunity",
-          "eventSource": "WEB",
-          "conversionValue": 3443.07,
-          "currency": "EUR",
-          "adIdentifiers": {
-            "gclid": "Cj0KCQixh5mylhdBINlSlLdHacpeZo4Tk_1ULm1OBh6AtNCcudWX633YHd_U33ek"
-          },
-          "userData": {
-            "userIdentifiers": [
-              {
-                "emailAddress": "46ddb312a8756a4afacff0f43626861c08aae193e7e20e44866f507ef2728864"
+                "emailAddress": "5e60dbd842eb8618c07fc2f735c773ee2a8d60cb60666764e8ad98b53450aaef"
               }
             ]
           }
@@ -820,29 +797,12 @@
       "events": [
         {
           "eventTimestamp": "2026-06-24T14:25:59Z",
-          "transactionId": "L007050-won",
+          "transactionId": "L006961-won",
           "eventSource": "WEB",
           "conversionValue": 18000.0,
           "currency": "EUR",
           "adIdentifiers": {
             "gclid": "Cj0KCQ5ViJXGIxyBILChLzSB8xLfl3XpUFS2vvQgvB8bU0EBqD3rp3jPkVUYMIzb"
-          }
-        },
-        {
-          "eventTimestamp": "2026-06-30T08:18:48Z",
-          "transactionId": "L007463-won",
-          "eventSource": "WEB",
-          "conversionValue": 6000.0,
-          "currency": "EUR",
-          "adIdentifiers": {
-            "gclid": "Cj0KCQuX3OIW-GVtHZK0tHcpTPOOfYXWcHoFmPc29DQ3XDUUnVsTlAfXPQcaN1d9"
-          },
-          "userData": {
-            "userIdentifiers": [
-              {
-                "emailAddress": "618525a07dadb9790c645deccdf3da8ef7cbb0c05bef5ffc011a2c10f1bffa94"
-              }
-            ]
           }
         }
       ],

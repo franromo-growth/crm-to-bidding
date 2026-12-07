@@ -121,8 +121,36 @@ CHANNELS = {
         click_id="msclkid",
         funnel=(1.00, 1.00, 1.00, 1.00),
     ),
+    "meta_retargeting": dict(
+        platform="meta_ads",
+        type="retargeting",
+        share=0.04,
+        cpl=60,
+        cpc=1.1,
+        ctr=0.02,
+        elasticity=0.50,
+        click_id="fbclid",
+        funnel=(1.15, 1.05, 1.00, 1.05),
+    ),
+    "linkedin_retargeting": dict(
+        platform="linkedin_ads",
+        type="retargeting",
+        share=0.02,
+        cpl=170,
+        cpc=6.0,
+        ctr=0.009,
+        elasticity=0.50,
+        click_id="li_fat_id",
+        funnel=(1.20, 1.05, 1.00, 1.05),
+    ),
 }
-MICROSOFT_MARKETS = {"DE"}
+# Channels that do not run everywhere. Retargeting needs site traffic, so it
+# only runs in the larger markets.
+ONLY_IN = {
+    "microsoft_search": {"DE"},
+    "meta_retargeting": {"DE", "FR", "ES", "IT"},
+    "linkedin_retargeting": {"DE", "FR"},
+}
 
 STAGES = ("lead", "mql", "demo", "opportunity", "won")
 # Base conversion rate into each stage after "lead".
@@ -145,6 +173,8 @@ FREE_EMAIL_SHARE = {
     "meta": 0.32,
     "linkedin": 0.06,
     "microsoft_search": 0.12,
+    "meta_retargeting": 0.20,
+    "linkedin_retargeting": 0.05,
 }
 EMAIL_FUNNEL = {
     "business": (1.10, 1.00, 1.00, 1.04),
@@ -194,6 +224,13 @@ SPEND_FOLLOWS_DEMAND = {"google_search_generic", "microsoft_search"}
 #    both follow demand, and most of its leads would have come anyway.
 BRAND_CHANNEL = "google_search_brand"
 BRAND_INCREMENTAL_SHARE = 0.15
+#    Retargeting does the same on a smaller scale: it shows ads to people the
+#    site already has. Channel -> share of its leads that would be lost without it.
+COLLECTS_DEMAND = {
+    BRAND_CHANNEL: BRAND_INCREMENTAL_SHARE,
+    "meta_retargeting": 0.30,
+    "linkedin_retargeting": 0.30,
+}
 # 4. An experiment: brand search switched off in one market. Most of its clicks
 #    and leads reappear as non-paid.
 HOLDOUT = dict(market="FR", start=date(2026, 2, 2), end=date(2026, 3, 29))
@@ -233,6 +270,35 @@ FATIGUED = dict(
     weekly_decay=0.07,
 )
 TOO_NEW = dict(markets=("DE", "FR", "ES"), launched=date(2026, 6, 10), weight=1.0)
+
+# 6. How far each campaign can grow. A budget is only a lever while the
+#    platform has somewhere to spend it.
+#    Search: the campaign shows for a share of the searches it is eligible for.
+#    What it misses is lost to budget (money buys it) or to rank (money does not).
+#    Its ceiling is the spend at which nothing more is lost to budget.
+SEARCH_CHANNELS = {"google_search_brand", "google_search_generic", "microsoft_search"}
+SEARCH_SHARE = (0.40, 0.48)  # impression share at the reference spend
+SEARCH_RANK_LOST = (0.20, 0.30)
+BRAND_SHARE, BRAND_RANK_LOST = 0.93, 0.05
+#    One search campaign has a good return and no room: it loses to rank.
+RANK_LIMITED = dict(campaign_id="es_google_search_generic", share=0.39, rank_lost=0.60)
+#    Social: the audience is finite. The ceiling is a multiple of the reference spend.
+SOCIAL_CHANNELS = {"meta", "linkedin", "meta_retargeting", "linkedin_retargeting"}
+AUDIENCE_CEILING = (2.0, 3.0)
+#    One Meta campaign has cheap leads and an audience it has already used up.
+AUDIENCE_EXHAUSTED = dict(campaign_id="es_meta", ceiling=1.05)
+#    The two campaigns above have had steady budgets: nobody could push them further.
+STEADY = {RANK_LIMITED["campaign_id"], AUDIENCE_EXHAUSTED["campaign_id"]}
+BID_STRATEGY = {
+    "google_search_brand": "target_impression_share",
+    "google_search_generic": "maximize_conversions",
+    "google_pmax": "maximize_conversion_value",
+    "meta": "highest_volume",
+    "linkedin": "maximum_delivery",
+    "microsoft_search": "maximize_conversions",
+    "meta_retargeting": "highest_volume",
+    "linkedin_retargeting": "maximum_delivery",
+}
 
 # Share of leads the platform tag sees at form submit (consent, blockers).
 TAG_OBSERVATION_RATE = 0.95
@@ -350,7 +416,7 @@ def stage_rates(market: str, channel: str, tier: str, email_type: str) -> dict:
 def build_campaigns() -> list[dict]:
     campaigns = []
     for market in MARKETS:
-        channels = [c for c in CHANNELS if c != "microsoft_search" or market in MICROSOFT_MARKETS]
+        channels = [c for c in CHANNELS if market in ONLY_IN.get(c, MARKETS)]
         # The split of spend is the same in every market. Where a channel costs
         # more per lead it simply brings fewer; the market keeps its lead share.
         relative = {c: CHANNELS[c]["share"] / COST_MATRIX.get((c, market), 1.0) for c in channels}
@@ -360,9 +426,28 @@ def build_campaigns() -> list[dict]:
             mult = MARKETS[market][2] * COST_MATRIX.get((channel, market), 1.0)
             daily_leads = market_leads * relative[channel] / sum(relative.values())
             daily_spend = daily_leads * spec["cpl"] * mult
+            campaign_id = f"{market.lower()}_{channel}"
+            rng = rng_for(0, f"room:{campaign_id}")  # the same in every version of the data
+            share = rank_lost = ceiling = None
+            if channel == BRAND_CHANNEL:
+                share, rank_lost = BRAND_SHARE, BRAND_RANK_LOST
+            elif campaign_id == RANK_LIMITED["campaign_id"]:
+                share, rank_lost = RANK_LIMITED["share"], RANK_LIMITED["rank_lost"]
+            elif channel in SEARCH_CHANNELS:
+                share, rank_lost = rng.uniform(*SEARCH_SHARE), rng.uniform(*SEARCH_RANK_LOST)
+            elif campaign_id == AUDIENCE_EXHAUSTED["campaign_id"]:
+                ceiling = AUDIENCE_EXHAUSTED["ceiling"]
+            elif channel in SOCIAL_CHANNELS and channel not in COLLECTS_DEMAND:
+                ceiling = rng.uniform(*AUDIENCE_CEILING)
+            if share and channel != BRAND_CHANNEL:
+                ceiling = (1 - rank_lost) / share
             campaigns.append(
                 dict(
-                    campaign_id=f"{market.lower()}_{channel}",
+                    campaign_id=campaign_id,
+                    search_share=share,
+                    rank_lost=rank_lost,
+                    # Spend, as a multiple of the reference, beyond which leads stop growing.
+                    ceiling=ceiling,
                     campaign_name=f"{market} | {channel.replace('_', ' ').title()}",
                     market=market,
                     channel=channel,
@@ -378,9 +463,7 @@ def build_campaigns() -> list[dict]:
                     demand_exponent=(
                         round(1 - spec["elasticity"], 2) if channel in SPEND_FOLLOWS_DEMAND else 1.0
                     ),
-                    incremental_share=(
-                        BRAND_INCREMENTAL_SHARE if channel == BRAND_CHANNEL else 1.0
-                    ),
+                    incremental_share=COLLECTS_DEMAND.get(channel, 1.0),
                 )
             )
     return campaigns
@@ -391,15 +474,17 @@ def simulate_performance(seed: int, campaign: dict, demand: dict):
 
     Response curve (the truth a budget model should recover): within a week,
     expected leads per day = a * (mean daily spend that week) ** b * demand ** k.
-    Brand search is the exception: its spend and leads both follow demand.
+    Brand search and retargeting are the exception: their spend and leads both
+    follow demand. Above a campaign's ceiling, spend brings nothing more.
     """
     rng = rng_for(seed, f"performance:{campaign['campaign_id']}")
     spec = CHANNELS[campaign["channel"]]
     channel, market = campaign["channel"], campaign["market"]
     mult = campaign["cost_mult"]
-    brand = channel == BRAND_CHANNEL
+    brand = channel in COLLECTS_DEMAND
     follows = brand or channel in SPEND_FOLLOWS_DEMAND
-    held_out = brand and market == HOLDOUT["market"]
+    held_out = channel == BRAND_CHANNEL and market == HOLDOUT["market"]
+    steady = brand or campaign["campaign_id"] in STEADY
     capped = campaign["campaign_id"] == BUDGET_CAP["campaign_id"]
     spiked = campaign["campaign_id"] == CPC_SPIKE["campaign_id"]
     quarter_mult, week_mult, cost = {}, {}, {}
@@ -408,7 +493,7 @@ def simulate_performance(seed: int, campaign: dict, demand: dict):
         week = d - timedelta(days=d.weekday())
         if quarter not in quarter_mult:
             # Nobody sets a brand budget: it spends what the searches cost.
-            quarter_mult[quarter] = rng.uniform(0.90, 1.10) if brand else rng.uniform(0.65, 1.40)
+            quarter_mult[quarter] = rng.uniform(0.90, 1.10) if steady else rng.uniform(0.65, 1.40)
         if week not in week_mult:
             week_mult[week] = noise(rng, 0.15)
         cost[d] = round(
@@ -429,9 +514,13 @@ def simulate_performance(seed: int, campaign: dict, demand: dict):
         if brand:
             rate = campaign["ref_daily_leads"] * mean_spend / campaign["ref_daily_spend"]
         else:
+            useful = mean_spend
+            if campaign["ceiling"]:
+                room = campaign["ceiling"] * campaign["ref_daily_spend"]
+                useful = min(mean_spend, room * (demand[week] if follows else 1.0))
             rate = (
                 campaign["curve_a"]
-                * mean_spend ** campaign["curve_b"]
+                * useful ** campaign["curve_b"]
                 * demand[week] ** campaign["demand_exponent"]
             )
         for d in by_week[week]:
@@ -457,6 +546,70 @@ def simulate_performance(seed: int, campaign: dict, demand: dict):
                     # What the campaign would have done had it not been switched off.
                     withheld_clicks=clicks if off else 0,
                     withheld_expected=expected if off else 0.0,
+                )
+            )
+    return rows
+
+
+def simulate_delivery(seed: int, campaigns: list[dict], performance: dict, demand: dict) -> list:
+    """What each platform says about a campaign's room to grow, by week.
+
+    Budget and bid strategy for every campaign. Impression share and where it
+    is lost for search. Frequency and the share of the audience already
+    reached for Meta and LinkedIn.
+    """
+    rows = []
+    for c in campaigns:
+        rng = rng_for(seed, f"delivery:{c['campaign_id']}")
+        channel, ref = c["channel"], c["ref_daily_spend"]
+        collects = channel in COLLECTS_DEMAND
+        spec = CHANNELS[channel]
+        weekly_impressions = 7 * ref / (spec["cpc"] * c["cost_mult"]) / spec["ctr"]
+        audience = ""
+        if channel in SOCIAL_CHANNELS:
+            # Sized so that at the ceiling each person is reached about 4.5 times a week.
+            audience = int(round(weekly_impressions * (c["ceiling"] or 1.0) / 4.5, -2))
+        by_week = defaultdict(list)
+        for r in performance[c["campaign_id"]]:
+            by_week[r["date"] - timedelta(days=r["date"].weekday())].append(r["cost"])
+        for week in sorted(by_week):
+            if len(by_week[week]) < 7:
+                continue
+            spend = sum(by_week[week]) / 7
+            if spend <= 0:
+                continue
+            # Brand and retargeting have a budget they never reach.
+            budget = ref * 1.3 if collects else spend / rng.uniform(0.95, 1.0)
+            share = lost_budget = lost_rank = frequency = reached = ""
+            if channel in SEARCH_CHANNELS:
+                eligible = spend / (ref * demand[week])
+                lost_rank = c["rank_lost"] * noise(rng, 0.05)
+                share = min(1 - lost_rank, c["search_share"] * eligible * noise(rng, 0.03))
+                lost_budget = max(0.0, 1 - share - lost_rank)
+                share, lost_budget, lost_rank = (
+                    f"{share:.3f}",
+                    f"{lost_budget:.3f}",
+                    f"{lost_rank:.3f}",
+                )
+            elif channel in SOCIAL_CHANNELS:
+                if collects:
+                    used = min(1.2, 0.95 * spend / (ref * demand[week]))
+                else:
+                    used = spend / (c["ceiling"] * ref)
+                reached = f"{min(0.97, 0.9 * used**0.8 * noise(rng, 0.04)):.3f}"
+                frequency = f"{(1 + 3.5 * used**1.5) * noise(rng, 0.05):.2f}"
+            rows.append(
+                (
+                    week.isoformat(),
+                    c["campaign_id"],
+                    f"{budget:.2f}",
+                    BID_STRATEGY[channel],
+                    share,
+                    lost_budget,
+                    lost_rank,
+                    frequency,
+                    reached,
+                    audience,
                 )
             )
     return rows
@@ -865,6 +1018,22 @@ def generate(out_dir: Path, seed: int = DEFAULT_SEED) -> dict:
         ],
     )
     write_csv(
+        out_dir / "delivery_weekly.csv",
+        [
+            "week_start",
+            "campaign_id",
+            "daily_budget_eur",
+            "bid_strategy",
+            "search_impression_share",
+            "search_lost_is_budget",
+            "search_lost_is_rank",
+            "frequency_7d",
+            "audience_reached_share",
+            "audience_size",
+        ],
+        simulate_delivery(seed, campaigns, performance, demand),
+    )
+    write_csv(
         out_dir / "non_paid_weekly.csv",
         ["week_start", "market", "organic_brand_clicks", "non_paid_leads"],
         non_paid,
@@ -1033,7 +1202,7 @@ def generate(out_dir: Path, seed: int = DEFAULT_SEED) -> dict:
             ],
             seasonal_demand=dict(
                 index_by_week={w.isoformat(): round(v, 4) for w, v in demand.items()},
-                spend_follows_demand=sorted(SPEND_FOLLOWS_DEMAND | {BRAND_CHANNEL}),
+                spend_follows_demand=sorted(SPEND_FOLLOWS_DEMAND | set(COLLECTS_DEMAND)),
             ),
             brand_search=dict(
                 channel=BRAND_CHANNEL,
@@ -1052,6 +1221,20 @@ def generate(out_dir: Path, seed: int = DEFAULT_SEED) -> dict:
                     sum(r["withheld_expected"] for rows in performance.values() for r in rows), 1
                 ),
                 share_recovered_as_non_paid=1 - BRAND_INCREMENTAL_SHARE,
+            ),
+            room_to_grow=dict(
+                rank_limited=dict(
+                    campaign_id=RANK_LIMITED["campaign_id"],
+                    note="Good return, but it loses its impressions to rank, not to budget.",
+                ),
+                audience_exhausted=dict(
+                    campaign_id=AUDIENCE_EXHAUSTED["campaign_id"],
+                    note="Cheap leads, but it already reaches nearly all of its audience.",
+                ),
+                collect_demand={
+                    channel: dict(incremental_share=share)
+                    for channel, share in COLLECTS_DEMAND.items()
+                },
             ),
             incidents=[
                 dict(
@@ -1104,15 +1287,21 @@ def generate(out_dir: Path, seed: int = DEFAULT_SEED) -> dict:
                 c["campaign_id"]: dict(
                     a=round(
                         c["ref_daily_leads"] / c["ref_daily_spend"]
-                        if c["channel"] == BRAND_CHANNEL
+                        if c["channel"] in COLLECTS_DEMAND
                         else c["curve_a"],
                         6,
                     ),
-                    b=1.0 if c["channel"] == BRAND_CHANNEL else c["curve_b"],
-                    demand_exponent=0.0 if c["channel"] == BRAND_CHANNEL else c["demand_exponent"],
+                    b=1.0 if c["channel"] in COLLECTS_DEMAND else c["curve_b"],
+                    demand_exponent=0.0
+                    if c["channel"] in COLLECTS_DEMAND
+                    else c["demand_exponent"],
                     incremental_share=c["incremental_share"],
                     # Brand spend is what the searches cost. A larger budget is not spent.
-                    spend_set_by_demand=c["channel"] == BRAND_CHANNEL,
+                    spend_set_by_demand=c["channel"] in COLLECTS_DEMAND,
+                    # Daily spend, in a week of average demand, above which leads stop growing.
+                    spend_ceiling_eur=(
+                        round(c["ceiling"] * c["ref_daily_spend"], 2) if c["ceiling"] else None
+                    ),
                     reference_daily_spend_eur=round(c["ref_daily_spend"], 2),
                 )
                 for c in campaigns

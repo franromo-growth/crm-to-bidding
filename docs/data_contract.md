@@ -28,7 +28,7 @@ One row per: `campaign_id`.
 | `campaign_name` | string | yes |  | Name as shown in the ad platform. |
 | `market` | string | yes | must exist in `markets.market` | Market the campaign targets. |
 | `platform` | string | yes | one of `google_ads`, `meta_ads`, `linkedin_ads`, `microsoft_ads` | Ad platform that runs it. |
-| `channel` | string | yes | one of `google_search_brand`, `google_search_generic`, `google_pmax`, `meta`, `linkedin`, `microsoft_search` | Channel used for budget decisions. |
+| `channel` | string | yes | one of `google_search_brand`, `google_search_generic`, `google_pmax`, `meta`, `linkedin`, `microsoft_search`, `meta_retargeting`, `linkedin_retargeting` | Channel used for budget decisions. |
 | `campaign_type` | string | yes |  | Campaign type inside the platform. |
 
 ## daily_performance
@@ -138,3 +138,22 @@ One row per: `ad_id`.
 | `angle` | string | yes | one of `pain_point`, `product_demo`, `customer_story`, `offer`, `comparison` | What the ad leads with. |
 | `launched_on` | date | yes |  | First day the ad ran. |
 | `paused_on` | date | no |  | First day the ad no longer ran. Empty while it is running. |
+
+## delivery_weekly
+
+File: `delivery_weekly.csv` (optional). What each platform reports about a campaign's room to grow, by week. Weeks in which the campaign did not spend are left out.
+
+One row per: `week_start`, `campaign_id`.
+
+| Column | Type | Required | Rules | Meaning |
+|---|---|---|---|---|
+| `week_start` | date | yes |  | Monday of the week, in UTC. |
+| `campaign_id` | string | yes | must exist in `campaigns.campaign_id` | Campaign. |
+| `daily_budget_eur` | number | yes | min 0 | Daily budget set in the platform, averaged over the week. |
+| `bid_strategy` | string | yes |  | Bid strategy as the platform names it. |
+| `search_impression_share` | number | no | min 0; max 1 | Search only. Impressions received divided by the impressions the campaign was eligible for. |
+| `search_lost_is_budget` | number | no | min 0; max 1 | Search only. Share of eligible impressions lost because the budget ran out. |
+| `search_lost_is_rank` | number | no | min 0; max 1 | Search only. Share of eligible impressions lost because the ad did not rank. |
+| `frequency_7d` | number | no | min 0 | Meta and LinkedIn only. Average times a person reached that week saw the ads. |
+| `audience_reached_share` | number | no | min 0; max 1 | Meta and LinkedIn only. Share of the target audience reached in the last four weeks (audience reached ratio in Meta, audience penetration in LinkedIn). |
+| `audience_size` | integer | no | min 0 | Meta and LinkedIn only. Size of the target audience. |

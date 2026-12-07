@@ -27,7 +27,7 @@ columns = [
   {name = "campaign_name", type = "string", description = "Name as shown in the ad platform."},
   {name = "market", type = "string", references = "markets.market", description = "Market the campaign targets."},
   {name = "platform", type = "string", enum = ["google_ads", "meta_ads", "linkedin_ads", "microsoft_ads"], description = "Ad platform that runs it."},
-  {name = "channel", type = "string", enum = ["google_search_brand", "google_search_generic", "google_pmax", "meta", "linkedin", "microsoft_search"], description = "Channel used for budget decisions."},
+  {name = "channel", type = "string", enum = ["google_search_brand", "google_search_generic", "google_pmax", "meta", "linkedin", "microsoft_search", "meta_retargeting", "linkedin_retargeting"], description = "Channel used for budget decisions."},
   {name = "campaign_type", type = "string", description = "Campaign type inside the platform."},
 ]
 
@@ -125,4 +125,22 @@ columns = [
   {name = "angle", type = "string", enum = ["pain_point", "product_demo", "customer_story", "offer", "comparison"], description = "What the ad leads with."},
   {name = "launched_on", type = "date", description = "First day the ad ran."},
   {name = "paused_on", type = "date", required = false, description = "First day the ad no longer ran. Empty while it is running."},
+]
+
+[tables.delivery_weekly]
+file = "delivery_weekly.csv"
+optional = true
+description = "What each platform reports about a campaign's room to grow, by week. Weeks in which the campaign did not spend are left out."
+primary_key = ["week_start", "campaign_id"]
+columns = [
+  {name = "week_start", type = "date", description = "Monday of the week, in UTC."},
+  {name = "campaign_id", type = "string", references = "campaigns.campaign_id", description = "Campaign."},
+  {name = "daily_budget_eur", type = "number", min = 0, description = "Daily budget set in the platform, averaged over the week."},
+  {name = "bid_strategy", type = "string", description = "Bid strategy as the platform names it."},
+  {name = "search_impression_share", type = "number", required = false, min = 0, max = 1, description = "Search only. Impressions received divided by the impressions the campaign was eligible for."},
+  {name = "search_lost_is_budget", type = "number", required = false, min = 0, max = 1, description = "Search only. Share of eligible impressions lost because the budget ran out."},
+  {name = "search_lost_is_rank", type = "number", required = false, min = 0, max = 1, description = "Search only. Share of eligible impressions lost because the ad did not rank."},
+  {name = "frequency_7d", type = "number", required = false, min = 0, description = "Meta and LinkedIn only. Average times a person reached that week saw the ads."},
+  {name = "audience_reached_share", type = "number", required = false, min = 0, max = 1, description = "Meta and LinkedIn only. Share of the target audience reached in the last four weeks (audience reached ratio in Meta, audience penetration in LinkedIn)."},
+  {name = "audience_size", type = "integer", required = false, min = 0, description = "Meta and LinkedIn only. Size of the target audience."},
 ]

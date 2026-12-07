@@ -17,18 +17,18 @@ results can be compared across them.
 | Contract tiers | 2,400 €, 6,000 € and 18,000 € a year, by company size |
 | Funnel | Lead, MQL (marketing qualified lead), demo, opportunity, won |
 | Sales cycle | 30 to 75 days from lead to won. Larger contracts take longer |
-| Paid channels | Google Search (brand and generic), Performance Max, Meta and LinkedIn in every market. Microsoft Ads in Germany only |
+| Paid channels | Google Search (brand and generic), Performance Max, Meta and LinkedIn in every market. Microsoft Ads in Germany only. Meta retargeting in the four larger markets, LinkedIn retargeting in Germany and France |
 | Period | 1 January 2025 to 30 June 2026 |
 
-With the default seed the data holds 8,068 leads, 172 won deals worth
-1,216,800 € in annual contract value, and 1,118,358 € of media spend.
+With the default seed the data holds 7,925 leads, 169 won deals worth
+1,210,800 € in annual contract value, and 1,099,454 € of media spend.
 
 | Market | Leads | Won deals |
 |---|---|---|
-| Germany | 2,451 | 57 |
-| France | 1,910 | 38 |
-| Spain | 1,235 | 28 |
-| Italy | 1,251 | 17 |
+| Germany | 2,403 | 54 |
+| France | 1,879 | 40 |
+| Spain | 1,187 | 26 |
+| Italy | 1,235 | 17 |
 | Belgium | 789 | 23 |
 | Netherlands | 432 | 9 |
 
@@ -43,18 +43,25 @@ Tracking:
 
 | Problem | What was planted | Why it is there |
 |---|---|---|
-| Italy loses click IDs | From 3 November 2025 the Italian lead form drops 30 % of click identifiers (169 of 562 leads). The hashed email still arrives | A reconciliation should find the market, the date and the size of the loss |
+| Italy loses click IDs | From 3 November 2025 the Italian lead form drops 30 % of click identifiers (166 of 554 leads). The hashed email still arrives | A reconciliation should find the market, the date and the size of the loss |
 | The Netherlands is tiny | Exactly 9 won deals in 18 months | A value model should not overreact to nine deals |
-| Meta counts views | Meta reports 2,422 leads where the CRM holds 1,892, because it includes people who saw an ad and did not click | A reconciliation should separate what a platform claims from what the CRM can confirm |
+| Meta counts views | Meta reports 2,648 leads where the CRM holds 2,037, because it includes people who saw an ad and did not click | A reconciliation should separate what a platform claims from what the CRM can confirm |
 
 Budget:
 
 | Problem | What was planted | Why it is there |
 |---|---|---|
 | One split copied everywhere | Every market spends the same share on each channel, but a Meta lead costs 40 % less in Spain and Italy and 40 % more in Germany, and a LinkedIn lead 50 % more in Spain and Italy and 15 % less in Germany and the Netherlands | A budget plan should point at those campaigns |
-| Brand search collects demand | Brand spend and brand leads both follow demand. Only 15 % of brand leads would be lost without the campaign | A plan that funds the best average return would fund brand, and gain nothing |
+| Brand search and retargeting collect demand | Their spend and leads both follow demand, and a larger budget is not spent. Only 15 % of brand leads and 30 % of retargeting leads would be lost without the campaign | A plan that funds the best average return would fund them, and gain nothing |
 | Demand has a calendar | Demand is 25 % lower in August, 35 % lower over Christmas and 10 % higher in the first quarter and in September and October. Search spend follows it; the other budgets are set by decision | Curves fitted on spend and leads alone read demand as the effect of spend |
-| A brand holdout | Brand search was switched off in France from 2 February to 29 March 2026. 1,206 paid clicks were not bought; 85 % of them, and of the leads, came back without an ad | The one experiment in the data: what brand search is worth can be measured, in clicks if not in leads |
+| A brand holdout | Brand search was switched off in France from 2 February to 29 March 2026. 1,137 paid clicks were not bought; 85 % of them, and of the leads, came back without an ad | The one experiment in the data: what brand search is worth can be measured, in clicks if not in leads |
+| A good return with no room, in search | Generic search in Spain loses 60 % of the impressions it could have to rank and almost none to budget | More budget would not be spent. The lever there is the bid or the quality of the ad |
+| Cheap leads with no room, in Meta | Meta in Spain already reaches most of its audience, several times a week | More budget buys repetitions, not leads |
+
+`delivery_weekly.csv` holds what each platform says about that room: budget
+and bid strategy for every campaign, impression share and where it is lost
+for search, frequency and the share of the audience reached for Meta and
+LinkedIn. Each campaign's true ceiling is in `ground_truth.json`.
 
 Day to day:
 

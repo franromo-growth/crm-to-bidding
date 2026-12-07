@@ -31,6 +31,8 @@ CHANNEL_NAME = {
     "meta": "Meta",
     "linkedin": "LinkedIn",
     "microsoft_search": "Search",
+    "meta_retargeting": "Meta retargeting",
+    "linkedin_retargeting": "LinkedIn retargeting",
 }
 
 

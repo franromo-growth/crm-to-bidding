@@ -26,6 +26,7 @@ FILES = [
     "deals.csv",
     "platform_conversions.csv",
     "meta_ads.csv",
+    "delivery_weekly.csv",
     "non_paid_weekly.csv",
     "ground_truth.json",
 ]
@@ -285,9 +286,9 @@ class TallybrookData(unittest.TestCase):
         shares = {}
         for market in ("DE", "ES", "IT", "NL"):
             mine = {k: v for k, v in spend.items() if k.startswith(market.lower() + "_")}
-            mine.pop("de_microsoft_search", None)
-            mine.pop(f"{market.lower()}_google_search_brand", None)  # follows demand
-            mine.pop(f"{market.lower()}_google_search_generic", None)
+            # Left out: channels that do not run everywhere, and those that follow demand.
+            for channel in (*generate.ONLY_IN, "google_search_brand", "google_search_generic"):
+                mine.pop(f"{market.lower()}_{channel}", None)
             total = sum(mine.values())
             shares[market] = {k.split("_", 1)[1]: v / total for k, v in mine.items()}
         for market in ("ES", "IT", "NL"):
@@ -396,7 +397,11 @@ class TallybrookData(unittest.TestCase):
             {c for c, row in self.campaigns.items() if row["channel"] == "meta"},
         )
         self.assertFalse(
-            [lead for lead in self.leads if not lead["ad_id"] and "meta" in lead["campaign_id"]]
+            [
+                lead
+                for lead in self.leads
+                if not lead["ad_id"] and self.campaigns[lead["campaign_id"]]["channel"] == "meta"
+            ]
         )
 
     def test_false_winners_bring_leads_that_rarely_qualify(self):
@@ -421,6 +426,68 @@ class TallybrookData(unittest.TestCase):
         self.assertAlmostEqual(
             rate(everyone, lambda x: x["email_type"] == "free"), 0.32, delta=0.03
         )
+
+    # --- room to grow -------------------------------------------------------
+
+    def _recent(self, campaign: str, column: str) -> float:
+        rows = [
+            float(r[column])
+            for r in read(self.dir, "delivery_weekly.csv")
+            if r["campaign_id"] == campaign and r["week_start"] >= "2026-04-01"
+        ]
+        return sum(rows) / len(rows)
+
+    def test_search_impression_share_adds_up(self):
+        parts = ("search_impression_share", "search_lost_is_budget", "search_lost_is_rank")
+        for r in read(self.dir, "delivery_weekly.csv"):
+            if r["search_impression_share"]:
+                self.assertAlmostEqual(sum(float(r[c]) for c in parts), 1, delta=0.002)
+                self.assertEqual(r["frequency_7d"], "")
+            elif self.campaigns[r["campaign_id"]]["channel"] == "google_pmax":
+                self.assertEqual(r["frequency_7d"], "")
+            else:
+                self.assertTrue(r["frequency_7d"] and r["audience_reached_share"])
+
+    def test_one_search_campaign_loses_to_rank_and_not_to_budget(self):
+        planted = self.truth["planted_for_budget"]["room_to_grow"]["rank_limited"]["campaign_id"]
+        self.assertGreater(self._recent(planted, "search_lost_is_rank"), 0.5)
+        self.assertLess(self._recent(planted, "search_lost_is_budget"), 0.1)
+        self.assertGreater(self._recent("de_google_search_generic", "search_lost_is_budget"), 0.2)
+
+    def test_one_meta_campaign_has_used_up_its_audience(self):
+        planted = self.truth["planted_for_budget"]["room_to_grow"]["audience_exhausted"]
+        self.assertGreater(self._recent(planted["campaign_id"], "audience_reached_share"), 0.75)
+        self.assertGreater(self._recent(planted["campaign_id"], "frequency_7d"), 3.5)
+        self.assertLess(self._recent("de_meta", "audience_reached_share"), 0.6)
+
+    def test_brand_and_retargeting_never_reach_their_budget(self):
+        spend = {}
+        for r in self.performance:
+            if "2026-04-06" <= r["date"] <= "2026-06-28":
+                spend[r["campaign_id"]] = spend.get(r["campaign_id"], 0) + float(r["cost_eur"]) / 84
+        for campaign, row in self.campaigns.items():
+            use = spend[campaign] / self._recent(campaign, "daily_budget_eur")
+            if row["channel"] in generate.COLLECTS_DEMAND:
+                self.assertLess(use, 0.9, campaign)
+            else:
+                self.assertGreater(use, 0.9, campaign)
+
+    def test_retargeting_only_runs_in_the_larger_markets(self):
+        markets = {
+            row["market"] for row in self.campaigns.values() if row["channel"] == "meta_retargeting"
+        }
+        self.assertEqual(markets, {"DE", "FR", "ES", "IT"})
+        self.assertEqual(len(self.campaigns), 37)
+
+    def test_a_ceiling_is_where_leads_stop_growing(self):
+        curves = self.truth["response_curves"]["campaigns"]
+        self.assertIsNone(curves["de_google_pmax"]["spend_ceiling_eur"])
+        self.assertTrue(curves["de_meta_retargeting"]["spend_set_by_demand"])
+        tight, loose = curves["es_meta"], curves["de_meta"]
+        self.assertAlmostEqual(
+            tight["spend_ceiling_eur"] / tight["reference_daily_spend_eur"], 1.05, places=2
+        )
+        self.assertGreater(loose["spend_ceiling_eur"] / loose["reference_daily_spend_eur"], 1.9)
 
     def test_ground_truth_matches_the_files(self):
         realised = self.truth["realised"]
