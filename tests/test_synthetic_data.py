@@ -1,0 +1,283 @@
+"""Checks that the Tallybrook synthetic data keeps its known truth.
+
+Run with:  python -m unittest discover -s tests
+"""
+
+import csv
+import filecmp
+import importlib.util
+import json
+import statistics
+import tempfile
+import unittest
+from pathlib import Path
+
+GENERATOR = Path(__file__).resolve().parents[1] / "data" / "synthetic" / "generate.py"
+spec = importlib.util.spec_from_file_location("generate", GENERATOR)
+generate = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(generate)
+
+FILES = [
+    "markets.csv",
+    "campaigns.csv",
+    "daily_performance.csv",
+    "leads.csv",
+    "funnel_events.csv",
+    "deals.csv",
+    "platform_conversions.csv",
+    "ground_truth.json",
+]
+
+
+def read(folder: Path, name: str) -> list[dict]:
+    with (folder / name).open(encoding="utf-8", newline="") as f:
+        return list(csv.DictReader(f))
+
+
+class TallybrookData(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.tmp = tempfile.TemporaryDirectory()
+        cls.dir = Path(cls.tmp.name) / "a"
+        generate.generate(cls.dir)
+        cls.campaigns = {r["campaign_id"]: r for r in read(cls.dir, "campaigns.csv")}
+        cls.performance = read(cls.dir, "daily_performance.csv")
+        cls.leads = read(cls.dir, "leads.csv")
+        cls.events = read(cls.dir, "funnel_events.csv")
+        cls.deals = read(cls.dir, "deals.csv")
+        cls.reported = read(cls.dir, "platform_conversions.csv")
+        cls.truth = json.loads((cls.dir / "ground_truth.json").read_text("utf-8"))
+
+    @classmethod
+    def tearDownClass(cls):
+        cls.tmp.cleanup()
+
+    # --- reproducibility -------------------------------------------------
+
+    def test_same_seed_gives_identical_files(self):
+        other = Path(self.tmp.name) / "b"
+        generate.generate(other)
+        match, mismatch, errors = filecmp.cmpfiles(self.dir, other, FILES, shallow=False)
+        self.assertEqual((mismatch, errors), ([], []))
+        self.assertEqual(sorted(match), sorted(FILES))
+
+    def test_committed_files_match_a_fresh_run(self):
+        committed = GENERATOR.parent
+        match, mismatch, errors = filecmp.cmpfiles(self.dir, committed, FILES, shallow=False)
+        self.assertEqual((mismatch, errors), ([], []))
+
+    def test_other_seed_gives_other_data(self):
+        other = Path(self.tmp.name) / "c"
+        generate.generate(other, seed=7)
+        self.assertFalse(filecmp.cmp(self.dir / "leads.csv", other / "leads.csv", shallow=False))
+
+    # --- planted problems ------------------------------------------------
+
+    def test_netherlands_has_exactly_nine_won_deals(self):
+        won = [d for d in self.deals if d["market"] == "NL" and d["status"] == "won"]
+        self.assertEqual(len(won), 9)
+
+    def test_italy_loses_30_percent_of_click_ids_after_the_fault(self):
+        start = generate.ITALY_FAULT_START.isoformat()
+        after = [
+            lead
+            for lead in self.leads
+            if lead["market"] == "IT" and lead["created_at"][:10] >= start
+        ]
+        before = [
+            lead
+            for lead in self.leads
+            if lead["market"] == "IT" and lead["created_at"][:10] < start
+        ]
+        loss_after = sum(not lead["click_id"] for lead in after) / len(after)
+        loss_before = sum(not lead["click_id"] for lead in before) / len(before)
+        self.assertGreaterEqual(loss_after, 0.29)
+        self.assertLessEqual(loss_after, 0.31)
+        self.assertLess(loss_before, 0.06)
+        self.assertTrue(all(len(lead["email_sha256"]) == 64 for lead in after))
+
+    def test_other_markets_keep_baseline_click_id_loss(self):
+        for market in ("DE", "FR", "ES", "BE", "NL"):
+            rows = [lead for lead in self.leads if lead["market"] == market]
+            loss = sum(not lead["click_id"] for lead in rows) / len(rows)
+            self.assertLess(loss, 0.06, market)
+
+    def test_meta_reports_more_leads_than_the_crm_has(self):
+        crm = sum(
+            self.campaigns[lead["campaign_id"]]["platform"] == "meta_ads" for lead in self.leads
+        )
+        rows = [
+            r
+            for r in self.reported
+            if r["platform"] == "meta_ads" and r["conversion_action"] == "lead"
+        ]
+        reported = sum(int(r["conversions"]) for r in rows)
+        view = sum(int(r["of_which_view_through"]) for r in rows)
+        self.assertGreater(reported / crm, 1.20)
+        self.assertLess(reported / crm, 1.45)
+        planted = self.truth["planted_problems"]["meta_view_through"]
+        self.assertEqual(view, planted["view_through_leads"])
+        self.assertEqual(reported, planted["platform_reported_leads"])
+
+    def test_only_meta_has_view_through_conversions(self):
+        for r in self.reported:
+            if r["platform"] != "meta_ads" or r["conversion_action"] != "lead":
+                self.assertEqual(r["of_which_view_through"], "0")
+
+    def test_free_email_leads_are_planted_as_weaker(self):
+        won = {d["lead_id"] for d in self.deals if d["status"] == "won"}
+        rate = {}
+        for kind in ("business", "free"):
+            rows = [lead for lead in self.leads if lead["email_type"] == kind]
+            rate[kind] = sum(lead["lead_id"] in won for lead in rows) / len(rows)
+        self.assertLess(rate["free"], 0.7 * rate["business"])
+
+    def test_meta_brings_more_free_email_leads_than_search(self):
+        def free_share(channel):
+            rows = [
+                lead
+                for lead in self.leads
+                if self.campaigns[lead["campaign_id"]]["channel"] == channel
+            ]
+            return sum(lead["email_type"] == "free" for lead in rows) / len(rows)
+
+        self.assertGreater(free_share("meta"), 2 * free_share("google_search_generic"))
+
+    def test_email_hash_follows_google_formatting_rules(self):
+        # Example published in Google's Data Manager API guide.
+        self.assertEqual(
+            generate.hash_email(" John.Smith@EXAMPLE.COM ").upper(),
+            "8E621E3D0368631D263D07A351FA8D34FBA0D17C15FBCDEC11A5F58008D022A0",
+        )
+        self.assertEqual(
+            generate.normalise_email("Cloudy.SanFrancisco+shopping@gmail.com"),
+            "cloudysanfrancisco@gmail.com",
+        )
+        self.assertEqual(
+            generate.normalise_email("user.name+NYC@Example.com"),
+            "user.name+nyc@example.com",
+        )
+
+    # --- shape of the company -------------------------------------------
+
+    def test_volumes_are_in_the_expected_range(self):
+        won = [d for d in self.deals if d["status"] == "won"]
+        self.assertTrue(7500 <= len(self.leads) <= 8500, len(self.leads))
+        self.assertTrue(150 <= len(won) <= 190, len(won))
+        self.assertEqual(statistics.median(int(d["acv_eur"]) for d in won), 6000)
+        self.assertEqual({int(d["acv_eur"]) for d in self.deals}, {2400, 6000, 18000})
+
+    def test_markets_are_uneven(self):
+        count = {}
+        for lead in self.leads:
+            count[lead["market"]] = count.get(lead["market"], 0) + 1
+        order = sorted(count, key=count.get, reverse=True)
+        self.assertEqual(order[:2], ["DE", "FR"])
+        self.assertEqual(order[-2:], ["BE", "NL"])
+
+    def test_microsoft_ads_only_runs_in_germany(self):
+        markets = {c["market"] for c in self.campaigns.values() if c["platform"] == "microsoft_ads"}
+        self.assertEqual(markets, {"DE"})
+
+    def test_lead_to_won_takes_30_to_75_days(self):
+        from datetime import datetime
+
+        fmt = "%Y-%m-%dT%H:%M:%SZ"
+        created = {
+            lead["lead_id"]: datetime.strptime(lead["created_at"], fmt) for lead in self.leads
+        }
+        for d in self.deals:
+            if d["status"] == "won":
+                span = (datetime.strptime(d["closed_at"], fmt) - created[d["lead_id"]]).days
+                self.assertTrue(30 <= span <= 75, span)
+
+    # --- integrity -------------------------------------------------------
+
+    def test_everything_is_inside_the_period(self):
+        lo, hi = generate.START.isoformat(), generate.END.isoformat()
+        stamps = (
+            [r["date"] for r in self.performance]
+            + [lead["created_at"] for lead in self.leads]
+            + [e["occurred_at"] for e in self.events]
+            + [d["created_at"] for d in self.deals]
+            + [d["closed_at"] for d in self.deals if d["closed_at"]]
+            + [r["date"] for r in self.reported]
+        )
+        self.assertTrue(all(lo <= s[:10] <= hi for s in stamps))
+
+    def test_references_resolve(self):
+        lead_ids = {lead["lead_id"] for lead in self.leads}
+        self.assertEqual(len(lead_ids), len(self.leads))
+        self.assertTrue(all(lead["campaign_id"] in self.campaigns for lead in self.leads))
+        self.assertTrue(all(e["lead_id"] in lead_ids for e in self.events))
+        self.assertTrue(all(d["lead_id"] in lead_ids for d in self.deals))
+        self.assertTrue(all(r["campaign_id"] in self.campaigns for r in self.performance))
+        self.assertEqual(len({lead["email_sha256"] for lead in self.leads}), len(self.leads))
+
+    def test_funnel_is_consistent(self):
+        stages = {}
+        for e in self.events:
+            stages.setdefault(e["lead_id"], []).append(e["stage"])
+        order = list(generate.STAGES)
+        for lead_id, reached in stages.items():
+            self.assertEqual(reached, order[: len(reached)], lead_id)
+        won_events = {lead for lead, s in stages.items() if "won" in s}
+        won_deals = {d["lead_id"] for d in self.deals if d["status"] == "won"}
+        self.assertEqual(won_events, won_deals)
+        opportunities = {lead for lead, s in stages.items() if "opportunity" in s}
+        self.assertEqual(opportunities, {d["lead_id"] for d in self.deals})
+
+    def test_a_day_never_has_more_leads_than_clicks(self):
+        clicks = {(r["date"], r["campaign_id"]): int(r["clicks"]) for r in self.performance}
+        leads = {}
+        for lead in self.leads:
+            key = (lead["created_at"][:10], lead["campaign_id"])
+            leads[key] = leads.get(key, 0) + 1
+        for key, n in leads.items():
+            self.assertLessEqual(n, clicks[key], key)
+        for r in self.performance:
+            self.assertGreaterEqual(int(r["impressions"]), int(r["clicks"]))
+
+    def test_offline_conversions_need_a_click_id(self):
+        with_id = {lead["lead_id"] for lead in self.leads if lead["click_id"]}
+        campaign = {lead["lead_id"]: lead["campaign_id"] for lead in self.leads}
+        expected = {}
+        for e in self.events:
+            if e["stage"] != "lead" and e["lead_id"] in with_id:
+                key = (e["occurred_at"][:10], campaign[e["lead_id"]], e["stage"])
+                expected[key] = expected.get(key, 0) + 1
+        got = {
+            (r["date"], r["campaign_id"], r["conversion_action"]): int(r["conversions"])
+            for r in self.reported
+            if r["conversion_action"] != "lead"
+        }
+        self.assertEqual(got, expected)
+
+    def test_company_page_quotes_the_current_numbers(self):
+        page = (GENERATOR.parents[2] / "docs" / "tallybrook.md").read_text("utf-8")
+        realised = self.truth["realised"]
+        meta = self.truth["planted_problems"]["meta_view_through"]
+        for number in (
+            realised["leads"],
+            realised["won_deals"],
+            realised["won_acv_eur"],
+            round(realised["cost_eur"]),
+            meta["platform_reported_leads"],
+            meta["crm_leads"],
+        ):
+            self.assertIn(f"{number:,}", page)
+        for counts in realised["stage_counts_by_market"].values():
+            self.assertIn(f"| {counts['lead']:,} | {counts['won']} |", page)
+
+    def test_ground_truth_matches_the_files(self):
+        realised = self.truth["realised"]
+        won = [d for d in self.deals if d["status"] == "won"]
+        self.assertEqual(realised["leads"], len(self.leads))
+        self.assertEqual(realised["won_deals"], len(won))
+        self.assertEqual(realised["won_acv_eur"], sum(int(d["acv_eur"]) for d in won))
+        cost = sum(float(r["cost_eur"]) for r in self.performance)
+        self.assertAlmostEqual(realised["cost_eur"], cost, places=1)
+
+
+if __name__ == "__main__":
+    unittest.main()

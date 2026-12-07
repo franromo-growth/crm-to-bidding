@@ -1,0 +1,216 @@
+# Decisions
+
+Each entry is a choice that could reasonably have gone another way: what was
+chosen, why, and what was left out. Numbers quoted here come from the committed
+report and the tests.
+
+## 1. A value per stage, not a score per lead
+
+**Chosen.** Every funnel stage gets a value in euros: the probability of
+becoming a customer from that stage, times the value of the contract. The
+value changes with three things the form knows on day one: market, company
+size and whether the email is on a company domain.
+
+**Why.** A bidding system takes a number per conversion. A handful of segments
+with a value each can be explained to sales, checked by hand and kept stable.
+A predictive score per lead needs far more closed deals than a company of this
+size has (171 in eighteen months), and nobody can check it by hand.
+
+**Left out.** Lead scoring with a model. It is a different tool for a
+different data volume.
+
+## 2. Each funnel step is estimated on its own
+
+**Chosen.** The probability of winning from a stage is the product of the
+steps that follow it: lead to MQL, MQL to demo, demo to opportunity,
+opportunity to won.
+
+**Why.** The first steps have thousands of records and the last has a few
+hundred. Estimating the whole path in one go throws the early evidence away.
+A first version did that, and it flattened the effect of a free email address:
+it found that those leads were worth half, when the planted truth is closer to
+a third.
+
+**Left out.** Interactions between segments (for example, large companies
+behaving differently in one market). Each segment multiplies the base rate,
+and the result is rescaled so the average matches what was observed.
+
+## 3. Recent records count as undecided
+
+**Chosen.** A lead created last week has not failed to close; it has not had
+time. Rates use a Kaplan-Meier estimate over a 90-day horizon, which lets open
+records count for the days they have been observed.
+
+**Why.** Dividing won deals by all leads, recent ones included, undervalues
+every stage and makes values drift upwards for months with no change in the
+business. Waiting until every record is old enough wastes the newest quarter
+of data.
+
+**One trap.** A lost deal is not "undecided", but it cannot simply be kept
+as a failure for ever either. Losses are recorded fast and wins arrive late,
+so a young group of opportunities shows its losers long before its winners.
+Each lost deal therefore counts as a non-win for exactly as long as its group
+has been watched. Dropping it on the day it is lost inflates the win rate;
+keeping it for the full horizon deflates it (a true 30 % read as 18 % on four
+months of history in a test).
+
+**Cross-check.** The report shows the same probability counted by hand on
+records at least 90 days old. The two agree within a few percent at every
+stage.
+
+## 4. Small groups are blended with the average
+
+**Chosen.** Every market is pulled towards the rate of all markets together.
+The pull is the equivalent of a number of average records, estimated from how
+much the markets really differ beyond what chance explains, and kept between
+20 and 200. Company size and email type get a light, fixed pull of 20 records.
+
+**Why.** The Netherlands has nine won deals. Without blending, an opportunity
+there is worth 2,425 euros; blended, 2,284; the planted truth is 2,041. The
+smallest market would otherwise get the most extreme value, which is the
+opposite of what the evidence supports.
+
+**Two limits that were wrong at first.** With an upper limit of 2,000 the
+method decided that markets do not differ at all; 200 gave the same average
+error on other random versions of the data and better ranges. And blending
+company size as strongly as markets pulled large companies towards the
+average. They win less often and pay the most, so the values came out 5 %
+too high overall and 10 % too high for large companies, measured against
+what leads really closed. With the light pull the gap is under 2 %.
+
+## 5. Ranges, and a rule for when to change a value
+
+**Chosen.** Every value comes with an 80 % range, from 2,000 simulated draws
+of every rate. A value already in the platform is replaced only when the new
+one differs by more than 15 % and the old one falls outside the new range.
+
+**Why.** Bidding systems relearn after a change in conversion values. A value
+that moves 6 % because of three deals is noise, and sending it costs more than
+it gains. The upload file carries the value the rule decided to keep, not the
+freshly computed one.
+
+**What it compares with.** The values in the platform, read from the
+`values.csv` of the earlier run (`--sent`). Without that file, the values
+recomputed 91 days earlier stand in for them. In the committed run no value
+changes.
+
+**Known weakness.** The ranges are cautious: on other random versions of the
+data the true value falls inside them nearly nine times in ten, not eight.
+Wide ranges make the rule slow to change a value. That is the safer direction
+to err in, and it is a real cost: a value that has truly drifted 20 % can
+stay unchanged for a quarter.
+
+## 6. The channel does not change the value of a lead
+
+**Chosen.** The same company is worth the same whatever ad brought it. The
+report checks, channel by channel, whether leads closed as their values said;
+the gap goes into the ROAS target and the budget of the channel.
+
+**Why.** Three reasons. Inside one platform, a channel factor scales every
+conversion alike and changes nothing in how it bids. The channel in a CRM is
+the last click, which credits brand search with demand other channels
+created; a value by channel would pay it for that. And it splits thin data
+six more ways.
+
+**What the check shows.** Meta's leads closed at 0.69 of what their size and
+email predict, outside what chance explains. Every other channel is inside
+its range.
+
+**What it cannot show.** Brand search was planted to close clearly better
+and reads 1.02 in the committed run: two dozen deals per channel are too
+few. The report says so in its last section.
+
+## 7. One stage to optimise towards, per platform
+
+**Chosen.** For each platform and market, the deepest stage that meets what
+that platform asks for. Every other stage is uploaded for observation only.
+
+**Why.** Platforms learn from volume, and each one sets its own bar (see
+`docs/platforms.md`). Optimising towards two stages of the same funnel counts
+a customer twice.
+
+**Only what arrives is counted.** A stage after the lead reaches the platform
+only when the lead carries its click ID. Italy has enough MQLs in the CRM to
+bid on them in Google Ads, and not enough that Google can receive: the
+tracking fault costs it a stage. Volume is counted per market, which assumes
+its campaigns share one bid strategy.
+
+**Left out.** Pooling small markets into one campaign so they reach the bar.
+The report says when a market has too little volume and leaves that decision
+to the person running the account.
+
+## 8. A running alarm for click-ID capture
+
+**Chosen.** Each market's weekly share of leads with a click ID is watched by
+a running score (CUSUM) that grows when captures fall short of normal. The
+threshold is set by simulation so that a healthy market triggers it about
+once in a hundred runs of this length.
+
+**Why.** A fixed rule such as "alert below 90 %" fires constantly in a market
+with five leads a week and too late in one with thirty. The running score
+adds up small shortfalls across weeks.
+
+**Normal is learnt, and blended.** The first twelve weeks define each market's
+normal rate, blended with the other markets. The threshold allows for how
+poorly that rate is known: a market whose normal rests on few leads gets a
+higher one.
+
+**How it did on 40 random versions of the data.** Italy's planted fault was
+found every time, within one to five weeks. The start was dated to the right
+week 35 times and a week late 5 times. The 200 healthy market histories
+raised one false alarm.
+
+**What it misses.** A 10 % drop in a market with five leads a week takes about
+fourteen weeks to show. The report prints this table instead of hiding it.
+
+## 9. Euros are "value the bidder did not receive"
+
+**Chosen.** The tracking gap is priced as the conversion value that never
+reached the bidding system, split into the part beyond the normal loss and the
+part that can still be sent with a hashed email.
+
+**Why.** Calling it lost revenue would be false: the leads exist and may
+close. What is lost is the signal that tells the bidder which traffic is worth
+paying for. The rows per stage are the same customers and are not added up.
+
+**Only where it matters.** Leads from platforms that do not bid on the value
+are left out. And little of the past can be recovered: without a click ID a
+conversion can be sent by hashed email only within 63 days of the click.
+
+## 10. The upload is built and checked, never sent
+
+**Chosen.** The Google file targets the Data Manager API with `validateOnly`
+set, one request per conversion action, and is checked locally against the
+documented rules. The lead stage is not uploaded: the tag already counts it.
+
+**Why.** A public repo should not hold credentials or touch an ad account.
+The local validator covers what can be checked without one: field names,
+identifiers, hashing, limits and duplicate transaction IDs.
+
+**Other platforms.** A verified guide instead of three more request builders.
+The rules change several times a year, and a guide with links ages better
+than code nobody runs.
+
+## 11. No dependencies
+
+**Chosen.** Standard library only: CSV in, Markdown, CSV, JSON and SVG out.
+
+**Why.** A fresh clone runs with one command and stays runnable in two years.
+The statistics used here are a few dozen lines each, and reading them is part
+of the point.
+
+**Cost.** No data frames, so the code loops. At this size the whole run takes
+about two seconds.
+
+## 12. Synthetic data with planted problems
+
+**Chosen.** A fictional company, generated by a seeded script, with three
+problems planted on purpose and the answers kept in a separate file that only
+the tests and the last section of the report read.
+
+**Why.** Real client data cannot be published. Planted problems make the
+claims checkable: the report shows what was planted next to what was found,
+the healthy controls, and what was missed.
+
+**Limit.** Synthetic data is cleaner than a real CRM. Duplicates, stages
+skipped or reopened, and leads re-attributed after the fact are not modelled.

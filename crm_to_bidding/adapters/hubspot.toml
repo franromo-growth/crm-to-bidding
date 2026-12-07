@@ -1,0 +1,74 @@
+# How the columns of a HubSpot export map to the data contract.
+#
+# An export from the HubSpot interface uses property LABELS as column headers,
+# and translates them to the language of the account. The labels below are the
+# English defaults. Edit the right-hand side to match your export; the adapter
+# stops with the list of missing columns if one is not found.
+
+[contacts]
+id = "Record ID"
+created = "Create date"
+email = "Email"
+country = "Country/Region"
+employees = "Number of employees"
+# No default property holds the ad campaign. Capture utm_campaign (or the
+# platform's campaign ID) in a hidden form field and name its column here.
+campaign = "UTM campaign"
+
+# Click identifiers, in order of preference. HubSpot has default properties for
+# Google and Facebook only; the others need a hidden form field.
+[contacts.click_ids]
+gclid = "Google ad click ID"
+fbclid = "Facebook click ID"
+msclkid = "Microsoft click ID"
+li_fat_id = "LinkedIn click ID"
+
+# Which HubSpot lifecycle date marks each stage of the contract. HubSpot's
+# "sales qualified lead" stands in for the demo stage.
+[contacts.stages]
+mql = "Became a marketing qualified lead date"
+demo = "Became a sales qualified lead date"
+opportunity = "Became an opportunity date"
+won = "Became a customer date"
+
+[deals]
+id = "Record ID"
+created = "Create Date"
+stage = "Deal Stage"
+amount = "Amount"
+closed = "Close Date"
+contact = "Associated Contact IDs"
+won_stages = ["Closed Won", "closedwon"]
+lost_stages = ["Closed Lost", "closedlost"]
+
+# Country as written in the CRM, to the market code of the contract.
+[markets]
+Germany = "DE"
+France = "FR"
+Spain = "ES"
+Italy = "IT"
+Belgium = "BE"
+Netherlands = "NL"
+
+# Company size bands: lowest and highest number of employees, and the label.
+[[size_bands]]
+min = 20
+max = 49
+label = "20-49"
+
+[[size_bands]]
+min = 50
+max = 199
+label = "50-199"
+
+[[size_bands]]
+min = 200
+max = 500
+label = "200-500"
+
+[email]
+free_domains = [
+  "gmail.com", "googlemail.com", "outlook.com", "hotmail.com", "live.com", "yahoo.com",
+  "icloud.com", "gmx.de", "gmx.net", "web.de", "orange.fr", "free.fr", "libero.it",
+  "proton.me", "protonmail.com",
+]

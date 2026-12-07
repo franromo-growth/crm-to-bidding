@@ -1,0 +1,88 @@
+# Settings for crm-to-bidding. Every number here is a decision, explained in
+# docs/decisions.md.
+
+[rates]
+# Days after reaching a stage in which a win still counts. It must cover the
+# longest sales cycle.
+horizon_days = 90
+
+# Each group is blended with a number of "average" records. For markets the
+# number is estimated from the data, inside these limits. Company size and
+# email type have two or three large groups each, so they get a light, fixed
+# blend: a stronger one overvalued large companies (docs/decisions.md, 4).
+[rates.blending]
+market = {min = 20, max = 200}
+tier = {min = 20, max = 20}
+email_type = {min = 20, max = 20}
+
+[values]
+# "acv" sends expected annual contract value. "margin" multiplies it by gross_margin.
+basis = "acv"
+gross_margin = 0.80
+interval = 0.80        # width of the range reported around each value
+simulations = 2000
+random_seed = 7
+
+[change_rule]
+# A value already sent to the platform is replaced only if both hold.
+min_relative_change = 0.15
+compare_with_days_ago = 91
+
+[bid_stage]
+# Each platform asks for a different volume before it can learn from a stage.
+# Sources and access dates are in docs/platforms.md.
+lookback_days = 90
+
+[bid_stage.platforms.google_ads]
+min_conversions = 15          # in per_days, for the conversion action used for bidding
+per_days = 30
+bids_on_value = true
+
+[bid_stage.platforms.microsoft_ads]
+min_conversions = 30          # below this, Target ROAS stops optimising
+per_days = 30
+bids_on_value = true
+
+[bid_stage.platforms.meta_ads]
+# Requirements of the Conversion Leads goal, the only documented way to
+# optimise towards a CRM stage. It applies to instant forms only.
+min_conversions = 1
+per_days = 30
+min_account_leads_per_month = 200
+max_delay_days = 28           # the stage must happen within 28 days of the lead
+min_rate_from_lead = 0.01
+max_rate_from_lead = 0.40
+bids_on_value = false
+value_use = "Not documented for CRM stages"
+
+[bid_stage.platforms.linkedin_ads]
+min_conversions = 5           # qualified leads in two weeks, a recommendation
+per_days = 14
+max_delay_days = 30           # later than this, the stage is not used to optimise
+bids_on_value = false
+
+[reconciliation]
+baseline_weeks = 12            # weeks used to learn the normal click-ID capture rate
+drop_to_detect = 0.15          # relative drop the alarm is tuned for
+false_alarm_probability = 0.01 # per market, over the whole period, by simulation
+recent_days = 90
+tag_ratio_low = 0.85           # platform leads / CRM leads outside this band is flagged
+tag_ratio_high = 1.05
+assumed_email_match_rate = 0.50
+
+[google_upload]
+operating_account_id = "1234567890"
+login_account_id = "9876543210"
+click_id_max_age_days = 90
+email_only_max_age_days = 63
+days_to_upload = 7
+max_events_per_request = 2000
+# The dataset has no consent column: the form only stores leads who consented.
+consent = "CONSENT_GRANTED"
+
+[google_upload.conversion_actions]
+lead = "1000000001"
+mql = "1000000002"
+demo = "1000000003"
+opportunity = "1000000004"
+won = "1000000005"

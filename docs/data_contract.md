@@ -1,0 +1,110 @@
+# Data contract
+
+Generated from `docs/data_contract.toml` by `python -m crm_to_bidding.contract docs`. Do not edit by hand.
+
+All amounts are in euros. All timestamps are UTC. To use your own data, export it with these columns (an adapter per source does the renaming) and run the check before anything else.
+
+## markets
+
+File: `markets.csv`. The countries the company sells in.
+
+One row per: `market`.
+
+| Column | Type | Required | Rules | Meaning |
+|---|---|---|---|---|
+| `market` | string | yes | unique; one of `DE`, `FR`, `ES`, `IT`, `BE`, `NL` | Two-letter country code. |
+| `language` | string | yes |  | Language of the ads and the site in that market. |
+| `lead_share` | number | yes | min 0; max 1 | Planned share of all leads. |
+
+## campaigns
+
+File: `campaigns.csv`. One campaign per market and channel.
+
+One row per: `campaign_id`.
+
+| Column | Type | Required | Rules | Meaning |
+|---|---|---|---|---|
+| `campaign_id` | string | yes | unique | Stable identifier used by every other table. |
+| `campaign_name` | string | yes |  | Name as shown in the ad platform. |
+| `market` | string | yes | must exist in `markets.market` | Market the campaign targets. |
+| `platform` | string | yes | one of `google_ads`, `meta_ads`, `linkedin_ads`, `microsoft_ads` | Ad platform that runs it. |
+| `channel` | string | yes | one of `google_search_brand`, `google_search_generic`, `google_pmax`, `meta`, `linkedin`, `microsoft_search` | Channel used for budget decisions. |
+| `campaign_type` | string | yes |  | Campaign type inside the platform. |
+
+## daily_performance
+
+File: `daily_performance.csv`. What each campaign spent and delivered each day, as exported from the ad platforms.
+
+One row per: `date`, `campaign_id`.
+
+| Column | Type | Required | Rules | Meaning |
+|---|---|---|---|---|
+| `date` | date | yes |  | Day, in UTC. |
+| `campaign_id` | string | yes | must exist in `campaigns.campaign_id` | Campaign. |
+| `impressions` | integer | yes | min 0 | Times an ad was shown. |
+| `clicks` | integer | yes | min 0 | Clicks on the ads. |
+| `cost_eur` | number | yes | min 0 | Media cost, without fees or taxes. |
+
+## leads
+
+File: `leads.csv`. One row per lead created in the CRM from a paid campaign.
+
+One row per: `lead_id`.
+
+| Column | Type | Required | Rules | Meaning |
+|---|---|---|---|---|
+| `lead_id` | string | yes | unique | CRM identifier of the lead. |
+| `created_at` | datetime | yes |  | When the form was submitted. |
+| `market` | string | yes | must exist in `markets.market` | Market of the company that filled in the form. |
+| `campaign_id` | string | yes | must exist in `campaigns.campaign_id` | Campaign the CRM attributes the lead to (from the landing page parameters). |
+| `click_id_type` | string | no | one of `gclid`, `gbraid`, `fbclid`, `li_fat_id`, `msclkid` | Which platform click identifier the form captured. Empty when none was captured. |
+| `click_id` | string | no |  | The click identifier. Needed to send later funnel stages back to the platform. |
+| `email_sha256` | string | yes | unique; pattern `[0-9a-f]{64}` | SHA-256 of the email, formatted by Google's rules first (lower case, no spaces; for gmail.com, no dots and nothing after a plus sign). The plain email never leaves the CRM. |
+| `email_type` | string | yes | one of `business`, `free` | Whether the address is on a company domain or a free mail provider. Known from the first day. |
+| `employees` | integer | yes | min 20; max 500 | Company size declared in the form. |
+| `company_size_band` | string | yes | one of `20-49`, `50-199`, `200-500` | Size band. It decides the contract tier, so it is known from the first day. |
+
+## funnel_events
+
+File: `funnel_events.csv`. Every funnel stage a lead has reached so far, with the date it got there.
+
+One row per: `lead_id`, `stage`.
+
+| Column | Type | Required | Rules | Meaning |
+|---|---|---|---|---|
+| `lead_id` | string | yes | must exist in `leads.lead_id` | Lead. |
+| `stage` | string | yes | one of `lead`, `mql`, `demo`, `opportunity`, `won` | Stage reached. Stages happen in this order and none is skipped. |
+| `occurred_at` | datetime | yes |  | When the lead reached the stage. |
+
+## deals
+
+File: `deals.csv`. One row per sales opportunity. A deal is created when a lead reaches the opportunity stage.
+
+One row per: `deal_id`.
+
+| Column | Type | Required | Rules | Meaning |
+|---|---|---|---|---|
+| `deal_id` | string | yes | unique | CRM identifier of the deal. |
+| `lead_id` | string | yes | unique; must exist in `leads.lead_id` | Lead the deal came from. |
+| `market` | string | yes | must exist in `markets.market` | Market. |
+| `created_at` | datetime | yes |  | When the opportunity was opened. |
+| `status` | string | yes | one of `open`, `won`, `lost` | Open deals have not been decided yet at the end of the period. |
+| `acv_tier` | string | yes | one of `small`, `mid`, `large` | Contract tier. |
+| `acv_eur` | integer | yes | min 0 | Annual contract value. For open and lost deals, the value on the proposal. |
+| `closed_at` | datetime | no |  | When the deal was won or lost. Empty while it is open. |
+
+## platform_conversions
+
+File: `platform_conversions.csv`. What each ad platform reports as conversions, by the day the conversion happened.
+
+One row per: `date`, `campaign_id`, `conversion_action`.
+
+| Column | Type | Required | Rules | Meaning |
+|---|---|---|---|---|
+| `date` | date | yes |  | Day the conversion happened, in UTC. |
+| `campaign_id` | string | yes | must exist in `campaigns.campaign_id` | Campaign the platform credits. |
+| `platform` | string | yes | one of `google_ads`, `meta_ads`, `linkedin_ads`, `microsoft_ads` | Platform reporting the number. |
+| `conversion_action` | string | yes | one of `lead`, `mql`, `demo`, `opportunity`, `won` | lead is counted by the platform tag on the form. The other stages are offline conversions uploaded from the CRM. |
+| `conversions` | integer | yes | min 0 | Conversions as the platform reports them by default. |
+| `of_which_view_through` | integer | yes | min 0 | Part of conversions credited to an ad that was seen but not clicked. |
+| `conversion_value_eur` | number | yes | min 0 | Value the platform received with those conversions. |

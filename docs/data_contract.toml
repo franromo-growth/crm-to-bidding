@@ -1,0 +1,100 @@
+# Data contract for the Tallybrook dataset.
+# One entry per table. Every column is required unless it says required = false.
+# Types: string, integer, number, date (YYYY-MM-DD), datetime (YYYY-MM-DDTHH:MM:SSZ, UTC).
+
+description = """
+All amounts are in euros. All timestamps are UTC. To use your own data, export \
+it with these columns (an adapter per source does the renaming) and run the \
+check before anything else.
+"""
+
+[tables.markets]
+file = "markets.csv"
+description = "The countries the company sells in."
+primary_key = ["market"]
+columns = [
+  {name = "market", type = "string", unique = true, enum = ["DE", "FR", "ES", "IT", "BE", "NL"], description = "Two-letter country code."},
+  {name = "language", type = "string", description = "Language of the ads and the site in that market."},
+  {name = "lead_share", type = "number", min = 0, max = 1, description = "Planned share of all leads."},
+]
+
+[tables.campaigns]
+file = "campaigns.csv"
+description = "One campaign per market and channel."
+primary_key = ["campaign_id"]
+columns = [
+  {name = "campaign_id", type = "string", unique = true, description = "Stable identifier used by every other table."},
+  {name = "campaign_name", type = "string", description = "Name as shown in the ad platform."},
+  {name = "market", type = "string", references = "markets.market", description = "Market the campaign targets."},
+  {name = "platform", type = "string", enum = ["google_ads", "meta_ads", "linkedin_ads", "microsoft_ads"], description = "Ad platform that runs it."},
+  {name = "channel", type = "string", enum = ["google_search_brand", "google_search_generic", "google_pmax", "meta", "linkedin", "microsoft_search"], description = "Channel used for budget decisions."},
+  {name = "campaign_type", type = "string", description = "Campaign type inside the platform."},
+]
+
+[tables.daily_performance]
+file = "daily_performance.csv"
+description = "What each campaign spent and delivered each day, as exported from the ad platforms."
+primary_key = ["date", "campaign_id"]
+columns = [
+  {name = "date", type = "date", description = "Day, in UTC."},
+  {name = "campaign_id", type = "string", references = "campaigns.campaign_id", description = "Campaign."},
+  {name = "impressions", type = "integer", min = 0, description = "Times an ad was shown."},
+  {name = "clicks", type = "integer", min = 0, description = "Clicks on the ads."},
+  {name = "cost_eur", type = "number", min = 0, description = "Media cost, without fees or taxes."},
+]
+
+[tables.leads]
+file = "leads.csv"
+description = "One row per lead created in the CRM from a paid campaign."
+primary_key = ["lead_id"]
+columns = [
+  {name = "lead_id", type = "string", unique = true, description = "CRM identifier of the lead."},
+  {name = "created_at", type = "datetime", description = "When the form was submitted."},
+  {name = "market", type = "string", references = "markets.market", description = "Market of the company that filled in the form."},
+  {name = "campaign_id", type = "string", references = "campaigns.campaign_id", description = "Campaign the CRM attributes the lead to (from the landing page parameters)."},
+  {name = "click_id_type", type = "string", required = false, enum = ["gclid", "gbraid", "fbclid", "li_fat_id", "msclkid"], description = "Which platform click identifier the form captured. Empty when none was captured."},
+  {name = "click_id", type = "string", required = false, description = "The click identifier. Needed to send later funnel stages back to the platform."},
+  {name = "email_sha256", type = "string", unique = true, pattern = "[0-9a-f]{64}", description = "SHA-256 of the email, formatted by Google's rules first (lower case, no spaces; for gmail.com, no dots and nothing after a plus sign). The plain email never leaves the CRM."},
+  {name = "email_type", type = "string", enum = ["business", "free"], description = "Whether the address is on a company domain or a free mail provider. Known from the first day."},
+  {name = "employees", type = "integer", min = 20, max = 500, description = "Company size declared in the form."},
+  {name = "company_size_band", type = "string", enum = ["20-49", "50-199", "200-500"], description = "Size band. It decides the contract tier, so it is known from the first day."},
+]
+
+[tables.funnel_events]
+file = "funnel_events.csv"
+description = "Every funnel stage a lead has reached so far, with the date it got there."
+primary_key = ["lead_id", "stage"]
+columns = [
+  {name = "lead_id", type = "string", references = "leads.lead_id", description = "Lead."},
+  {name = "stage", type = "string", enum = ["lead", "mql", "demo", "opportunity", "won"], description = "Stage reached. Stages happen in this order and none is skipped."},
+  {name = "occurred_at", type = "datetime", description = "When the lead reached the stage."},
+]
+
+[tables.deals]
+file = "deals.csv"
+description = "One row per sales opportunity. A deal is created when a lead reaches the opportunity stage."
+primary_key = ["deal_id"]
+columns = [
+  {name = "deal_id", type = "string", unique = true, description = "CRM identifier of the deal."},
+  {name = "lead_id", type = "string", unique = true, references = "leads.lead_id", description = "Lead the deal came from."},
+  {name = "market", type = "string", references = "markets.market", description = "Market."},
+  {name = "created_at", type = "datetime", description = "When the opportunity was opened."},
+  {name = "status", type = "string", enum = ["open", "won", "lost"], description = "Open deals have not been decided yet at the end of the period."},
+  {name = "acv_tier", type = "string", enum = ["small", "mid", "large"], description = "Contract tier."},
+  {name = "acv_eur", type = "integer", min = 0, description = "Annual contract value. For open and lost deals, the value on the proposal."},
+  {name = "closed_at", type = "datetime", required = false, description = "When the deal was won or lost. Empty while it is open."},
+]
+
+[tables.platform_conversions]
+file = "platform_conversions.csv"
+description = "What each ad platform reports as conversions, by the day the conversion happened."
+primary_key = ["date", "campaign_id", "conversion_action"]
+columns = [
+  {name = "date", type = "date", description = "Day the conversion happened, in UTC."},
+  {name = "campaign_id", type = "string", references = "campaigns.campaign_id", description = "Campaign the platform credits."},
+  {name = "platform", type = "string", enum = ["google_ads", "meta_ads", "linkedin_ads", "microsoft_ads"], description = "Platform reporting the number."},
+  {name = "conversion_action", type = "string", enum = ["lead", "mql", "demo", "opportunity", "won"], description = "lead is counted by the platform tag on the form. The other stages are offline conversions uploaded from the CRM."},
+  {name = "conversions", type = "integer", min = 0, description = "Conversions as the platform reports them by default."},
+  {name = "of_which_view_through", type = "integer", min = 0, description = "Part of conversions credited to an ad that was seen but not clicked."},
+  {name = "conversion_value_eur", type = "number", min = 0, description = "Value the platform received with those conversions."},
+]

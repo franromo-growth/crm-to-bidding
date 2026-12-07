@@ -1,0 +1,32 @@
+campaign_id,campaign_name,market,platform,channel,campaign_type
+de_google_search_brand,DE | Google Search Brand,DE,google_ads,google_search_brand,search_brand
+de_google_search_generic,DE | Google Search Generic,DE,google_ads,google_search_generic,search_generic
+de_google_pmax,DE | Google Pmax,DE,google_ads,google_pmax,performance_max
+de_meta,DE | Meta,DE,meta_ads,meta,lead_gen_website
+de_linkedin,DE | Linkedin,DE,linkedin_ads,linkedin,sponsored_content
+de_microsoft_search,DE | Microsoft Search,DE,microsoft_ads,microsoft_search,search_generic
+fr_google_search_brand,FR | Google Search Brand,FR,google_ads,google_search_brand,search_brand
+fr_google_search_generic,FR | Google Search Generic,FR,google_ads,google_search_generic,search_generic
+fr_google_pmax,FR | Google Pmax,FR,google_ads,google_pmax,performance_max
+fr_meta,FR | Meta,FR,meta_ads,meta,lead_gen_website
+fr_linkedin,FR | Linkedin,FR,linkedin_ads,linkedin,sponsored_content
+es_google_search_brand,ES | Google Search Brand,ES,google_ads,google_search_brand,search_brand
+es_google_search_generic,ES | Google Search Generic,ES,google_ads,google_search_generic,search_generic
+es_google_pmax,ES | Google Pmax,ES,google_ads,google_pmax,performance_max
+es_meta,ES | Meta,ES,meta_ads,meta,lead_gen_website
+es_linkedin,ES | Linkedin,ES,linkedin_ads,linkedin,sponsored_content
+it_google_search_brand,IT | Google Search Brand,IT,google_ads,google_search_brand,search_brand
+it_google_search_generic,IT | Google Search Generic,IT,google_ads,google_search_generic,search_generic
+it_google_pmax,IT | Google Pmax,IT,google_ads,google_pmax,performance_max
+it_meta,IT | Meta,IT,meta_ads,meta,lead_gen_website
+it_linkedin,IT | Linkedin,IT,linkedin_ads,linkedin,sponsored_content
+be_google_search_brand,BE | Google Search Brand,BE,google_ads,google_search_brand,search_brand
+be_google_search_generic,BE | Google Search Generic,BE,google_ads,google_search_generic,search_generic
+be_google_pmax,BE | Google Pmax,BE,google_ads,google_pmax,performance_max
+be_meta,BE | Meta,BE,meta_ads,meta,lead_gen_website
+be_linkedin,BE | Linkedin,BE,linkedin_ads,linkedin,sponsored_content
+nl_google_search_brand,NL | Google Search Brand,NL,google_ads,google_search_brand,search_brand
+nl_google_search_generic,NL | Google Search Generic,NL,google_ads,google_search_generic,search_generic
+nl_google_pmax,NL | Google Pmax,NL,google_ads,google_pmax,performance_max
+nl_meta,NL | Meta,NL,meta_ads,meta,lead_gen_website
+nl_linkedin,NL | Linkedin,NL,linkedin_ads,linkedin,sponsored_content

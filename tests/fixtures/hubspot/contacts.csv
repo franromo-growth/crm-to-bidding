@@ -1,0 +1,11 @@
+Record ID,Create date,Email,Country/Region,Number of employees,UTM campaign,Google ad click ID,Facebook click ID,Microsoft click ID,LinkedIn click ID,Became a marketing qualified lead date,Became a sales qualified lead date,Became an opportunity date,Became a customer date,Lifecycle stage
+1001,2026-03-02 09:15,anna.keller@nordwerk.example,Germany,120,de_google_search_generic,Cj0KCQexample1,,,,2026-03-03 10:00,2026-03-10 14:30,2026-03-21 11:00,2026-04-28 16:45,Customer
+1002,2026-03-02 11:40,J.Martin+demo@gmail.com,France,35,fr_meta,,IwAR2example2,,,,,,,Lead
+1003,2026-03-03 08:05,lucia.romero@acerosdelsur.example,Spain,260,es_google_pmax,Cj0KCQexample3,,,,2026-03-04 09:00,,2026-03-25 12:00,,Opportunity
+1004,2026-03-04 15:20,p.devries@kanaalgroep.example,Netherlands,60,nl_linkedin,,,,AQEexample4,2026-03-05 10:10,2026-03-12 09:00,,,Sales Qualified Lead
+1005,2026-03-05 10:00,marco.rossi@libero.it,Italy,22,it_google_search_brand,,,,,2026-03-06 08:30,,,,Marketing Qualified Lead
+1006,2026-03-05 13:30,s.dubois@atelierdubois.example,Belgium,1500,be_google_search_generic,Cj0KCQexample6,,,,,,,,Lead
+1007,2026-03-06 09:45,k.novak@praha.example,Czech Republic,80,de_google_search_generic,,,,,,,,,Lead
+1008,2026-03-06 16:10,,Germany,90,de_meta,,,,,,,,,Lead
+1009,2026-03-07 12:00,j.martin@gmail.com,France,35,fr_meta,,,,,,,,,Lead
+1010,2026-03-09 08:20,t.weber@weberlogistik.example,Germany,410,de_microsoft_search,,,5f1cexample10,,2026-03-10 09:00,2026-03-17 15:00,2026-03-30 10:00,,Opportunity

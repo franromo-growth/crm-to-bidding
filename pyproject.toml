@@ -1,0 +1,17 @@
+[project]
+name = "crm-to-bidding"
+version = "1.0.0"
+description = "Turn closed-won CRM revenue into conversion values Google Ads can bid on, and show in euros what tracking loses."
+requires-python = ">=3.11"
+license = "MIT"
+dependencies = []
+
+[dependency-groups]
+dev = ["ruff"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]

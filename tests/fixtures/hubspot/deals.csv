@@ -1,0 +1,6 @@
+Record ID,Deal Name,Create Date,Deal Stage,Amount,Close Date,Associated Contact IDs
+9001,Nordwerk annual plan,2026-03-21 11:00,Closed Won,6000,2026-04-28 16:45,1001
+9002,Aceros del Sur,2026-03-25 12:00,Closed Lost,18000,2026-05-02 10:00,1003
+9003,Weber Logistik,2026-03-30 10:00,Proposal Sent,18000,2026-06-30 00:00,1010;1001
+9004,Nordwerk add-on,2026-05-10 09:00,Proposal Sent,1200,2026-07-15 00:00,1001
+9005,Unknown company,2026-04-01 09:00,Closed Won,6000,2026-04-20 09:00,7777
