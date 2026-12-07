@@ -1115,7 +1115,9 @@ def ad_lead_weight(ad: dict, day: date) -> float:
 
 def split_whole(total: int, weights: list[float]) -> list[int]:
     """Split a whole number in proportion to the weights, exactly."""
-    whole = sum(weights)
+    # fsum: the plain sum of floats changed in Python 3.12, and a last digit
+    # can move a whole unit from one part to another.
+    whole = math.fsum(weights)
     if total <= 0 or whole <= 0:
         return [0] * len(weights)
     exact = [total * w / whole for w in weights]
@@ -1147,7 +1149,7 @@ def term_catalogue(campaign: dict) -> list[dict]:
             buyer = not TERM_CATEGORIES[category]["waste"]
             words = TAIL_ANY[language] + (TAIL_BUYER if buyer else TAIL_OTHER)[language]
             for term, rank in zip(terms, ranks, strict=True):
-                head = weight * TERM_CATEGORIES[category]["share"] * rank / sum(ranks)
+                head = weight * TERM_CATEGORIES[category]["share"] * rank / math.fsum(ranks)
                 out.append(dict(term=term, language=language, category=category, weight=head))
                 for word in words:
                     variant = f"{term} {word}"
@@ -1364,12 +1366,12 @@ def balance_free_email(ads: list[dict], performance: dict) -> None:
         for row in performance[campaign_id]:
             weights = [ad_lead_weight(ad, row["date"]) for ad in mine]
             for ad, w in zip(mine, weights, strict=True):
-                share[ad["ad_id"]] += row["expected"] * w / sum(weights)
+                share[ad["ad_id"]] += row["expected"] * w / math.fsum(weights)
             total += row["expected"]
-        planted = sum(
+        planted = math.fsum(
             share[a["ad_id"]] * a["free_email_share"] for a in mine if a["kind"] == "false_winner"
         )
-        rest = sum(share[a["ad_id"]] for a in mine if a["kind"] != "false_winner")
+        rest = math.fsum(share[a["ad_id"]] for a in mine if a["kind"] != "false_winner")
         for ad in mine:
             if ad["kind"] != "false_winner":
                 ad["free_email_share"] = (FREE_EMAIL_SHARE["meta"] * total - planted) / rest
@@ -1381,8 +1383,8 @@ def balance_free_email(ads: list[dict], performance: dict) -> None:
                 * (a["free_email_share"] if email == "free" else 1 - a["free_email_share"])
                 for a in mine
             }
-            whole = sum(of_email.values())
-            weak = sum(of_email[a["ad_id"]] for a in mine if a["kind"] == "false_winner")
+            whole = math.fsum(of_email.values())
+            weak = math.fsum(of_email[a["ad_id"]] for a in mine if a["kind"] == "false_winner")
             factor = (whole - FALSE_WINNER["mql_factor"] * weak) / (whole - weak)
             for ad in mine:
                 if ad["kind"] != "false_winner":
