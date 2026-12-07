@@ -11,32 +11,32 @@
 <text x="559.5" y="284.0" font-family="-apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="12" fill="#59636e" text-anchor="middle">30%</text>
 <line x1="696.0" x2="696.0" y1="48" y2="266" stroke="#d1d9e0" stroke-width="1"/>
 <text x="696.0" y="284.0" font-family="-apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="12" fill="#59636e" text-anchor="middle">35%</text>
-<line x1="479.3" x2="479.3" y1="48" y2="266" stroke="#1f2328" stroke-width="1" stroke-dasharray="4 3"/>
-<text x="484.3" y="260.0" font-family="-apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="12" fill="#1f2328" text-anchor="start">all markets</text>
-<text x="138.0" y="77.0" font-family="-apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="12" fill="#1f2328" text-anchor="end">DE (195 records)</text>
-<line x1="611.3" x2="543.0" y1="73.0" y2="73.0" stroke="#8c959f" stroke-width="1.5"/>
-<circle cx="611.3" cy="73.0" r="5" fill="#ffffff" stroke="#8c959f" stroke-width="2"/>
-<circle cx="543.0" cy="73.0" r="5" fill="#0969da"/>
-<text x="138.0" y="111.0" font-family="-apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="12" fill="#1f2328" text-anchor="end">FR (151 records)</text>
-<line x1="413.5" x2="451.8" y1="107.0" y2="107.0" stroke="#8c959f" stroke-width="1.5"/>
-<circle cx="413.5" cy="107.0" r="5" fill="#ffffff" stroke="#8c959f" stroke-width="2"/>
-<circle cx="451.8" cy="107.0" r="5" fill="#0969da"/>
-<text x="138.0" y="145.0" font-family="-apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="12" fill="#1f2328" text-anchor="end">ES (111 records)</text>
-<line x1="470.0" x2="476.5" y1="141.0" y2="141.0" stroke="#8c959f" stroke-width="1.5"/>
-<circle cx="470.0" cy="141.0" r="5" fill="#ffffff" stroke="#8c959f" stroke-width="2"/>
-<circle cx="476.5" cy="141.0" r="5" fill="#0969da"/>
-<text x="138.0" y="179.0" font-family="-apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="12" fill="#1f2328" text-anchor="end">IT (101 records)</text>
-<line x1="302.2" x2="421.8" y1="175.0" y2="175.0" stroke="#8c959f" stroke-width="1.5"/>
-<circle cx="302.2" cy="175.0" r="5" fill="#ffffff" stroke="#8c959f" stroke-width="2"/>
-<circle cx="421.8" cy="175.0" r="5" fill="#0969da"/>
-<text x="138.0" y="213.0" font-family="-apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="12" fill="#1f2328" text-anchor="end">BE (71 records)</text>
-<line x1="510.0" x2="487.4" y1="209.0" y2="209.0" stroke="#8c959f" stroke-width="1.5"/>
-<circle cx="510.0" cy="209.0" r="5" fill="#ffffff" stroke="#8c959f" stroke-width="2"/>
-<circle cx="487.4" cy="209.0" r="5" fill="#0969da"/>
-<text x="138.0" y="247.0" font-family="-apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="12" fill="#1f2328" text-anchor="end">NL (32 records)</text>
-<line x1="533.1" x2="487.0" y1="243.0" y2="243.0" stroke="#8c959f" stroke-width="1.5"/>
-<circle cx="533.1" cy="243.0" r="5" fill="#ffffff" stroke="#8c959f" stroke-width="2"/>
-<circle cx="487.0" cy="243.0" r="5" fill="#0969da"/>
+<line x1="473.0" x2="473.0" y1="48" y2="266" stroke="#1f2328" stroke-width="1" stroke-dasharray="4 3"/>
+<text x="478.0" y="260.0" font-family="-apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="12" fill="#1f2328" text-anchor="start">all markets</text>
+<text x="138.0" y="77.0" font-family="-apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="12" fill="#1f2328" text-anchor="end">DE (212 records)</text>
+<line x1="502.1" x2="487.3" y1="73.0" y2="73.0" stroke="#8c959f" stroke-width="1.5"/>
+<circle cx="502.1" cy="73.0" r="5" fill="#ffffff" stroke="#8c959f" stroke-width="2"/>
+<circle cx="487.3" cy="73.0" r="5" fill="#0969da"/>
+<text x="138.0" y="111.0" font-family="-apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="12" fill="#1f2328" text-anchor="end">FR (153 records)</text>
+<line x1="465.3" x2="469.3" y1="107.0" y2="107.0" stroke="#8c959f" stroke-width="1.5"/>
+<circle cx="465.3" cy="107.0" r="5" fill="#ffffff" stroke="#8c959f" stroke-width="2"/>
+<circle cx="469.3" cy="107.0" r="5" fill="#0969da"/>
+<text x="138.0" y="145.0" font-family="-apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="12" fill="#1f2328" text-anchor="end">ES (109 records)</text>
+<line x1="473.9" x2="472.8" y1="141.0" y2="141.0" stroke="#8c959f" stroke-width="1.5"/>
+<circle cx="473.9" cy="141.0" r="5" fill="#ffffff" stroke="#8c959f" stroke-width="2"/>
+<circle cx="472.8" cy="141.0" r="5" fill="#0969da"/>
+<text x="138.0" y="179.0" font-family="-apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="12" fill="#1f2328" text-anchor="end">IT (87 records)</text>
+<line x1="280.5" x2="414.6" y1="175.0" y2="175.0" stroke="#8c959f" stroke-width="1.5"/>
+<circle cx="280.5" cy="175.0" r="5" fill="#ffffff" stroke="#8c959f" stroke-width="2"/>
+<circle cx="414.6" cy="175.0" r="5" fill="#0969da"/>
+<text x="138.0" y="213.0" font-family="-apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="12" fill="#1f2328" text-anchor="end">BE (73 records)</text>
+<line x1="628.2" x2="512.9" y1="209.0" y2="209.0" stroke="#8c959f" stroke-width="1.5"/>
+<circle cx="628.2" cy="209.0" r="5" fill="#ffffff" stroke="#8c959f" stroke-width="2"/>
+<circle cx="512.9" cy="209.0" r="5" fill="#0969da"/>
+<text x="138.0" y="247.0" font-family="-apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="12" fill="#1f2328" text-anchor="end">NL (35 records)</text>
+<line x1="478.7" x2="473.2" y1="243.0" y2="243.0" stroke="#8c959f" stroke-width="1.5"/>
+<circle cx="478.7" cy="243.0" r="5" fill="#ffffff" stroke="#8c959f" stroke-width="2"/>
+<circle cx="473.2" cy="243.0" r="5" fill="#0969da"/>
 <circle cx="470" cy="22" r="5" fill="#ffffff" stroke="#8c959f" stroke-width="2"/>
 <text x="480.0" y="26.0" font-family="-apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="12" fill="#59636e" text-anchor="start">counted directly</text>
 <circle cx="600" cy="22" r="5" fill="#0969da"/>

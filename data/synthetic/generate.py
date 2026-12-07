@@ -166,6 +166,74 @@ BASELINE_CLICK_ID_LOSS = 0.03
 NL_WON_DEALS = 9
 META_VIEW_THROUGH_RATIO = 0.35
 
+# Planted for the budget work. Sizes were fixed before any tool was run on them.
+#
+# 1. One budget split copied to every market. The share of spend per channel is
+#    the same everywhere, but what a lead costs is not: relative cost per lead
+#    by (channel, market), 1.0 where not listed.
+COST_MATRIX = {
+    ("meta", "ES"): 0.60,
+    ("meta", "IT"): 0.60,
+    ("meta", "DE"): 1.40,
+    ("linkedin", "ES"): 1.50,
+    ("linkedin", "IT"): 1.50,
+    ("linkedin", "DE"): 0.85,
+    ("linkedin", "NL"): 0.85,
+}
+# 2. Demand moves with the calendar, in every channel. Search spend follows it
+#    (more searches, more clicks); the other budgets are set by decision.
+SEASON = (  # (first month, first day, last month, last day, demand)
+    (1, 6, 3, 31, 1.10),
+    (8, 1, 8, 31, 0.75),
+    (9, 1, 10, 31, 1.10),
+    (12, 20, 12, 31, 0.65),
+    (1, 1, 1, 5, 0.65),
+)
+SPEND_FOLLOWS_DEMAND = {"google_search_generic", "microsoft_search"}
+# 3. Brand search collects demand that already exists. Its spend and its leads
+#    both follow demand, and most of its leads would have come anyway.
+BRAND_CHANNEL = "google_search_brand"
+BRAND_INCREMENTAL_SHARE = 0.15
+# 4. An experiment: brand search switched off in one market. Most of its clicks
+#    and leads reappear as non-paid.
+HOLDOUT = dict(market="FR", start=date(2026, 2, 2), end=date(2026, 3, 29))
+ORGANIC_BRAND_CLICKS_PER_PAID = 3.0
+NON_PAID_LEADS_PER_PAID = 0.9
+# 5. Two incidents in the last weeks of the period.
+BUDGET_CAP = dict(
+    campaign_id="fr_google_pmax", start=date(2026, 6, 8), end=date(2026, 6, 11), spend=0.40
+)
+CPC_SPIKE = dict(
+    campaign_id="de_google_search_generic",
+    start=date(2026, 6, 15),
+    end=date(2026, 6, 28),
+    cpc=1.35,
+)
+
+# Meta ads. The number of ads follows the budget of each market. Three kinds
+# of ad are planted where there is the volume to judge them:
+#   false winner  cheap leads, most of them on free email, which rarely qualify
+#   fatigued      a long-running ad whose leads fade over its last weeks
+#   too new       launched in the last three weeks of the period
+META_ADS_PER_MARKET = {"DE": 12, "FR": 10, "ES": 6, "IT": 6, "BE": 4, "NL": 2}
+META_FORMATS = ("image", "video", "carousel")
+META_ANGLES = ("pain_point", "product_demo", "customer_story", "offer", "comparison")
+FALSE_WINNER = dict(
+    markets=("DE", "FR", "ES"),
+    launched=date(2026, 1, 12),
+    weight=2.0,
+    leads_per_euro=1.8,
+    free_email_share=0.75,
+)
+FATIGUED = dict(
+    markets=("DE", "FR", "IT"),
+    launched=date(2025, 9, 1),
+    weight=2.0,
+    fades_from=date(2026, 4, 6),
+    weekly_decay=0.07,
+)
+TOO_NEW = dict(markets=("DE", "FR", "ES"), launched=date(2026, 6, 10), weight=1.0)
+
 # Share of leads the platform tag sees at form submit (consent, blockers).
 TAG_OBSERVATION_RATE = 0.95
 # Share of hashed emails a platform could match (enhanced conversions for leads).
@@ -192,9 +260,34 @@ def poisson(rng: random.Random, lam: float) -> int:
         k += 1
 
 
+def poisson_large(rng: random.Random, lam: float) -> int:
+    """Poisson for means too large for the product method."""
+    if lam < 30:
+        return poisson(rng, lam)
+    return max(0, round(rng.gauss(lam, math.sqrt(lam))))
+
+
 def noise(rng: random.Random, sigma: float) -> float:
     """Log-normal multiplier with mean 1."""
     return rng.lognormvariate(-sigma * sigma / 2, sigma)
+
+
+def season(day: date) -> float:
+    key = (day.month, day.day)
+    for m1, d1, m2, d2, level in SEASON:
+        if (m1, d1) <= key <= (m2, d2):
+            return level
+    return 1.0
+
+
+def demand_by_week() -> dict:
+    """Demand index per week (Monday), mean 1 over the period."""
+    raw = defaultdict(list)
+    for d in days(START, END):
+        raw[d - timedelta(days=d.weekday())].append(season(d))
+    weekly = {week: sum(v) / len(v) for week, v in raw.items()}
+    mean = sum(weekly.values()) / len(weekly)
+    return {week: value / mean for week, value in weekly.items()}
 
 
 def days(start: date, end: date):
@@ -258,17 +351,14 @@ def build_campaigns() -> list[dict]:
     campaigns = []
     for market in MARKETS:
         channels = [c for c in CHANNELS if c != "microsoft_search" or market in MICROSOFT_MARKETS]
-        total_share = sum(CHANNELS[c]["share"] for c in channels)
+        # The split of spend is the same in every market. Where a channel costs
+        # more per lead it simply brings fewer; the market keeps its lead share.
+        relative = {c: CHANNELS[c]["share"] / COST_MATRIX.get((c, market), 1.0) for c in channels}
+        market_leads = TARGET_LEADS / ((END - START).days + 1) * MARKETS[market][1]
         for channel in channels:
             spec = CHANNELS[channel]
-            mult = MARKETS[market][2]
-            daily_leads = (
-                TARGET_LEADS
-                / ((END - START).days + 1)
-                * MARKETS[market][1]
-                * spec["share"]
-                / total_share
-            )
+            mult = MARKETS[market][2] * COST_MATRIX.get((channel, market), 1.0)
+            daily_leads = market_leads * relative[channel] / sum(relative.values())
             daily_spend = daily_leads * spec["cpl"] * mult
             campaigns.append(
                 dict(
@@ -280,34 +370,52 @@ def build_campaigns() -> list[dict]:
                     campaign_type=spec["type"],
                     ref_daily_spend=daily_spend,
                     ref_daily_leads=daily_leads,
+                    cost_mult=mult,
                     curve_b=spec["elasticity"],
                     curve_a=daily_leads / daily_spend ** spec["elasticity"],
+                    # How much of a swing in demand shows in leads at a given spend.
+                    # Where spend follows demand, part of it is already in the spend.
+                    demand_exponent=(
+                        round(1 - spec["elasticity"], 2) if channel in SPEND_FOLLOWS_DEMAND else 1.0
+                    ),
+                    incremental_share=(
+                        BRAND_INCREMENTAL_SHARE if channel == BRAND_CHANNEL else 1.0
+                    ),
                 )
             )
     return campaigns
 
 
-def simulate_performance(seed: int, campaign: dict):
+def simulate_performance(seed: int, campaign: dict, demand: dict):
     """Daily spend, clicks, impressions and lead counts for one campaign.
 
     Response curve (the truth a budget model should recover): within a week,
-    expected leads per day = a * (mean daily spend that week) ** b.
+    expected leads per day = a * (mean daily spend that week) ** b * demand ** k.
+    Brand search is the exception: its spend and leads both follow demand.
     """
     rng = rng_for(seed, f"performance:{campaign['campaign_id']}")
     spec = CHANNELS[campaign["channel"]]
-    mult = MARKETS[campaign["market"]][2]
+    channel, market = campaign["channel"], campaign["market"]
+    mult = campaign["cost_mult"]
+    brand = channel == BRAND_CHANNEL
+    follows = brand or channel in SPEND_FOLLOWS_DEMAND
+    held_out = brand and market == HOLDOUT["market"]
+    capped = campaign["campaign_id"] == BUDGET_CAP["campaign_id"]
+    spiked = campaign["campaign_id"] == CPC_SPIKE["campaign_id"]
     quarter_mult, week_mult, cost = {}, {}, {}
     for d in days(START, END):
         quarter = (d.year, (d.month - 1) // 3)
         week = d - timedelta(days=d.weekday())
         if quarter not in quarter_mult:
-            quarter_mult[quarter] = rng.uniform(0.65, 1.40)
+            # Nobody sets a brand budget: it spends what the searches cost.
+            quarter_mult[quarter] = rng.uniform(0.90, 1.10) if brand else rng.uniform(0.65, 1.40)
         if week not in week_mult:
             week_mult[week] = noise(rng, 0.15)
         cost[d] = round(
             campaign["ref_daily_spend"]
             * quarter_mult[quarter]
             * week_mult[week]
+            * (demand[week] if follows else 1.0)
             * SPEND_WEEKDAY[d.weekday()]
             * noise(rng, 0.06),
             2,
@@ -318,26 +426,178 @@ def simulate_performance(seed: int, campaign: dict):
     rows = []
     for week in sorted(by_week):
         mean_spend = sum(cost[d] for d in by_week[week]) / len(by_week[week])
-        rate = campaign["curve_a"] * mean_spend ** campaign["curve_b"]
+        if brand:
+            rate = campaign["ref_daily_leads"] * mean_spend / campaign["ref_daily_spend"]
+        else:
+            rate = (
+                campaign["curve_a"]
+                * mean_spend ** campaign["curve_b"]
+                * demand[week] ** campaign["demand_exponent"]
+            )
         for d in by_week[week]:
-            expected = rate * LEAD_WEEKDAY[d.weekday()]
+            spend, cpc, expected = cost[d], spec["cpc"] * mult, rate * LEAD_WEEKDAY[d.weekday()]
+            if capped and BUDGET_CAP["start"] <= d <= BUDGET_CAP["end"]:
+                spend = round(spend * BUDGET_CAP["spend"], 2)
+                expected *= BUDGET_CAP["spend"] ** campaign["curve_b"]
+            if spiked and CPC_SPIKE["start"] <= d <= CPC_SPIKE["end"]:
+                cpc *= CPC_SPIKE["cpc"]
+                expected /= CPC_SPIKE["cpc"]  # same spend, fewer clicks, fewer leads
+            off = held_out and HOLDOUT["start"] <= d <= HOLDOUT["end"]
             leads = poisson(rng, expected)
-            clicks = max(leads, round(cost[d] / (spec["cpc"] * mult * noise(rng, 0.08))))
+            clicks = max(leads, round(spend / (cpc * noise(rng, 0.08))))
             impressions = max(clicks, round(clicks / (spec["ctr"] * noise(rng, 0.10))))
             rows.append(
                 dict(
                     date=d,
-                    cost=cost[d],
-                    clicks=clicks,
-                    impressions=impressions,
-                    leads=leads,
-                    expected=expected,
+                    cost=0.0 if off else spend,
+                    clicks=0 if off else clicks,
+                    impressions=0 if off else impressions,
+                    leads=0 if off else leads,
+                    expected=0.0 if off else expected,
+                    # What the campaign would have done had it not been switched off.
+                    withheld_clicks=clicks if off else 0,
+                    withheld_expected=expected if off else 0.0,
                 )
             )
     return rows
 
 
-def simulate_leads(seed: int, campaigns: list[dict], performance: dict) -> list[dict]:
+def simulate_non_paid(seed: int, campaigns: list[dict], performance: dict, demand: dict) -> list:
+    """Organic clicks on the brand name and leads that did not come from an ad, by week.
+
+    During the brand holdout, most of the clicks and leads the brand campaign
+    would have taken show up here instead.
+    """
+    recovered = 1 - BRAND_INCREMENTAL_SHARE
+    rows = []
+    for market in MARKETS:
+        rng = rng_for(seed, f"non_paid:{market}")
+        mine = [c for c in campaigns if c["market"] == market]
+        brand = next(c for c in mine if c["channel"] == BRAND_CHANNEL)
+        brand_clicks = brand["ref_daily_spend"] / (
+            CHANNELS[BRAND_CHANNEL]["cpc"] * brand["cost_mult"]
+        )
+        paid_leads = sum(c["ref_daily_leads"] for c in mine)
+        withheld = defaultdict(lambda: [0, 0.0])
+        for r in performance[brand["campaign_id"]]:
+            cell = withheld[r["date"] - timedelta(days=r["date"].weekday())]
+            cell[0] += r["withheld_clicks"]
+            cell[1] += r["withheld_expected"]
+        for week in sorted(demand):
+            if week < START or week + timedelta(days=6) > END:
+                continue  # whole weeks only
+            clicks = 7 * brand_clicks * ORGANIC_BRAND_CLICKS_PER_PAID * demand[week]
+            leads = 7 * paid_leads * NON_PAID_LEADS_PER_PAID * demand[week]
+            rows.append(
+                (
+                    week.isoformat(),
+                    market,
+                    round(clicks * noise(rng, 0.08) + recovered * withheld[week][0]),
+                    poisson_large(rng, leads) + poisson(rng, recovered * withheld[week][1]),
+                )
+            )
+    return rows
+
+
+def build_meta_ads(seed: int, campaigns: list[dict]) -> list[dict]:
+    """The ads inside each Meta campaign, with the planted ones."""
+    ads = []
+    for campaign in campaigns:
+        if campaign["channel"] != "meta":
+            continue
+        market = campaign["market"]
+        rng = rng_for(seed, f"ads:{campaign['campaign_id']}")
+        count = META_ADS_PER_MARKET[market]
+        planted = []
+        if market in FALSE_WINNER["markets"]:
+            planted.append("false_winner")
+        if market in FATIGUED["markets"]:
+            planted.append("fatigued")
+        if market in TOO_NEW["markets"]:
+            planted.append("too_new")
+        ordinary = count - len(planted)
+        specs = []
+        for k in range(ordinary):
+            # The first ad runs the whole period; the rest come and go.
+            if k == 0:
+                launched, paused = START, None
+            else:
+                launched = START + timedelta(days=7 * rng.randint(0, 60))
+                paused = launched + timedelta(days=7 * rng.randint(16, 40))
+                paused = None if paused > END - timedelta(days=28) else paused
+            specs.append(dict(kind="", launched=launched, paused=paused, weight=1.0))
+        for kind in planted:
+            spec = {"false_winner": FALSE_WINNER, "fatigued": FATIGUED, "too_new": TOO_NEW}[kind]
+            specs.append(
+                dict(kind=kind, launched=spec["launched"], paused=None, weight=spec["weight"])
+            )
+        specs.sort(key=lambda a: (a["launched"], a["kind"]))
+        for n, spec in enumerate(specs, 1):
+            ads.append(
+                dict(
+                    ad_id=f"{campaign['campaign_id']}_ad{n:02d}",
+                    campaign_id=campaign["campaign_id"],
+                    market=market,
+                    format=rng.choice(META_FORMATS),
+                    angle=rng.choice(META_ANGLES),
+                    leads_per_euro=noise(rng, 0.15),
+                    free_email_share=FREE_EMAIL_SHARE["meta"],
+                    **spec,
+                )
+            )
+    for ad in ads:
+        if ad["kind"] == "false_winner":
+            ad["leads_per_euro"] = FALSE_WINNER["leads_per_euro"]
+            ad["free_email_share"] = FALSE_WINNER["free_email_share"]
+    return ads
+
+
+def ad_spend_weight(ad: dict, day: date) -> float:
+    """Relative share of the campaign's spend the ad takes on a day; 0 when not running."""
+    if day < ad["launched"] or (ad["paused"] and day >= ad["paused"]):
+        return 0.0
+    return ad["weight"]
+
+
+def ad_lead_weight(ad: dict, day: date) -> float:
+    """Relative share of the campaign's leads the ad brings on a day."""
+    weight = ad_spend_weight(ad, day) * ad["leads_per_euro"]
+    if ad["kind"] == "fatigued" and day >= FATIGUED["fades_from"]:
+        weeks = (day - FATIGUED["fades_from"]).days // 7 + 1
+        weight *= (1 - FATIGUED["weekly_decay"]) ** weeks
+    return weight
+
+
+def balance_free_email(ads: list[dict], performance: dict) -> None:
+    """Keep each Meta campaign's share of free-email leads where the channel has it.
+
+    A false winner brings mostly free-email leads. The other ads of its campaign
+    are lowered so that the campaign as a whole stays at the channel's share,
+    and the value of a Meta lead by market does not move.
+    """
+    by_campaign = defaultdict(list)
+    for ad in ads:
+        by_campaign[ad["campaign_id"]].append(ad)
+    for campaign_id, mine in by_campaign.items():
+        share = defaultdict(float)
+        total = 0.0
+        for row in performance[campaign_id]:
+            weights = [ad_lead_weight(ad, row["date"]) for ad in mine]
+            for ad, w in zip(mine, weights, strict=True):
+                share[ad["ad_id"]] += row["expected"] * w / sum(weights)
+            total += row["expected"]
+        planted = sum(
+            share[a["ad_id"]] * a["free_email_share"] for a in mine if a["kind"] == "false_winner"
+        )
+        rest = sum(share[a["ad_id"]] for a in mine if a["kind"] != "false_winner")
+        for ad in mine:
+            if ad["kind"] != "false_winner":
+                ad["free_email_share"] = (FREE_EMAIL_SHARE["meta"] * total - planted) / rest
+
+
+def simulate_leads(
+    seed: int, campaigns: list[dict], performance: dict, ads: list[dict]
+) -> list[dict]:
     """One record per lead, with its full (uncensored) funnel path."""
     leads, serial = [], 0
     tier_names = list(TIERS)
@@ -345,14 +605,18 @@ def simulate_leads(seed: int, campaigns: list[dict], performance: dict) -> list[
     for campaign in campaigns:
         rng = rng_for(seed, f"leads:{campaign['campaign_id']}")
         market, channel = campaign["market"], campaign["channel"]
+        mine = [ad for ad in ads if ad["campaign_id"] == campaign["campaign_id"]]
         for row in performance[campaign["campaign_id"]]:
+            weights = [ad_lead_weight(ad, row["date"]) for ad in mine]
             for _ in range(row["leads"]):
                 serial += 1
                 created = datetime.combine(row["date"], datetime.min.time()) + timedelta(
                     seconds=int(rng.triangular(7, 21, 11) * 3600)
                 )
                 tier = rng.choices(tier_names, tier_weights)[0]
-                if rng.random() < FREE_EMAIL_SHARE[channel]:
+                ad = rng.choices(mine, weights)[0] if mine else None
+                free_share = ad["free_email_share"] if ad else FREE_EMAIL_SHARE[channel]
+                if rng.random() < free_share:
                     email_type = "free"
                     domain = rng.choice(FREE_EMAIL_DOMAINS[market])
                     tag = "+work" if rng.random() < 0.1 else ""
@@ -384,6 +648,7 @@ def simulate_leads(seed: int, campaigns: list[dict], performance: dict) -> list[
                         market=market,
                         campaign_id=campaign["campaign_id"],
                         channel=channel,
+                        ad_id=ad["ad_id"] if ad else "",
                         tier=tier,
                         employees=rng.randint(*TIERS[tier]["band"]),
                         email_sha256=hash_email(email),
@@ -506,8 +771,12 @@ def generate(out_dir: Path, seed: int = DEFAULT_SEED) -> dict:
 
     campaigns = build_campaigns()
     by_id = {c["campaign_id"]: c for c in campaigns}
-    performance = {c["campaign_id"]: simulate_performance(seed, c) for c in campaigns}
-    leads = simulate_leads(seed, campaigns, performance)
+    demand = demand_by_week()
+    performance = {c["campaign_id"]: simulate_performance(seed, c, demand) for c in campaigns}
+    non_paid = simulate_non_paid(seed, campaigns, performance, demand)
+    ads = build_meta_ads(seed, campaigns)
+    balance_free_email(ads, performance)
+    leads = simulate_leads(seed, campaigns, performance, ads)
     plant_netherlands(seed, leads)
     italy = plant_italy(seed, leads)
 
@@ -553,6 +822,7 @@ def generate(out_dir: Path, seed: int = DEFAULT_SEED) -> dict:
             "created_at",
             "market",
             "campaign_id",
+            "ad_id",
             "click_id_type",
             "click_id",
             "email_sha256",
@@ -566,6 +836,7 @@ def generate(out_dir: Path, seed: int = DEFAULT_SEED) -> dict:
                 ts(lead["created"]),
                 lead["market"],
                 lead["campaign_id"],
+                lead["ad_id"],
                 lead["click_id_type"],
                 lead["click_id"],
                 lead["email_sha256"],
@@ -575,6 +846,28 @@ def generate(out_dir: Path, seed: int = DEFAULT_SEED) -> dict:
             )
             for lead in leads
         ],
+    )
+
+    write_csv(
+        out_dir / "meta_ads.csv",
+        ["ad_id", "campaign_id", "ad_name", "format", "angle", "launched_on", "paused_on"],
+        [
+            (
+                ad["ad_id"],
+                ad["campaign_id"],
+                f"{ad['market']} | {ad['angle'].replace('_', ' ')} | {ad['format']}",
+                ad["format"],
+                ad["angle"],
+                ad["launched"].isoformat(),
+                ad["paused"].isoformat() if ad["paused"] else "",
+            )
+            for ad in ads
+        ],
+    )
+    write_csv(
+        out_dir / "non_paid_weekly.csv",
+        ["week_start", "market", "organic_brand_clicks", "non_paid_leads"],
+        non_paid,
     )
 
     # Funnel events and deals, censored at the end of the period.
@@ -733,6 +1026,63 @@ def generate(out_dir: Path, seed: int = DEFAULT_SEED) -> dict:
                 reported_to_crm_ratio=round(meta_reported / meta_crm_leads, 4),
             ),
         ),
+        planted_for_budget=dict(
+            cost_per_lead_by_channel_and_market=[
+                dict(channel=c, market=m, relative_cost_per_lead=v)
+                for (c, m), v in COST_MATRIX.items()
+            ],
+            seasonal_demand=dict(
+                index_by_week={w.isoformat(): round(v, 4) for w, v in demand.items()},
+                spend_follows_demand=sorted(SPEND_FOLLOWS_DEMAND | {BRAND_CHANNEL}),
+            ),
+            brand_search=dict(
+                channel=BRAND_CHANNEL,
+                incremental_share=BRAND_INCREMENTAL_SHARE,
+                note="Spend and leads both follow demand. Leads are proportional to spend, "
+                "but only this share of them would be lost without the campaign.",
+            ),
+            brand_holdout=dict(
+                market=HOLDOUT["market"],
+                start=HOLDOUT["start"].isoformat(),
+                end=HOLDOUT["end"].isoformat(),
+                paid_clicks_withheld=sum(
+                    r["withheld_clicks"] for rows in performance.values() for r in rows
+                ),
+                paid_leads_withheld=round(
+                    sum(r["withheld_expected"] for rows in performance.values() for r in rows), 1
+                ),
+                share_recovered_as_non_paid=1 - BRAND_INCREMENTAL_SHARE,
+            ),
+            incidents=[
+                dict(
+                    kind="budget_cap",
+                    campaign_id=BUDGET_CAP["campaign_id"],
+                    start=BUDGET_CAP["start"].isoformat(),
+                    end=BUDGET_CAP["end"].isoformat(),
+                    spend_multiplier=BUDGET_CAP["spend"],
+                ),
+                dict(
+                    kind="cpc_spike",
+                    campaign_id=CPC_SPIKE["campaign_id"],
+                    start=CPC_SPIKE["start"].isoformat(),
+                    end=CPC_SPIKE["end"].isoformat(),
+                    cpc_multiplier=CPC_SPIKE["cpc"],
+                ),
+            ],
+        ),
+        meta_ads=dict(
+            note="An ad's free-email share is what makes its leads weak: free-email leads "
+            "become MQLs half as often. Each campaign as a whole keeps the channel's share.",
+            ads={
+                ad["ad_id"]: dict(
+                    planted=ad["kind"] or None,
+                    relative_leads_per_euro=round(ad["leads_per_euro"], 3),
+                    free_email_share=round(ad["free_email_share"], 3),
+                    crm_leads=sum(1 for lead in leads if lead["ad_id"] == ad["ad_id"]),
+                )
+                for ad in ads
+            },
+        ),
         email_matching=dict(
             rule="int(email_sha256[:8], 16) % 100 < match_percent",
             match_percent=EMAIL_MATCH_PERCENT,
@@ -748,11 +1098,21 @@ def generate(out_dir: Path, seed: int = DEFAULT_SEED) -> dict:
         ),
         expected_value_per_stage_eur=expected_stage_values(campaigns, leads),
         response_curves=dict(
-            formula="expected leads per day in a week = a * (mean daily spend that week) ** b",
+            formula="expected leads per day in a week = "
+            "a * (mean daily spend that week) ** b * (demand index that week) ** demand_exponent",
             campaigns={
                 c["campaign_id"]: dict(
-                    a=round(c["curve_a"], 6),
-                    b=c["curve_b"],
+                    a=round(
+                        c["ref_daily_leads"] / c["ref_daily_spend"]
+                        if c["channel"] == BRAND_CHANNEL
+                        else c["curve_a"],
+                        6,
+                    ),
+                    b=1.0 if c["channel"] == BRAND_CHANNEL else c["curve_b"],
+                    demand_exponent=0.0 if c["channel"] == BRAND_CHANNEL else c["demand_exponent"],
+                    incremental_share=c["incremental_share"],
+                    # Brand spend is what the searches cost. A larger budget is not spent.
+                    spend_set_by_demand=c["channel"] == BRAND_CHANNEL,
                     reference_daily_spend_eur=round(c["ref_daily_spend"], 2),
                 )
                 for c in campaigns

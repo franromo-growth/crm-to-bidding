@@ -18,14 +18,14 @@ quietly.
 ## Result
 
 The repo ships with the data of a fictional company, Tallybrook, in which
-three problems were planted on purpose. This is what the committed report
+three tracking problems were planted on purpose. This is what the committed report
 finds, next to the planted truth ([full report](reports/report.md)):
 
 | Planted problem | Truth | Found |
 |---|---|---|
-| Italy loses click IDs | From 2025-11-03, 156 of 519 leads (30 %) | From the week of 2025-11-03, 156 of 519 leads (30 %), alarm after 2 weeks |
-| The Netherlands is tiny | 9 won deals; an opportunity is truly worth 2,041 € | 2,284 € (1,820 € to 2,774 €). Without blending it would be 2,425 € |
-| Meta counts views | Reports 1.30 leads per CRM lead, 585 of them seen and not clicked | Flagged at 1.30; 585 seen and not clicked |
+| Italy loses click IDs | From 2025-11-03, 169 of 562 leads (30 %) | From the week of 2025-11-03, 169 of 562 leads (30 %), alarm after 2 weeks |
+| The Netherlands is tiny | 9 won deals; an opportunity is truly worth 2,042 € | 2,035 € (1,623 € to 2,461 €). Without blending it would be 2,051 € |
+| Meta counts views | Reports 1.28 leads per CRM lead, 622 of them seen and not clicked | Flagged at 1.28; 622 seen and not clicked |
 
 Controls: no alarm in the five markets without a fault, no flag on the three
 platforms that report honestly.
@@ -36,13 +36,13 @@ What a lead is worth in Germany, by what the form already knows:
 
 | Company size | Business email | Free email |
 |---|---|---|
-| 20-49 employees | 98 € | 32 € |
-| 50-199 employees | 156 € | 50 € |
-| 200-500 employees | 417 € | 135 € |
+| 20-49 employees | 88 € | 31 € |
+| 50-199 employees | 168 € | 59 € |
+| 200-500 employees | 347 € | 122 € |
 
 And what follows from it. Italy has enough qualified leads in the CRM to bid
 on them in Google Ads, and not enough that Google can receive, because of the
-missing click IDs: the tracking fault costs it a stage. 12,940 € of
+missing click IDs: the tracking fault costs it a stage. 13,684 € of
 qualified-lead value from Italy never reached the bidder.
 
 What it gets wrong is in the report too: free-email records are overvalued at
@@ -109,16 +109,17 @@ piece that changes with the CRM; one for HubSpot exports is included.
 
 ## Input data
 
-Seven CSV files, described column by column in
-[docs/data_contract.md](docs/data_contract.md). Three rows of `leads.csv`:
+Seven CSV files are read, described column by column in
+[docs/data_contract.md](docs/data_contract.md). The contract lists two more,
+optional, that this tool does not need. Three rows of `leads.csv`:
 
 ```
-lead_id,created_at,market,campaign_id,click_id_type,click_id,email_sha256,email_type,employees,company_size_band
-L000001,2025-01-01T08:30:01Z,DE,de_google_pmax,gclid,Cj0KCQcMJEzO...,c9180eb4eea7...,free,196,50-199
-L000002,2025-01-01T09:43:45Z,ES,es_meta,fbclid,IwAR2Joi197T...,0fd9266489ab...,business,206,200-500
+lead_id,created_at,market,campaign_id,ad_id,click_id_type,click_id,email_sha256,email_type,employees,company_size_band
+L000001,2025-01-01T08:30:01Z,DE,de_google_pmax,,gclid,Cj0KCQcMJEzO...,f2eb8ce295c6...,free,196,50-199
+L000002,2025-01-01T09:43:45Z,ES,es_meta,es_meta_ad01,fbclid,IwARVRM2Gshf...,d7dbcd0a2bd4...,business,274,200-500
 ```
 
-The data is synthetic: 7,874 leads and 171 won deals over eighteen months,
+The data is synthetic: 8,068 leads and 172 won deals over eighteen months,
 six markets and four platforms, written by a seeded script.
 [docs/tallybrook.md](docs/tallybrook.md) describes the company and the planted
 problems. No email address is stored anywhere, only its SHA-256.

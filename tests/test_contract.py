@@ -77,7 +77,8 @@ class ContractTest(unittest.TestCase):
     def test_missing_file_is_reported(self):
         with tempfile.TemporaryDirectory() as tmp:
             errors = contract.validate(Path(tmp))
-        self.assertEqual(len(errors), 7)
+        required = [t for t in contract.load_contract()["tables"].values() if not t.get("optional")]
+        self.assertEqual(len(errors), len(required))
         self.assertTrue(all(e.endswith("file is missing") for e in errors))
 
 

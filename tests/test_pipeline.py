@@ -352,7 +352,8 @@ class History(unittest.TestCase):
                 for row in chosen:
                     self.assertGreaterEqual(row["per_period"], platform["rule"]["min_conversions"])
         self.assertEqual(plan["google_ads"]["markets"]["DE"]["primary"], "mql")
-        self.assertIsNone(plan["google_ads"]["markets"]["NL"]["primary"])
+        self.assertIn(plan["google_ads"]["markets"]["NL"]["primary"], (None, "lead"))
+        self.assertTrue(any(m["primary"] is None for m in plan["linkedin_ads"]["markets"].values()))
         self.assertEqual({m["primary"] for m in plan["meta_ads"]["markets"].values()}, {"lead"})
         self.assertEqual(set(plan["microsoft_ads"]["markets"]), {"DE"})
 

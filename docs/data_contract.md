@@ -57,6 +57,7 @@ One row per: `lead_id`.
 | `created_at` | datetime | yes |  | When the form was submitted. |
 | `market` | string | yes | must exist in `markets.market` | Market of the company that filled in the form. |
 | `campaign_id` | string | yes | must exist in `campaigns.campaign_id` | Campaign the CRM attributes the lead to (from the landing page parameters). |
+| `ad_id` | string | no, and the column may be left out | must exist in `meta_ads.ad_id` | The ad the lead came from, read from the landing page parameters. Only Meta leads have it. |
 | `click_id_type` | string | no | one of `gclid`, `gbraid`, `fbclid`, `li_fat_id`, `msclkid` | Which platform click identifier the form captured. Empty when none was captured. |
 | `click_id` | string | no |  | The click identifier. Needed to send later funnel stages back to the platform. |
 | `email_sha256` | string | yes | unique; pattern `[0-9a-f]{64}` | SHA-256 of the email, formatted by Google's rules first (lower case, no spaces; for gmail.com, no dots and nothing after a plus sign). The plain email never leaves the CRM. |
@@ -108,3 +109,32 @@ One row per: `date`, `campaign_id`, `conversion_action`.
 | `conversions` | integer | yes | min 0 | Conversions as the platform reports them by default. |
 | `of_which_view_through` | integer | yes | min 0 | Part of conversions credited to an ad that was seen but not clicked. |
 | `conversion_value_eur` | number | yes | min 0 | Value the platform received with those conversions. |
+
+## non_paid_weekly
+
+File: `non_paid_weekly.csv` (optional). What arrives without an ad, by week: organic clicks on the brand name (from Search Console) and leads with no paid source (from the CRM).
+
+One row per: `week_start`, `market`.
+
+| Column | Type | Required | Rules | Meaning |
+|---|---|---|---|---|
+| `week_start` | date | yes |  | Monday of the week, in UTC. |
+| `market` | string | yes | must exist in `markets.market` | Country. |
+| `organic_brand_clicks` | integer | yes | min 0 | Organic search clicks on queries containing the brand name. |
+| `non_paid_leads` | integer | yes | min 0 | Leads created in the CRM with no paid campaign as source. |
+
+## meta_ads
+
+File: `meta_ads.csv` (optional). The ads inside each Meta campaign.
+
+One row per: `ad_id`.
+
+| Column | Type | Required | Rules | Meaning |
+|---|---|---|---|---|
+| `ad_id` | string | yes | unique | Identifier of the ad. |
+| `campaign_id` | string | yes | must exist in `campaigns.campaign_id` | Campaign the ad runs in. |
+| `ad_name` | string | yes |  | Name as it appears in the ad account. |
+| `format` | string | yes | one of `image`, `video`, `carousel` | Creative format. |
+| `angle` | string | yes | one of `pain_point`, `product_demo`, `customer_story`, `offer`, `comparison` | What the ad leads with. |
+| `launched_on` | date | yes |  | First day the ad ran. |
+| `paused_on` | date | no |  | First day the ad no longer ran. Empty while it is running. |

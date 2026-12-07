@@ -75,14 +75,18 @@ def validate(data_dir: Path = DATA_DIR, contract: dict | None = None) -> list[st
         path = Path(data_dir) / table["file"]
         table_errors: list[str] = []
         if not path.exists():
-            errors.append(f"{table['file']}: file is missing")
+            if not table.get("optional"):
+                errors.append(f"{table['file']}: file is missing")
             continue
         with path.open(encoding="utf-8", newline="") as f:
             reader = csv.DictReader(f)
             header = reader.fieldnames or []
             rows = list(reader)
         rows_by_table[name] = rows
-        expected = [c["name"] for c in table["columns"]]
+        # A column marked optional may be left out of the file altogether.
+        expected = [
+            c["name"] for c in table["columns"] if not c.get("optional") or c["name"] in header
+        ]
         if header != expected:
             missing = [c for c in expected if c not in header]
             extra = [c for c in header if c not in expected]
@@ -102,6 +106,8 @@ def validate(data_dir: Path = DATA_DIR, contract: dict | None = None) -> list[st
         key = table.get("primary_key", [])
         for line, row in enumerate(rows, start=2):
             for column in table["columns"]:
+                if column["name"] not in row:
+                    continue  # an optional column left out of the file
                 value = row[column["name"]]
                 where = f"{table['file']} line {line}, {column['name']}"
                 if value == "":
@@ -165,10 +171,11 @@ def render_markdown(contract: dict | None = None) -> str:
         "",
     ]
     for name, table in contract["tables"].items():
+        optional = " (optional)" if table.get("optional") else ""
         out += [
             f"## {name}",
             "",
-            f"File: `{table['file']}`. {table['description']}",
+            f"File: `{table['file']}`{optional}. {table['description']}",
             "",
         ]
         if table.get("primary_key"):
@@ -193,6 +200,8 @@ def render_markdown(contract: dict | None = None) -> str:
             if "references" in c:
                 rules.append(f"must exist in `{c['references']}`")
             required = "yes" if c.get("required", True) else "no"
+            if c.get("optional"):
+                required = "no, and the column may be left out"
             out.append(
                 f"| `{c['name']}` | {c['type']} | {required} | "
                 f"{'; '.join(rules)} | {c['description']} |"

@@ -1,0 +1,41 @@
+ad_id,campaign_id,ad_name,format,angle,launched_on,paused_on
+de_meta_ad01,de_meta,DE | comparison | image,image,comparison,2025-01-01,
+de_meta_ad02,de_meta,DE | pain point | carousel,carousel,pain_point,2025-01-08,2025-05-07
+de_meta_ad03,de_meta,DE | product demo | video,video,product_demo,2025-06-04,2026-01-28
+de_meta_ad04,de_meta,DE | product demo | video,video,product_demo,2025-07-23,2026-03-25
+de_meta_ad05,de_meta,DE | customer story | carousel,carousel,customer_story,2025-08-13,2026-03-11
+de_meta_ad06,de_meta,DE | customer story | video,video,customer_story,2025-09-01,
+de_meta_ad07,de_meta,DE | product demo | image,image,product_demo,2025-09-10,2026-04-29
+de_meta_ad08,de_meta,DE | offer | video,video,offer,2025-10-01,2026-05-13
+de_meta_ad09,de_meta,DE | pain point | carousel,carousel,pain_point,2026-01-07,
+de_meta_ad10,de_meta,DE | pain point | image,image,pain_point,2026-01-12,
+de_meta_ad11,de_meta,DE | customer story | image,image,customer_story,2026-01-28,
+de_meta_ad12,de_meta,DE | product demo | image,image,product_demo,2026-06-10,
+fr_meta_ad01,fr_meta,FR | product demo | image,image,product_demo,2025-01-01,
+fr_meta_ad02,fr_meta,FR | comparison | carousel,carousel,comparison,2025-02-12,2025-07-30
+fr_meta_ad03,fr_meta,FR | customer story | image,image,customer_story,2025-02-26,2025-10-01
+fr_meta_ad04,fr_meta,FR | pain point | image,image,pain_point,2025-04-23,2025-12-24
+fr_meta_ad05,fr_meta,FR | product demo | video,video,product_demo,2025-05-07,2025-10-22
+fr_meta_ad06,fr_meta,FR | comparison | video,video,comparison,2025-08-06,2026-04-08
+fr_meta_ad07,fr_meta,FR | product demo | video,video,product_demo,2025-09-01,
+fr_meta_ad08,fr_meta,FR | product demo | video,video,product_demo,2025-10-22,2026-04-22
+fr_meta_ad09,fr_meta,FR | offer | image,image,offer,2026-01-12,
+fr_meta_ad10,fr_meta,FR | comparison | carousel,carousel,comparison,2026-06-10,
+es_meta_ad01,es_meta,ES | product demo | video,video,product_demo,2025-01-01,
+es_meta_ad02,es_meta,ES | pain point | carousel,carousel,pain_point,2025-02-26,2025-08-13
+es_meta_ad03,es_meta,ES | pain point | image,image,pain_point,2025-10-29,2026-03-18
+es_meta_ad04,es_meta,ES | pain point | video,video,pain_point,2025-11-12,
+es_meta_ad05,es_meta,ES | offer | carousel,carousel,offer,2026-01-12,
+es_meta_ad06,es_meta,ES | product demo | image,image,product_demo,2026-06-10,
+it_meta_ad01,it_meta,IT | offer | image,image,offer,2025-01-01,
+it_meta_ad02,it_meta,IT | product demo | image,image,product_demo,2025-01-08,2025-05-14
+it_meta_ad03,it_meta,IT | pain point | carousel,carousel,pain_point,2025-06-04,2025-12-10
+it_meta_ad04,it_meta,IT | customer story | video,video,customer_story,2025-07-16,2026-01-07
+it_meta_ad05,it_meta,IT | comparison | image,image,comparison,2025-09-01,
+it_meta_ad06,it_meta,IT | product demo | carousel,carousel,product_demo,2026-01-14,
+be_meta_ad01,be_meta,BE | offer | video,video,offer,2025-01-01,
+be_meta_ad02,be_meta,BE | offer | video,video,offer,2025-01-01,2025-08-13
+be_meta_ad03,be_meta,BE | customer story | video,video,customer_story,2025-05-07,2025-10-08
+be_meta_ad04,be_meta,BE | offer | carousel,carousel,offer,2025-08-13,2026-04-01
+nl_meta_ad01,nl_meta,NL | customer story | image,image,customer_story,2025-01-01,
+nl_meta_ad02,nl_meta,NL | offer | video,video,offer,2025-06-11,2026-02-04

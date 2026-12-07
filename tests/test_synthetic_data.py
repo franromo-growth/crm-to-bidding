@@ -25,6 +25,8 @@ FILES = [
     "funnel_events.csv",
     "deals.csv",
     "platform_conversions.csv",
+    "meta_ads.csv",
+    "non_paid_weekly.csv",
     "ground_truth.json",
 ]
 
@@ -154,8 +156,7 @@ class TallybrookData(unittest.TestCase):
             "cloudysanfrancisco@gmail.com",
         )
         self.assertEqual(
-            generate.normalise_email("user.name+NYC@Example.com"),
-            "user.name+nyc@example.com",
+            generate.normalise_email("user.name+NYC@Example.com"), "user.name+nyc@example.com"
         )
 
     # --- shape of the company -------------------------------------------
@@ -268,6 +269,158 @@ class TallybrookData(unittest.TestCase):
             self.assertIn(f"{number:,}", page)
         for counts in realised["stage_counts_by_market"].values():
             self.assertIn(f"| {counts['lead']:,} | {counts['won']} |", page)
+
+    # --- planted for the budget work ---------------------------------------
+
+    def _by_campaign(self):
+        spend, leads = {}, {}
+        for r in self.performance:
+            spend[r["campaign_id"]] = spend.get(r["campaign_id"], 0) + float(r["cost_eur"])
+        for lead in self.leads:
+            leads[lead["campaign_id"]] = leads.get(lead["campaign_id"], 0) + 1
+        return spend, leads
+
+    def test_every_market_spends_the_same_share_per_channel(self):
+        spend, _ = self._by_campaign()
+        shares = {}
+        for market in ("DE", "ES", "IT", "NL"):
+            mine = {k: v for k, v in spend.items() if k.startswith(market.lower() + "_")}
+            mine.pop("de_microsoft_search", None)
+            mine.pop(f"{market.lower()}_google_search_brand", None)  # follows demand
+            mine.pop(f"{market.lower()}_google_search_generic", None)
+            total = sum(mine.values())
+            shares[market] = {k.split("_", 1)[1]: v / total for k, v in mine.items()}
+        for market in ("ES", "IT", "NL"):
+            for channel, share in shares[market].items():
+                self.assertAlmostEqual(share, shares["DE"][channel], delta=0.06, msg=channel)
+
+    def test_a_lead_costs_what_the_matrix_says(self):
+        spend, leads = self._by_campaign()
+
+        def cost(campaign):
+            return spend[campaign] / leads[campaign]
+
+        self.assertLess(cost("es_meta"), 0.45 * cost("de_meta"))
+        self.assertLess(cost("it_meta"), 0.45 * cost("de_meta"))
+        self.assertGreater(cost("es_linkedin"), cost("de_linkedin"))
+        for market, share in generate.MARKETS.items():
+            mine = sum(1 for lead in self.leads if lead["market"] == market)
+            self.assertAlmostEqual(mine / len(self.leads), share[1], delta=0.02, msg=market)
+
+    def test_demand_dips_in_august_and_search_spend_follows(self):
+        def monthly(channel, column):
+            out = {}
+            for r in self.performance:
+                if self.campaigns[r["campaign_id"]]["channel"] == channel:
+                    out[r["date"][:7]] = out.get(r["date"][:7], 0) + float(r[column])
+            return out
+
+        search = monthly("google_search_generic", "cost_eur")
+        self.assertLess(search["2025-08"], 0.9 * search["2025-06"])
+        self.assertLess(search["2025-08"], 0.9 * search["2025-10"])
+        leads = {}
+        for lead in self.leads:
+            leads[lead["created_at"][:7]] = leads.get(lead["created_at"][:7], 0) + 1
+        self.assertLess(leads["2025-08"], 0.85 * leads["2025-10"])
+
+    def test_brand_search_is_off_in_france_during_the_holdout(self):
+        holdout = self.truth["planted_for_budget"]["brand_holdout"]
+        inside = [
+            r
+            for r in self.performance
+            if r["campaign_id"] == "fr_google_search_brand"
+            and holdout["start"] <= r["date"] <= holdout["end"]
+        ]
+        self.assertEqual(len(inside), 56)
+        self.assertEqual(sum(float(r["cost_eur"]) + int(r["clicks"]) for r in inside), 0)
+        self.assertFalse(
+            [
+                lead
+                for lead in self.leads
+                if lead["campaign_id"] == "fr_google_search_brand"
+                and holdout["start"] <= lead["created_at"][:10] <= holdout["end"]
+            ]
+        )
+
+    def test_most_brand_clicks_come_back_without_the_ad(self):
+        holdout = self.truth["planted_for_budget"]["brand_holdout"]
+        rows = [r for r in read(self.dir, "non_paid_weekly.csv") if r["market"] == "FR"]
+        during = [
+            int(r["organic_brand_clicks"])
+            for r in rows
+            if holdout["start"] <= r["week_start"] <= holdout["end"]
+        ]
+        before = [
+            int(r["organic_brand_clicks"])
+            for r in rows
+            if "2026-01-05" <= r["week_start"] < "2026-02-02"
+        ]
+        gained = sum(during) - len(during) * sum(before) / len(before)
+        self.assertAlmostEqual(gained / holdout["paid_clicks_withheld"], 0.85, delta=0.2)
+
+    def test_incidents_show_in_the_days_they_were_planted(self):
+        def day(campaign, date):
+            return next(
+                r for r in self.performance if r["campaign_id"] == campaign and r["date"] == date
+            )
+
+        capped, normal = day("fr_google_pmax", "2026-06-09"), day("fr_google_pmax", "2026-06-02")
+        self.assertLess(float(capped["cost_eur"]), 0.6 * float(normal["cost_eur"]))
+
+        def cpc(start, end):
+            rows = [
+                r
+                for r in self.performance
+                if r["campaign_id"] == "de_google_search_generic" and start <= r["date"] <= end
+            ]
+            return sum(float(r["cost_eur"]) for r in rows) / sum(int(r["clicks"]) for r in rows)
+
+        self.assertAlmostEqual(
+            cpc("2026-06-15", "2026-06-28") / cpc("2026-05-18", "2026-06-14"), 1.35, delta=0.08
+        )
+
+    def test_meta_ads_follow_the_budget_and_carry_the_planted_cases(self):
+        ads = read(self.dir, "meta_ads.csv")
+        per_market = {}
+        for ad in ads:
+            market = self.campaigns[ad["campaign_id"]]["market"]
+            per_market[market] = per_market.get(market, 0) + 1
+        self.assertEqual(per_market, generate.META_ADS_PER_MARKET)
+        truth = self.truth["meta_ads"]["ads"]
+        kinds = [a["planted"] for a in truth.values() if a["planted"]]
+        self.assertEqual(sorted(set(kinds)), ["false_winner", "fatigued", "too_new"])
+        self.assertEqual(len(kinds), 9)
+        meta = [lead for lead in self.leads if lead["ad_id"]]
+        self.assertEqual(
+            {lead["campaign_id"] for lead in meta},
+            {c for c, row in self.campaigns.items() if row["channel"] == "meta"},
+        )
+        self.assertFalse(
+            [lead for lead in self.leads if not lead["ad_id"] and "meta" in lead["campaign_id"]]
+        )
+
+    def test_false_winners_bring_leads_that_rarely_qualify(self):
+        mql = {e["lead_id"] for e in self.events if e["stage"] == "mql"}
+        truth = self.truth["meta_ads"]["ads"]
+        winners = {k for k, v in truth.items() if v["planted"] == "false_winner"}
+        ours = [lead for lead in self.leads if lead["ad_id"] in winners]
+        rest = [lead for lead in self.leads if lead["ad_id"] and lead["ad_id"] not in winners]
+
+        def rate(leads, test):
+            return sum(test(lead) for lead in leads) / len(leads)
+
+        for ad in winners:
+            self.assertGreaterEqual(truth[ad]["crm_leads"], 30, ad)
+        self.assertGreater(rate(ours, lambda x: x["email_type"] == "free"), 0.6)
+        self.assertLess(
+            rate(ours, lambda x: x["lead_id"] in mql),
+            0.7 * rate(rest, lambda x: x["lead_id"] in mql),
+        )
+        # The campaign as a whole keeps the channel's share of free email.
+        everyone = ours + rest
+        self.assertAlmostEqual(
+            rate(everyone, lambda x: x["email_type"] == "free"), 0.32, delta=0.03
+        )
 
     def test_ground_truth_matches_the_files(self):
         realised = self.truth["realised"]

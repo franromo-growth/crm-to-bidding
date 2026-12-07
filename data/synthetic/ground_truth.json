@@ -131,8 +131,8 @@
       "market": "IT",
       "start": "2025-11-03",
       "rate": 0.3,
-      "leads_after_fault": 519,
-      "click_ids_lost": 156,
+      "leads_after_fault": 562,
+      "click_ids_lost": 169,
       "note": "Exact by construction. The hashed email still arrives."
     },
     "netherlands_low_volume": {
@@ -143,10 +143,411 @@
     "meta_view_through": {
       "platform": "meta_ads",
       "expected_ratio_to_crm_leads": 0.35,
-      "view_through_leads": 585,
-      "crm_leads": 1637,
-      "platform_reported_leads": 2129,
-      "reported_to_crm_ratio": 1.3005
+      "view_through_leads": 622,
+      "crm_leads": 1892,
+      "platform_reported_leads": 2422,
+      "reported_to_crm_ratio": 1.2801
+    }
+  },
+  "planted_for_budget": {
+    "cost_per_lead_by_channel_and_market": [
+      {
+        "channel": "meta",
+        "market": "ES",
+        "relative_cost_per_lead": 0.6
+      },
+      {
+        "channel": "meta",
+        "market": "IT",
+        "relative_cost_per_lead": 0.6
+      },
+      {
+        "channel": "meta",
+        "market": "DE",
+        "relative_cost_per_lead": 1.4
+      },
+      {
+        "channel": "linkedin",
+        "market": "ES",
+        "relative_cost_per_lead": 1.5
+      },
+      {
+        "channel": "linkedin",
+        "market": "IT",
+        "relative_cost_per_lead": 1.5
+      },
+      {
+        "channel": "linkedin",
+        "market": "DE",
+        "relative_cost_per_lead": 0.85
+      },
+      {
+        "channel": "linkedin",
+        "market": "NL",
+        "relative_cost_per_lead": 0.85
+      }
+    ],
+    "seasonal_demand": {
+      "index_by_week": {
+        "2024-12-30": 0.6419,
+        "2025-01-06": 1.0863,
+        "2025-01-13": 1.0863,
+        "2025-01-20": 1.0863,
+        "2025-01-27": 1.0863,
+        "2025-02-03": 1.0863,
+        "2025-02-10": 1.0863,
+        "2025-02-17": 1.0863,
+        "2025-02-24": 1.0863,
+        "2025-03-03": 1.0863,
+        "2025-03-10": 1.0863,
+        "2025-03-17": 1.0863,
+        "2025-03-24": 1.0863,
+        "2025-03-31": 1.0017,
+        "2025-04-07": 0.9876,
+        "2025-04-14": 0.9876,
+        "2025-04-21": 0.9876,
+        "2025-04-28": 0.9876,
+        "2025-05-05": 0.9876,
+        "2025-05-12": 0.9876,
+        "2025-05-19": 0.9876,
+        "2025-05-26": 0.9876,
+        "2025-06-02": 0.9876,
+        "2025-06-09": 0.9876,
+        "2025-06-16": 0.9876,
+        "2025-06-23": 0.9876,
+        "2025-06-30": 0.9876,
+        "2025-07-07": 0.9876,
+        "2025-07-14": 0.9876,
+        "2025-07-21": 0.9876,
+        "2025-07-28": 0.8818,
+        "2025-08-04": 0.7407,
+        "2025-08-11": 0.7407,
+        "2025-08-18": 0.7407,
+        "2025-08-25": 0.7407,
+        "2025-09-01": 1.0863,
+        "2025-09-08": 1.0863,
+        "2025-09-15": 1.0863,
+        "2025-09-22": 1.0863,
+        "2025-09-29": 1.0863,
+        "2025-10-06": 1.0863,
+        "2025-10-13": 1.0863,
+        "2025-10-20": 1.0863,
+        "2025-10-27": 1.0581,
+        "2025-11-03": 0.9876,
+        "2025-11-10": 0.9876,
+        "2025-11-17": 0.9876,
+        "2025-11-24": 0.9876,
+        "2025-12-01": 0.9876,
+        "2025-12-08": 0.9876,
+        "2025-12-15": 0.8888,
+        "2025-12-22": 0.6419,
+        "2025-12-29": 0.6419,
+        "2026-01-05": 1.0229,
+        "2026-01-12": 1.0863,
+        "2026-01-19": 1.0863,
+        "2026-01-26": 1.0863,
+        "2026-02-02": 1.0863,
+        "2026-02-09": 1.0863,
+        "2026-02-16": 1.0863,
+        "2026-02-23": 1.0863,
+        "2026-03-02": 1.0863,
+        "2026-03-09": 1.0863,
+        "2026-03-16": 1.0863,
+        "2026-03-23": 1.0863,
+        "2026-03-30": 1.0158,
+        "2026-04-06": 0.9876,
+        "2026-04-13": 0.9876,
+        "2026-04-20": 0.9876,
+        "2026-04-27": 0.9876,
+        "2026-05-04": 0.9876,
+        "2026-05-11": 0.9876,
+        "2026-05-18": 0.9876,
+        "2026-05-25": 0.9876,
+        "2026-06-01": 0.9876,
+        "2026-06-08": 0.9876,
+        "2026-06-15": 0.9876,
+        "2026-06-22": 0.9876,
+        "2026-06-29": 0.9876
+      },
+      "spend_follows_demand": [
+        "google_search_brand",
+        "google_search_generic",
+        "microsoft_search"
+      ]
+    },
+    "brand_search": {
+      "channel": "google_search_brand",
+      "incremental_share": 0.15,
+      "note": "Spend and leads both follow demand. Leads are proportional to spend, but only this share of them would be lost without the campaign."
+    },
+    "brand_holdout": {
+      "market": "FR",
+      "start": "2026-02-02",
+      "end": "2026-03-29",
+      "paid_clicks_withheld": 1206,
+      "paid_leads_withheld": 31.7,
+      "share_recovered_as_non_paid": 0.85
+    },
+    "incidents": [
+      {
+        "kind": "budget_cap",
+        "campaign_id": "fr_google_pmax",
+        "start": "2026-06-08",
+        "end": "2026-06-11",
+        "spend_multiplier": 0.4
+      },
+      {
+        "kind": "cpc_spike",
+        "campaign_id": "de_google_search_generic",
+        "start": "2026-06-15",
+        "end": "2026-06-28",
+        "cpc_multiplier": 1.35
+      }
+    ]
+  },
+  "meta_ads": {
+    "note": "An ad's free-email share is what makes its leads weak: free-email leads become MQLs half as often. Each campaign as a whole keeps the channel's share.",
+    "ads": {
+      "de_meta_ad01": {
+        "planted": null,
+        "relative_leads_per_euro": 0.869,
+        "free_email_share": 0.262,
+        "crm_leads": 106
+      },
+      "de_meta_ad02": {
+        "planted": null,
+        "relative_leads_per_euro": 0.713,
+        "free_email_share": 0.262,
+        "crm_leads": 35
+      },
+      "de_meta_ad03": {
+        "planted": null,
+        "relative_leads_per_euro": 1.119,
+        "free_email_share": 0.262,
+        "crm_leads": 32
+      },
+      "de_meta_ad04": {
+        "planted": null,
+        "relative_leads_per_euro": 1.117,
+        "free_email_share": 0.262,
+        "crm_leads": 22
+      },
+      "de_meta_ad05": {
+        "planted": null,
+        "relative_leads_per_euro": 0.908,
+        "free_email_share": 0.262,
+        "crm_leads": 20
+      },
+      "de_meta_ad06": {
+        "planted": "fatigued",
+        "relative_leads_per_euro": 1.001,
+        "free_email_share": 0.262,
+        "crm_leads": 38
+      },
+      "de_meta_ad07": {
+        "planted": null,
+        "relative_leads_per_euro": 0.858,
+        "free_email_share": 0.262,
+        "crm_leads": 20
+      },
+      "de_meta_ad08": {
+        "planted": null,
+        "relative_leads_per_euro": 0.911,
+        "free_email_share": 0.262,
+        "crm_leads": 13
+      },
+      "de_meta_ad09": {
+        "planted": null,
+        "relative_leads_per_euro": 0.727,
+        "free_email_share": 0.262,
+        "crm_leads": 9
+      },
+      "de_meta_ad10": {
+        "planted": "false_winner",
+        "relative_leads_per_euro": 1.8,
+        "free_email_share": 0.75,
+        "crm_leads": 35
+      },
+      "de_meta_ad11": {
+        "planted": null,
+        "relative_leads_per_euro": 1.195,
+        "free_email_share": 0.262,
+        "crm_leads": 13
+      },
+      "de_meta_ad12": {
+        "planted": "too_new",
+        "relative_leads_per_euro": 1.133,
+        "free_email_share": 0.262,
+        "crm_leads": 0
+      },
+      "fr_meta_ad01": {
+        "planted": null,
+        "relative_leads_per_euro": 0.781,
+        "free_email_share": 0.24,
+        "crm_leads": 98
+      },
+      "fr_meta_ad02": {
+        "planted": null,
+        "relative_leads_per_euro": 1.028,
+        "free_email_share": 0.24,
+        "crm_leads": 45
+      },
+      "fr_meta_ad03": {
+        "planted": null,
+        "relative_leads_per_euro": 0.83,
+        "free_email_share": 0.24,
+        "crm_leads": 31
+      },
+      "fr_meta_ad04": {
+        "planted": null,
+        "relative_leads_per_euro": 0.984,
+        "free_email_share": 0.24,
+        "crm_leads": 39
+      },
+      "fr_meta_ad05": {
+        "planted": null,
+        "relative_leads_per_euro": 0.815,
+        "free_email_share": 0.24,
+        "crm_leads": 18
+      },
+      "fr_meta_ad06": {
+        "planted": null,
+        "relative_leads_per_euro": 0.906,
+        "free_email_share": 0.24,
+        "crm_leads": 29
+      },
+      "fr_meta_ad07": {
+        "planted": "fatigued",
+        "relative_leads_per_euro": 1.144,
+        "free_email_share": 0.24,
+        "crm_leads": 98
+      },
+      "fr_meta_ad08": {
+        "planted": null,
+        "relative_leads_per_euro": 0.987,
+        "free_email_share": 0.24,
+        "crm_leads": 28
+      },
+      "fr_meta_ad09": {
+        "planted": "false_winner",
+        "relative_leads_per_euro": 1.8,
+        "free_email_share": 0.75,
+        "crm_leads": 62
+      },
+      "fr_meta_ad10": {
+        "planted": "too_new",
+        "relative_leads_per_euro": 0.833,
+        "free_email_share": 0.24,
+        "crm_leads": 2
+      },
+      "es_meta_ad01": {
+        "planted": null,
+        "relative_leads_per_euro": 0.911,
+        "free_email_share": 0.197,
+        "crm_leads": 188
+      },
+      "es_meta_ad02": {
+        "planted": null,
+        "relative_leads_per_euro": 0.929,
+        "free_email_share": 0.197,
+        "crm_leads": 46
+      },
+      "es_meta_ad03": {
+        "planted": null,
+        "relative_leads_per_euro": 1.01,
+        "free_email_share": 0.197,
+        "crm_leads": 29
+      },
+      "es_meta_ad04": {
+        "planted": null,
+        "relative_leads_per_euro": 0.871,
+        "free_email_share": 0.197,
+        "crm_leads": 30
+      },
+      "es_meta_ad05": {
+        "planted": "false_winner",
+        "relative_leads_per_euro": 1.8,
+        "free_email_share": 0.75,
+        "crm_leads": 93
+      },
+      "es_meta_ad06": {
+        "planted": "too_new",
+        "relative_leads_per_euro": 0.917,
+        "free_email_share": 0.197,
+        "crm_leads": 1
+      },
+      "it_meta_ad01": {
+        "planted": null,
+        "relative_leads_per_euro": 1.211,
+        "free_email_share": 0.32,
+        "crm_leads": 211
+      },
+      "it_meta_ad02": {
+        "planted": null,
+        "relative_leads_per_euro": 0.972,
+        "free_email_share": 0.32,
+        "crm_leads": 40
+      },
+      "it_meta_ad03": {
+        "planted": null,
+        "relative_leads_per_euro": 1.211,
+        "free_email_share": 0.32,
+        "crm_leads": 33
+      },
+      "it_meta_ad04": {
+        "planted": null,
+        "relative_leads_per_euro": 0.863,
+        "free_email_share": 0.32,
+        "crm_leads": 33
+      },
+      "it_meta_ad05": {
+        "planted": "fatigued",
+        "relative_leads_per_euro": 0.897,
+        "free_email_share": 0.32,
+        "crm_leads": 105
+      },
+      "it_meta_ad06": {
+        "planted": null,
+        "relative_leads_per_euro": 0.864,
+        "free_email_share": 0.32,
+        "crm_leads": 37
+      },
+      "be_meta_ad01": {
+        "planted": null,
+        "relative_leads_per_euro": 0.676,
+        "free_email_share": 0.32,
+        "crm_leads": 66
+      },
+      "be_meta_ad02": {
+        "planted": null,
+        "relative_leads_per_euro": 1.138,
+        "free_email_share": 0.32,
+        "crm_leads": 29
+      },
+      "be_meta_ad03": {
+        "planted": null,
+        "relative_leads_per_euro": 1.058,
+        "free_email_share": 0.32,
+        "crm_leads": 20
+      },
+      "be_meta_ad04": {
+        "planted": null,
+        "relative_leads_per_euro": 1.019,
+        "free_email_share": 0.32,
+        "crm_leads": 53
+      },
+      "nl_meta_ad01": {
+        "planted": null,
+        "relative_leads_per_euro": 1.207,
+        "free_email_share": 0.32,
+        "crm_leads": 69
+      },
+      "nl_meta_ad02": {
+        "planted": null,
+        "relative_leads_per_euro": 1.152,
+        "free_email_share": 0.32,
+        "crm_leads": 16
+      }
     }
   },
   "email_matching": {
@@ -155,567 +556,660 @@
     "note": "Stand-in for whether a platform can match the hashed email."
   },
   "realised": {
-    "leads": 7874,
-    "won_deals": 171,
-    "won_acv_eur": 1272000,
-    "cost_eur": 1133593.45,
+    "leads": 8068,
+    "won_deals": 172,
+    "won_acv_eur": 1216800,
+    "cost_eur": 1118358.46,
     "stage_counts_by_market": {
       "DE": {
-        "lead": 2364,
-        "mql": 963,
-        "demo": 338,
-        "opportunity": 195,
-        "won": 59
+        "lead": 2451,
+        "mql": 1001,
+        "demo": 354,
+        "opportunity": 212,
+        "won": 57
       },
       "FR": {
-        "lead": 1886,
-        "mql": 759,
-        "demo": 271,
-        "opportunity": 151,
-        "won": 36
+        "lead": 1910,
+        "mql": 747,
+        "demo": 262,
+        "opportunity": 153,
+        "won": 38
       },
       "ES": {
-        "lead": 1191,
-        "mql": 476,
-        "demo": 184,
-        "opportunity": 111,
+        "lead": 1235,
+        "mql": 471,
+        "demo": 171,
+        "opportunity": 109,
         "won": 28
       },
       "IT": {
-        "lead": 1237,
-        "mql": 512,
-        "demo": 168,
-        "opportunity": 101,
-        "won": 20
+        "lead": 1251,
+        "mql": 465,
+        "demo": 148,
+        "opportunity": 87,
+        "won": 17
       },
       "BE": {
-        "lead": 767,
-        "mql": 329,
-        "demo": 125,
-        "opportunity": 71,
-        "won": 19
+        "lead": 789,
+        "mql": 337,
+        "demo": 122,
+        "opportunity": 73,
+        "won": 23
       },
       "NL": {
-        "lead": 429,
-        "mql": 166,
-        "demo": 60,
-        "opportunity": 32,
+        "lead": 432,
+        "mql": 167,
+        "demo": 62,
+        "opportunity": 35,
         "won": 9
       }
     },
     "won_deals_by_tier": {
-      "small": 65,
-      "mid": 66,
-      "large": 40
+      "small": 62,
+      "mid": 76,
+      "large": 34
     }
   },
   "expected_value_per_stage_eur": {
     "DE": {
       "lead": {
-        "all": 177.23,
-        "small": 63.23,
-        "mid": 137.46,
-        "large": 329.9,
-        "business": 199.44,
-        "free": 55.7,
-        "small/business": 71.16,
-        "small/free": 19.87,
-        "mid/business": 154.69,
-        "mid/free": 43.2,
-        "large/business": 371.25,
-        "large/free": 103.69
+        "all": 183.63,
+        "small": 65.52,
+        "mid": 142.43,
+        "large": 341.83,
+        "business": 204.58,
+        "free": 58.47,
+        "small/business": 72.99,
+        "small/free": 20.86,
+        "mid/business": 158.68,
+        "mid/free": 45.35,
+        "large/business": 380.82,
+        "large/free": 108.84
+      },
+      "mql": {
+        "all": 443.63,
+        "small": 158.28,
+        "mid": 344.08,
+        "large": 825.8,
+        "business": 452.17,
+        "free": 318.05,
+        "small/business": 161.33,
+        "small/free": 113.47,
+        "mid/business": 350.71,
+        "mid/free": 246.68,
+        "large/business": 841.7,
+        "large/free": 592.04
+      },
+      "demo": {
+        "all": 1236.64,
+        "small": 441.21,
+        "mid": 959.15,
+        "large": 2301.97,
+        "business": 1257.15,
+        "free": 922.07,
+        "small/business": 448.53,
+        "small/free": 328.98,
+        "mid/business": 975.07,
+        "mid/free": 715.17,
+        "large/business": 2340.16,
+        "large/free": 1716.41
+      },
+      "opportunity": {
+        "all": 2045.16,
+        "small": 729.68,
+        "mid": 1586.26,
+        "large": 3807.02,
+        "business": 2077.61,
+        "free": 1541.74,
+        "small/business": 741.26,
+        "small/free": 550.07,
+        "mid/business": 1611.43,
+        "mid/free": 1195.8,
+        "large/business": 3867.42,
+        "large/free": 2869.91
+      }
+    },
+    "FR": {
+      "lead": {
+        "all": 168.58,
+        "small": 60.15,
+        "mid": 130.75,
+        "large": 313.81,
+        "business": 191.82,
+        "free": 52.36,
+        "small/business": 68.44,
+        "small/free": 18.68,
+        "mid/business": 148.78,
+        "mid/free": 40.61,
+        "large/business": 357.06,
+        "large/free": 97.47
+      },
+      "mql": {
+        "all": 430.25,
+        "small": 153.5,
+        "mid": 333.71,
+        "large": 800.89,
+        "business": 440.43,
+        "free": 302.21,
+        "small/business": 157.14,
+        "small/free": 107.82,
+        "mid/business": 341.61,
+        "mid/free": 234.4,
+        "large/business": 819.85,
+        "large/free": 562.55
+      },
+      "demo": {
+        "all": 1215.89,
+        "small": 433.81,
+        "mid": 943.06,
+        "large": 2263.34,
+        "business": 1239.76,
+        "free": 898.83,
+        "small/business": 442.32,
+        "small/free": 320.69,
+        "mid/business": 961.57,
+        "mid/free": 697.14,
+        "large/business": 2307.78,
+        "large/free": 1673.14
+      },
+      "opportunity": {
+        "all": 2018.88,
+        "small": 720.3,
+        "mid": 1565.88,
+        "large": 3758.1,
+        "business": 2056.3,
+        "free": 1514.15,
+        "small/business": 733.65,
+        "small/free": 540.22,
+        "mid/business": 1594.89,
+        "mid/free": 1174.4,
+        "large/business": 3827.75,
+        "large/free": 2818.56
+      }
+    },
+    "ES": {
+      "lead": {
+        "all": 170.19,
+        "small": 60.72,
+        "mid": 132.0,
+        "large": 316.8,
+        "business": 196.49,
+        "free": 52.22,
+        "small/business": 70.11,
+        "small/free": 18.63,
+        "mid/business": 152.4,
+        "mid/free": 40.5,
+        "large/business": 365.77,
+        "large/free": 97.2
+      },
+      "mql": {
+        "all": 446.86,
+        "small": 159.43,
+        "mid": 346.59,
+        "large": 831.82,
+        "business": 458.89,
+        "free": 309.77,
+        "small/business": 163.73,
+        "small/free": 110.52,
+        "mid/business": 355.92,
+        "mid/free": 240.27,
+        "large/business": 854.22,
+        "large/free": 576.64
+      },
+      "demo": {
+        "all": 1207.58,
+        "small": 430.84,
+        "mid": 936.61,
+        "large": 2247.87,
+        "business": 1233.88,
+        "free": 888.11,
+        "small/business": 440.23,
+        "small/free": 316.86,
+        "mid/business": 957.01,
+        "mid/free": 688.83,
+        "large/business": 2296.83,
+        "large/free": 1653.2
+      },
+      "opportunity": {
+        "all": 2008.75,
+        "small": 716.69,
+        "mid": 1558.02,
+        "large": 3739.24,
+        "business": 2049.64,
+        "free": 1502.84,
+        "small/business": 731.27,
+        "small/free": 536.19,
+        "mid/business": 1589.73,
+        "mid/free": 1165.63,
+        "large/business": 3815.35,
+        "large/free": 2797.5
+      }
+    },
+    "IT": {
+      "lead": {
+        "all": 144.32,
+        "small": 51.49,
+        "mid": 111.94,
+        "large": 268.65,
+        "business": 168.48,
+        "free": 44.73,
+        "small/business": 60.11,
+        "small/free": 15.96,
+        "mid/business": 130.67,
+        "mid/free": 34.7,
+        "large/business": 313.62,
+        "large/free": 83.27
+      },
+      "mql": {
+        "all": 393.4,
+        "small": 140.36,
+        "mid": 305.13,
+        "large": 732.31,
+        "business": 404.97,
+        "free": 272.52,
+        "small/business": 144.49,
+        "small/free": 97.23,
+        "mid/business": 314.1,
+        "mid/free": 211.37,
+        "large/business": 753.85,
+        "large/free": 507.29
+      },
+      "demo": {
+        "all": 1190.34,
+        "small": 424.69,
+        "mid": 923.25,
+        "large": 2215.8,
+        "business": 1218.54,
+        "free": 875.77,
+        "small/business": 434.75,
+        "small/free": 312.46,
+        "mid/business": 945.11,
+        "mid/free": 679.26,
+        "large/business": 2268.28,
+        "large/free": 1630.22
+      },
+      "opportunity": {
+        "all": 1987.01,
+        "small": 708.93,
+        "mid": 1541.16,
+        "large": 3698.78,
+        "business": 2030.9,
+        "free": 1487.87,
+        "small/business": 724.59,
+        "small/free": 530.84,
+        "mid/business": 1575.19,
+        "mid/free": 1154.01,
+        "large/business": 3780.47,
+        "large/free": 2769.63
+      }
+    },
+    "BE": {
+      "lead": {
+        "all": 176.23,
+        "small": 62.87,
+        "mid": 136.68,
+        "large": 328.04,
+        "business": 199.28,
+        "free": 54.52,
+        "small/business": 71.1,
+        "small/free": 19.45,
+        "mid/business": 154.56,
+        "mid/free": 42.29,
+        "large/business": 370.95,
+        "large/free": 101.49
       },
       "mql": {
         "all": 438.61,
         "small": 156.49,
         "mid": 340.19,
         "large": 816.46,
-        "business": 447.98,
-        "free": 311.16,
-        "small/business": 159.83,
-        "small/free": 111.02,
-        "mid/business": 347.46,
-        "mid/free": 241.34,
-        "large/business": 833.9,
-        "large/free": 579.22
+        "business": 448.42,
+        "free": 308.43,
+        "small/business": 159.99,
+        "small/free": 110.04,
+        "mid/business": 347.8,
+        "mid/free": 239.22,
+        "large/business": 834.72,
+        "large/free": 574.13
       },
       "demo": {
-        "all": 1228.52,
-        "small": 438.31,
-        "mid": 952.85,
-        "large": 2286.85,
-        "business": 1250.66,
-        "free": 912.17,
-        "small/business": 446.21,
-        "small/free": 325.45,
-        "mid/business": 970.03,
-        "mid/free": 707.49,
-        "large/business": 2328.07,
-        "large/free": 1697.98
+        "all": 1228.21,
+        "small": 438.2,
+        "mid": 952.62,
+        "large": 2286.28,
+        "business": 1251.07,
+        "free": 908.05,
+        "small/business": 446.36,
+        "small/free": 323.98,
+        "mid/business": 970.35,
+        "mid/free": 704.3,
+        "large/business": 2328.84,
+        "large/free": 1690.31
       },
       "opportunity": {
-        "all": 2034.42,
-        "small": 725.85,
-        "mid": 1577.93,
-        "large": 3787.03,
-        "business": 2069.24,
-        "free": 1530.14,
-        "small/business": 738.27,
-        "small/free": 545.93,
-        "mid/business": 1604.93,
-        "mid/free": 1186.8,
-        "large/business": 3851.84,
-        "large/free": 2848.32
-      }
-    },
-    "FR": {
-      "lead": {
-        "all": 174.5,
-        "small": 62.26,
-        "mid": 135.34,
-        "large": 324.82,
-        "business": 198.14,
-        "free": 53.64,
-        "small/business": 70.69,
-        "small/free": 19.14,
-        "mid/business": 153.68,
-        "mid/free": 41.61,
-        "large/business": 368.84,
-        "large/free": 99.86
-      },
-      "mql": {
-        "all": 438.36,
-        "small": 156.4,
-        "mid": 340.0,
-        "large": 815.99,
-        "business": 448.58,
-        "free": 306.49,
-        "small/business": 160.05,
-        "small/free": 109.35,
-        "mid/business": 347.93,
-        "mid/free": 237.72,
-        "large/business": 835.02,
-        "large/free": 570.53
-      },
-      "demo": {
-        "all": 1229.87,
-        "small": 438.8,
-        "mid": 953.9,
-        "large": 2289.37,
-        "business": 1253.55,
-        "free": 906.5,
-        "small/business": 447.25,
-        "small/free": 323.42,
-        "mid/business": 972.27,
-        "mid/free": 703.09,
-        "large/business": 2333.46,
-        "large/free": 1687.42
-      },
-      "opportunity": {
-        "all": 2036.06,
-        "small": 726.43,
-        "mid": 1579.2,
-        "large": 3790.07,
-        "business": 2072.99,
-        "free": 1523.59,
-        "small/business": 739.61,
-        "small/free": 543.59,
-        "mid/business": 1607.84,
-        "mid/free": 1181.72,
-        "large/business": 3858.82,
-        "large/free": 2836.13
-      }
-    },
-    "ES": {
-      "lead": {
-        "all": 182.33,
-        "small": 65.05,
-        "mid": 141.42,
-        "large": 339.4,
-        "business": 206.48,
-        "free": 56.75,
-        "small/business": 73.67,
-        "small/free": 20.25,
-        "mid/business": 160.15,
-        "mid/free": 44.01,
-        "large/business": 384.36,
-        "large/free": 105.63
-      },
-      "mql": {
-        "all": 457.48,
-        "small": 163.22,
-        "mid": 354.83,
-        "large": 851.59,
-        "business": 467.86,
-        "free": 322.31,
-        "small/business": 166.92,
-        "small/free": 114.99,
-        "mid/business": 362.88,
-        "mid/free": 249.99,
-        "large/business": 870.9,
-        "large/free": 599.97
-      },
-      "demo": {
-        "all": 1223.0,
-        "small": 436.34,
-        "mid": 948.57,
-        "large": 2276.58,
-        "business": 1246.1,
-        "free": 905.37,
-        "small/business": 444.59,
-        "small/free": 323.02,
-        "mid/business": 966.5,
-        "mid/free": 702.22,
-        "large/business": 2319.59,
-        "large/free": 1685.32
-      },
-      "opportunity": {
-        "all": 2027.68,
-        "small": 723.44,
-        "mid": 1572.7,
-        "large": 3774.48,
-        "business": 2063.92,
-        "free": 1522.15,
-        "small/business": 736.37,
-        "small/free": 543.08,
-        "mid/business": 1600.8,
-        "mid/free": 1180.6,
-        "large/business": 3841.93,
-        "large/free": 2833.45
-      }
-    },
-    "IT": {
-      "lead": {
-        "all": 162.32,
-        "small": 57.91,
-        "mid": 125.9,
-        "large": 302.15,
-        "business": 184.41,
-        "free": 50.3,
-        "small/business": 65.79,
-        "small/free": 17.95,
-        "mid/business": 143.03,
-        "mid/free": 39.02,
-        "large/business": 343.27,
-        "large/free": 93.64
-      },
-      "mql": {
-        "all": 411.12,
-        "small": 146.68,
-        "mid": 318.87,
-        "large": 765.29,
-        "business": 420.72,
-        "free": 288.71,
-        "small/business": 150.1,
-        "small/free": 103.01,
-        "mid/business": 326.31,
-        "mid/free": 223.93,
-        "large/business": 783.16,
-        "large/free": 537.43
-      },
-      "demo": {
-        "all": 1219.26,
-        "small": 435.01,
-        "mid": 945.68,
-        "large": 2269.62,
-        "business": 1242.86,
-        "free": 901.21,
-        "small/business": 443.43,
-        "small/free": 321.54,
-        "mid/business": 963.98,
-        "mid/free": 698.99,
-        "large/business": 2313.55,
-        "large/free": 1677.58
-      },
-      "opportunity": {
-        "all": 2023.42,
-        "small": 721.92,
-        "mid": 1569.39,
-        "large": 3766.54,
-        "business": 2060.38,
-        "free": 1517.45,
-        "small/business": 735.11,
-        "small/free": 541.4,
-        "mid/business": 1598.06,
-        "mid/free": 1176.95,
-        "large/business": 3835.34,
-        "large/free": 2824.69
-      }
-    },
-    "BE": {
-      "lead": {
-        "all": 177.78,
-        "small": 63.43,
-        "mid": 137.89,
-        "large": 330.93,
-        "business": 200.64,
-        "free": 55.13,
-        "small/business": 71.58,
-        "small/free": 19.67,
-        "mid/business": 155.62,
-        "mid/free": 42.76,
-        "large/business": 373.48,
-        "large/free": 102.62
-      },
-      "mql": {
-        "all": 440.36,
-        "small": 157.11,
-        "mid": 341.55,
-        "large": 819.72,
-        "business": 450.03,
-        "free": 310.17,
-        "small/business": 160.56,
-        "small/free": 110.66,
-        "mid/business": 349.05,
-        "mid/free": 240.58,
-        "large/business": 837.72,
-        "large/free": 577.38
-      },
-      "demo": {
-        "all": 1231.51,
-        "small": 439.38,
-        "mid": 955.17,
-        "large": 2292.42,
-        "business": 1254.1,
-        "free": 910.95,
-        "small/business": 447.44,
-        "small/free": 325.01,
-        "mid/business": 972.7,
-        "mid/free": 706.55,
-        "large/business": 2334.48,
-        "large/free": 1695.71
-      },
-      "opportunity": {
-        "all": 2038.54,
-        "small": 727.32,
-        "mid": 1581.12,
-        "large": 3794.69,
-        "business": 2073.93,
-        "free": 1528.96,
-        "small/business": 739.94,
-        "small/free": 545.51,
-        "mid/business": 1608.57,
-        "mid/free": 1185.89,
-        "large/business": 3860.57,
-        "large/free": 2846.13
+        "all": 2034.8,
+        "small": 725.98,
+        "mid": 1578.22,
+        "large": 3787.74,
+        "business": 2070.59,
+        "free": 1525.95,
+        "small/business": 738.75,
+        "small/free": 544.43,
+        "mid/business": 1605.98,
+        "mid/free": 1183.55,
+        "large/business": 3854.36,
+        "large/free": 2840.52
       }
     },
     "NL": {
       "lead": {
-        "all": 178.7,
-        "small": 63.76,
-        "mid": 138.6,
-        "large": 332.64,
-        "business": 201.11,
-        "free": 55.36,
-        "small/business": 71.75,
-        "small/free": 19.75,
-        "mid/business": 155.99,
-        "mid/free": 42.93,
-        "large/business": 374.37,
-        "large/free": 103.04
+        "all": 178.66,
+        "small": 63.74,
+        "mid": 138.57,
+        "large": 332.57,
+        "business": 201.37,
+        "free": 55.2,
+        "small/business": 71.84,
+        "small/free": 19.69,
+        "mid/business": 156.18,
+        "mid/free": 42.81,
+        "large/business": 374.84,
+        "large/free": 102.75
       },
       "mql": {
-        "all": 440.28,
-        "small": 157.08,
-        "mid": 341.49,
-        "large": 819.56,
-        "business": 449.67,
-        "free": 310.57,
-        "small/business": 160.44,
-        "small/free": 110.81,
-        "mid/business": 348.77,
-        "mid/free": 240.88,
-        "large/business": 837.05,
-        "large/free": 578.12
+        "all": 441.06,
+        "small": 157.36,
+        "mid": 342.09,
+        "large": 821.03,
+        "business": 450.63,
+        "free": 310.41,
+        "small/business": 160.78,
+        "small/free": 110.75,
+        "mid/business": 349.51,
+        "mid/free": 240.76,
+        "large/business": 838.83,
+        "large/free": 577.83
       },
       "demo": {
-        "all": 1232.45,
-        "small": 439.72,
-        "mid": 955.91,
-        "large": 2294.18,
-        "business": 1254.51,
-        "free": 911.87,
-        "small/business": 447.59,
-        "small/free": 325.34,
-        "mid/business": 973.02,
-        "mid/free": 707.26,
-        "large/business": 2335.25,
-        "large/free": 1697.43
+        "all": 1234.13,
+        "small": 440.31,
+        "mid": 957.21,
+        "large": 2297.29,
+        "business": 1256.5,
+        "free": 912.08,
+        "small/business": 448.3,
+        "small/free": 325.41,
+        "mid/business": 974.56,
+        "mid/free": 707.42,
+        "large/business": 2338.94,
+        "large/free": 1697.81
       },
       "opportunity": {
-        "all": 2040.75,
-        "small": 728.1,
-        "mid": 1582.84,
-        "large": 3798.81,
-        "business": 2075.37,
-        "free": 1530.46,
-        "small/business": 740.46,
-        "small/free": 546.04,
-        "mid/business": 1609.69,
-        "mid/free": 1187.05,
-        "large/business": 3863.25,
-        "large/free": 2848.91
+        "all": 2042.36,
+        "small": 728.68,
+        "mid": 1584.08,
+        "large": 3801.8,
+        "business": 2077.39,
+        "free": 1530.49,
+        "small/business": 741.18,
+        "small/free": 546.05,
+        "mid/business": 1611.26,
+        "mid/free": 1187.07,
+        "large/business": 3867.01,
+        "large/free": 2848.98
       }
     }
   },
   "response_curves": {
-    "formula": "expected leads per day in a week = a * (mean daily spend that week) ** b",
+    "formula": "expected leads per day in a week = a * (mean daily spend that week) ** b * (demand index that week) ** demand_exponent",
     "campaigns": {
       "de_google_search_brand": {
-        "a": 0.169308,
-        "b": 0.35,
-        "reference_daily_spend_eur": 32.05
+        "a": 0.017778,
+        "b": 1.0,
+        "demand_exponent": 0.0,
+        "incremental_share": 0.15,
+        "spend_set_by_demand": true,
+        "reference_daily_spend_eur": 33.22
       },
       "de_google_search_generic": {
-        "a": 0.035719,
+        "a": 0.036171,
         "b": 0.65,
-        "reference_daily_spend_eur": 228.94
+        "demand_exponent": 0.35,
+        "incremental_share": 1.0,
+        "spend_set_by_demand": false,
+        "reference_daily_spend_eur": 237.32
       },
       "de_google_pmax": {
-        "a": 0.028179,
+        "a": 0.028485,
         "b": 0.7,
-        "reference_daily_spend_eur": 122.1
+        "demand_exponent": 1.0,
+        "incremental_share": 1.0,
+        "spend_set_by_demand": false,
+        "reference_daily_spend_eur": 126.57
       },
       "de_meta": {
-        "a": 0.027041,
+        "a": 0.01949,
         "b": 0.75,
-        "reference_daily_spend_eur": 106.33
+        "demand_exponent": 1.0,
+        "incremental_share": 1.0,
+        "spend_set_by_demand": false,
+        "reference_daily_spend_eur": 110.22
       },
       "de_linkedin": {
-        "a": 0.008239,
+        "a": 0.009763,
         "b": 0.8,
-        "reference_daily_spend_eur": 199.43
+        "demand_exponent": 1.0,
+        "incremental_share": 1.0,
+        "spend_set_by_demand": false,
+        "reference_daily_spend_eur": 206.73
       },
       "de_microsoft_search": {
-        "a": 0.0301,
+        "a": 0.030536,
         "b": 0.6,
-        "reference_daily_spend_eur": 52.91
+        "demand_exponent": 0.4,
+        "incremental_share": 1.0,
+        "spend_set_by_demand": false,
+        "reference_daily_spend_eur": 54.85
       },
       "fr_google_search_brand": {
-        "a": 0.165335,
-        "b": 0.35,
+        "a": 0.020202,
+        "b": 1.0,
+        "demand_exponent": 0.0,
+        "incremental_share": 0.15,
+        "spend_set_by_demand": true,
         "reference_daily_spend_eur": 25.38
       },
       "fr_google_search_generic": {
         "a": 0.037409,
         "b": 0.65,
+        "demand_exponent": 0.35,
+        "incremental_share": 1.0,
+        "spend_set_by_demand": false,
         "reference_daily_spend_eur": 181.32
       },
       "fr_google_pmax": {
         "a": 0.029858,
         "b": 0.7,
+        "demand_exponent": 1.0,
+        "incremental_share": 1.0,
+        "spend_set_by_demand": false,
         "reference_daily_spend_eur": 96.7
       },
       "fr_meta": {
         "a": 0.028989,
         "b": 0.75,
+        "demand_exponent": 1.0,
+        "incremental_share": 1.0,
+        "spend_set_by_demand": false,
         "reference_daily_spend_eur": 84.21
       },
       "fr_linkedin": {
         "a": 0.008936,
         "b": 0.8,
+        "demand_exponent": 1.0,
+        "incremental_share": 1.0,
+        "spend_set_by_demand": false,
         "reference_daily_spend_eur": 157.95
       },
       "es_google_search_brand": {
-        "a": 0.132608,
-        "b": 0.35,
-        "reference_daily_spend_eur": 11.08
+        "a": 0.027778,
+        "b": 1.0,
+        "demand_exponent": 0.0,
+        "incremental_share": 0.15,
+        "spend_set_by_demand": true,
+        "reference_daily_spend_eur": 10.07
       },
       "es_google_search_generic": {
-        "a": 0.038479,
+        "a": 0.037216,
         "b": 0.65,
-        "reference_daily_spend_eur": 79.12
+        "demand_exponent": 0.35,
+        "incremental_share": 1.0,
+        "spend_set_by_demand": false,
+        "reference_daily_spend_eur": 71.93
       },
       "es_google_pmax": {
-        "a": 0.032012,
+        "a": 0.03111,
         "b": 0.7,
-        "reference_daily_spend_eur": 42.2
+        "demand_exponent": 1.0,
+        "incremental_share": 1.0,
+        "spend_set_by_demand": false,
+        "reference_daily_spend_eur": 38.36
       },
       "es_meta": {
-        "a": 0.032396,
+        "a": 0.052722,
         "b": 0.75,
-        "reference_daily_spend_eur": 36.75
+        "demand_exponent": 1.0,
+        "incremental_share": 1.0,
+        "spend_set_by_demand": false,
+        "reference_daily_spend_eur": 33.41
       },
       "es_linkedin": {
-        "a": 0.010409,
+        "a": 0.006809,
         "b": 0.8,
-        "reference_daily_spend_eur": 68.92
+        "demand_exponent": 1.0,
+        "incremental_share": 1.0,
+        "spend_set_by_demand": false,
+        "reference_daily_spend_eur": 62.66
       },
       "it_google_search_brand": {
-        "a": 0.132608,
-        "b": 0.35,
-        "reference_daily_spend_eur": 11.08
+        "a": 0.027778,
+        "b": 1.0,
+        "demand_exponent": 0.0,
+        "incremental_share": 0.15,
+        "spend_set_by_demand": true,
+        "reference_daily_spend_eur": 10.07
       },
       "it_google_search_generic": {
-        "a": 0.038479,
+        "a": 0.037216,
         "b": 0.65,
-        "reference_daily_spend_eur": 79.12
+        "demand_exponent": 0.35,
+        "incremental_share": 1.0,
+        "spend_set_by_demand": false,
+        "reference_daily_spend_eur": 71.93
       },
       "it_google_pmax": {
-        "a": 0.032012,
+        "a": 0.03111,
         "b": 0.7,
-        "reference_daily_spend_eur": 42.2
+        "demand_exponent": 1.0,
+        "incremental_share": 1.0,
+        "spend_set_by_demand": false,
+        "reference_daily_spend_eur": 38.36
       },
       "it_meta": {
-        "a": 0.032396,
+        "a": 0.052722,
         "b": 0.75,
-        "reference_daily_spend_eur": 36.75
+        "demand_exponent": 1.0,
+        "incremental_share": 1.0,
+        "spend_set_by_demand": false,
+        "reference_daily_spend_eur": 33.41
       },
       "it_linkedin": {
-        "a": 0.010409,
+        "a": 0.006809,
         "b": 0.8,
-        "reference_daily_spend_eur": 68.92
+        "demand_exponent": 1.0,
+        "incremental_share": 1.0,
+        "spend_set_by_demand": false,
+        "reference_daily_spend_eur": 62.66
       },
       "be_google_search_brand": {
-        "a": 0.094231,
-        "b": 0.35,
+        "a": 0.022222,
+        "b": 1.0,
+        "demand_exponent": 0.0,
+        "incremental_share": 0.15,
+        "spend_set_by_demand": true,
         "reference_daily_spend_eur": 9.23
       },
       "be_google_search_generic": {
         "a": 0.02888,
         "b": 0.65,
+        "demand_exponent": 0.35,
+        "incremental_share": 1.0,
+        "spend_set_by_demand": false,
         "reference_daily_spend_eur": 65.93
       },
       "be_google_pmax": {
         "a": 0.024247,
         "b": 0.7,
+        "demand_exponent": 1.0,
+        "incremental_share": 1.0,
+        "spend_set_by_demand": false,
         "reference_daily_spend_eur": 35.16
       },
       "be_meta": {
         "a": 0.024762,
         "b": 0.75,
+        "demand_exponent": 1.0,
+        "incremental_share": 1.0,
+        "spend_set_by_demand": false,
         "reference_daily_spend_eur": 30.62
       },
       "be_linkedin": {
         "a": 0.008029,
         "b": 0.8,
+        "demand_exponent": 1.0,
+        "incremental_share": 1.0,
+        "spend_set_by_demand": false,
         "reference_daily_spend_eur": 57.44
       },
       "nl_google_search_brand": {
-        "a": 0.057185,
-        "b": 0.35,
-        "reference_daily_spend_eur": 5.31
+        "a": 0.019324,
+        "b": 1.0,
+        "demand_exponent": 0.0,
+        "incremental_share": 0.15,
+        "spend_set_by_demand": true,
+        "reference_daily_spend_eur": 5.18
       },
       "nl_google_search_generic": {
-        "a": 0.020691,
+        "a": 0.020515,
         "b": 0.65,
-        "reference_daily_spend_eur": 37.91
+        "demand_exponent": 0.35,
+        "incremental_share": 1.0,
+        "spend_set_by_demand": false,
+        "reference_daily_spend_eur": 37.0
       },
       "nl_google_pmax": {
-        "a": 0.017859,
+        "a": 0.017729,
         "b": 0.7,
-        "reference_daily_spend_eur": 20.22
+        "demand_exponent": 1.0,
+        "incremental_share": 1.0,
+        "spend_set_by_demand": false,
+        "reference_daily_spend_eur": 19.73
       },
       "nl_meta": {
-        "a": 0.01875,
+        "a": 0.018636,
         "b": 0.75,
-        "reference_daily_spend_eur": 17.61
+        "demand_exponent": 1.0,
+        "incremental_share": 1.0,
+        "spend_set_by_demand": false,
+        "reference_daily_spend_eur": 17.18
       },
       "nl_linkedin": {
-        "a": 0.00625,
+        "a": 0.007318,
         "b": 0.8,
-        "reference_daily_spend_eur": 33.03
+        "demand_exponent": 1.0,
+        "incremental_share": 1.0,
+        "spend_set_by_demand": false,
+        "reference_daily_spend_eur": 32.23
       }
     }
   }
