@@ -131,7 +131,7 @@ def by_channel(data: Dataset, values: Values, config: dict) -> list[dict]:
     for (platform, channel), row in sorted(rows.items()):
         # 80 % range of what chance alone would give if the values were right.
         spread = 1.2816 * row["variance"] ** 0.5
-        low, high = row["predicted"] - spread, row["predicted"] + spread
+        low, high = max(0.0, row["predicted"] - spread), row["predicted"] + spread
         out.append(
             dict(
                 platform=platform,

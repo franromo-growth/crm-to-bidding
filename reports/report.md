@@ -192,7 +192,7 @@ The values do not look at where a lead came from: the same company is worth the 
 | Google Ads | Search, brand | 810 | 23 | 145,393 € | 165,600 € | 1.14 | 92,428 € to 198,358 € | As expected |
 | Google Ads | Search, generic | 1,871 | 55 | 331,450 € | 344,400 € | 1.04 | 251,442 € to 411,457 € | As expected |
 | LinkedIn | LinkedIn | 847 | 25 | 157,551 € | 162,000 € | 1.03 | 102,422 € to 212,681 € | As expected |
-| LinkedIn | LinkedIn retargeting | 56 | 2 | 11,493 € | 4,800 € | 0.42 | -4,426 € to 27,412 € | As expected |
+| LinkedIn | LinkedIn retargeting | 56 | 2 | 11,493 € | 4,800 € | 0.42 | 0 € to 27,412 € | As expected |
 | Meta | Meta | 1,515 | 17 | 229,818 € | 115,200 € | 0.50 | 163,622 € to 296,015 € | Below |
 | Meta | Meta retargeting | 238 | 6 | 37,355 € | 40,800 € | 1.09 | 11,574 € to 63,137 € | As expected |
 | Microsoft Ads | Search | 140 | 3 | 28,093 € | 38,400 € | 1.37 | 4,291 € to 51,896 € | As expected |
