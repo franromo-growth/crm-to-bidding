@@ -19,8 +19,8 @@ bid-stage recommendation reads them.
 | Without click ID | SHA-256 of the email | SHA-256 of the email or phone | SHA-256 of the email or phone | SHA-256 of the email |
 | Oldest conversion accepted | 90 days after the click, 63 with email only | 90 days | 7 days | 90 days; 30 to count for optimisation |
 | Events per request | 2,000 | 1,000 | 1,000 | Not stated in the schema page |
-| Volume needed | 15 conversions in 30 days | 30 conversions in 30 days | 200 leads a month, stage within 28 days, reached by 1% to 40% of leads | 5 qualified leads in two weeks (a recommendation) |
-| Bids on the value | Yes | Yes | Not documented for CRM stages | No, the value feeds reporting |
+| Volume needed | Target ROAS: 15 conversions in 30 days on the conversion action. Maximize conversion value: none | 30 conversions in 30 days | 200 leads a month, stage within 28 days, reached by 1% to 40% of leads | 5 qualified leads in two weeks (a recommendation) |
+| Bids on the value | Yes | Yes | Not documented for CRM stages | Yes, with the Conversion value goal; not confirmed for CRM stages |
 
 ## Google Ads
 
@@ -126,8 +126,16 @@ Sources:
   a stage that happens within 28 days of the lead and that 1% to 40% of
   leads reach. Value optimisation exists for the Sales objective; whether it
   can run on CRM stage events is not documented.
+- **Learning.** An ad set leaves the learning phase after about 50 results in
+  the week after its last significant edit, and is marked Learning limited
+  when it is unlikely to get them. That count is per ad set, whatever the
+  stage, so a small account reaches it only with few ad sets and a frequent
+  optimisation event.
 
 Sources:
+[About the learning phase](https://www.facebook.com/business/help/112167992830700),
+[About learning limited](https://www.facebook.com/business/help/269269737396981)
+(both read through search results on 11 December 2026),
 [Conversion Leads integration](https://developers.facebook.com/documentation/ads-commerce/conversions-api/conversion-leads-integration),
 [payload specification](https://developers.facebook.com/documentation/ads-commerce/conversions-api/conversion-leads-integration/payload-specification),
 [customer information parameters](https://developers.facebook.com/documentation/ads-commerce/conversions-api/parameters/customer-information-parameters),
@@ -147,8 +155,11 @@ Sources:
 - **Time limits.** The event must be within the past 90 days. To be used for
   optimisation, qualified leads must be shared within 30 days.
 - **Volume and bidding.** LinkedIn recommends five or more qualified leads
-  within two weeks. No bidding on value is documented: the value is used to
-  report ROAS.
+  within two weeks. A Conversion value optimisation goal exists, with
+  Maximum delivery bidding (Marketing Solutions Help, "Conversion value
+  optimization goal", read 11 December 2026). Whether it optimises on a CRM
+  stage sent through the Conversions API, rather than a website conversion,
+  was not confirmed. The report treats LinkedIn as able to use the value.
 
 Sources:
 [Conversions API](https://learn.microsoft.com/en-us/linkedin/marketing/integrations/ads-reporting/conversions-api),
@@ -157,8 +168,6 @@ Sources:
 
 ## Open points
 
-- Meta's learning phase is widely quoted as about 50 optimisation events per
-  ad set in a week. The help page could not be read, so the figure is not used.
 - Tallybrook's leads come from website forms, not instant forms. The
   Conversion Leads requirements are applied here as the closest documented
   rule.

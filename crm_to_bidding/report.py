@@ -171,28 +171,36 @@ def build(results: dict, truth: dict | None) -> str:
             for stage, found in by_stage.items()
         ]
         line = f"- Stage to optimise towards in {_platform(platform)}: {'; '.join(parts)}."
+        at_floor = [
+            f"{STAGE_NAME[c['floor']]} in {m}"
+            for m in markets
+            if (c := plan["markets"].get(m)) and c["floor"] and c["floor"] != c["primary"]
+        ]
+        if at_floor:
+            line += f" Only at the floor, not chosen: {', '.join(at_floor)}."
         if platform == "meta_ads":
             line += (
                 " The rule applied is Meta's for instant forms, the closest one documented; "
                 "Tallybrook's leads come from website forms."
             )
         own = [
-            c["primary"]
+            c
             for m in markets
             if m in plan["markets"] and len(plan["markets"][m]["campaigns"]) > 1
             for c in plan["markets"][m]["campaigns"].values()
         ]
-        if plan["rule"]["bids_on_value"] and own:
+        if platform == "google_ads" and own:
+            roomy = sum(c["primary"] is not None for c in own)
+            floor_only = sum(c["primary"] is None and c["floor"] is not None for c in own)
             line = (
                 f"- Stage to optimise towards in {_platform(platform)}: as the account is "
-                f"built, each campaign on its own bid strategy, {sum(p is None for p in own)} "
-                f"of {len(own)} campaigns do not reach the minimum volume even on leads, and "
-                "none reaches a deeper stage. Pooling volume would change that: "
-                + "; ".join(
-                    f"{g['short']} reaches {STAGE_NAME[g['primary']]}"
-                    for g in plan["groupings"]
-                    if g["primary"] and g["primary"] != "lead"
-                )
+                f"built, each campaign on its own bid strategy, {roomy} of {len(own)} "
+                f"campaigns have leads with room above the working minimum, {floor_only} "
+                f"reach only the floor and {len(own) - roomy - floor_only} fall below it. "
+                "None reaches a deeper stage. Below the room, a campaign can still maximise "
+                "conversion value with no target; a value target would learn from too "
+                "little. Pooling volume would change that: "
+                + "; ".join(f"{g['short']} reaches {_bid_on(g)}" for g in plan["groupings"])
                 + ". Section 2 gives the count and what each grouping costs."
             )
         out.append(line)
@@ -206,17 +214,18 @@ def build(results: dict, truth: dict | None) -> str:
         if gap:
             line += (
                 f" Since then, {eur(gap['excess_value'])} of MQL value from "
-                f"{' and '.join(_platform(x) for x in euros['platforms'] if x in stage_plan)} "
+                f"{_join([_platform(x) for x in euros['platforms'] if x in stage_plan])} "
                 "leads could not be sent back. That is conversion value, not revenue: a "
                 "measure of how much signal is missing."
             )
         for platform, plan in stage_plan.items():
             chosen = plan["markets"].get(market)
-            if chosen and chosen["primary"] != chosen["primary_if_all_tracked"]:
+            if chosen and chosen["floor"] != chosen["floor_if_all_tracked"]:
                 line += (
-                    f" With every conversion tracked, {market} would just reach the volume "
-                    f"to optimise towards {STAGE_NAME[chosen['primary_if_all_tracked']]} in "
-                    f"{_platform(platform)}."
+                    f" With every conversion tracked, {market} would just reach the floor "
+                    f"for {STAGE_NAME[chosen['floor_if_all_tracked']]} in "
+                    f"{_platform(platform)}: not enough to switch, and the missing click "
+                    "IDs put it further away."
                 )
         out.append(line)
     for platform in sorted({t["platform"] for t in flagged}):
@@ -329,8 +338,13 @@ def build(results: dict, truth: dict | None) -> str:
         "where a market runs one campaign per platform. In Google Ads it is not, so for "
         "Google read the column as a ceiling: the count per campaign, and the groupings the "
         "account could adopt, follow. "
-        "What each platform asks for is a minimum to be eligible, not the volume at which "
-        "bidding is stable (sources in `docs/platforms.md`):",
+        "For Google the figure is a working minimum per bid strategy, chosen here: "
+        "Google's own floor for Target ROAS counts the conversion action across the "
+        "account, and Maximize conversion value has none. For the other platforms it is "
+        "what each one asks for. None of them is the volume at which bidding is stable "
+        "(sources in `docs/platforms.md`), so a stage is chosen only with half as much "
+        "again: one month 30% below normal should not push it under the line. A stage that "
+        "reaches only the floor is shown, and not chosen:",
         "",
     ]
     out += table(
@@ -347,8 +361,7 @@ def build(results: dict, truth: dict | None) -> str:
             if market not in plan["markets"]:
                 row.append("Not active")
                 continue
-            primary = plan["markets"][market]["primary"]
-            row.append(STAGE_NAME[primary] if primary else "Too little volume")
+            row.append(_bid_on(plan["markets"][market], "Too little volume"))
         rows.append(row)
     out += table(["Market"] + [_platform(p) for p in stage_plan], rows)
     meta = stage_plan.get("meta_ads")
@@ -360,20 +373,41 @@ def build(results: dict, truth: dict | None) -> str:
             "worth sending, for measurement.",
             "",
         ]
+    if meta and "learning_results_per_week" in meta["rule"]:
+        weekly = {
+            campaign: own["stages"][0]["per_30_days"] * 7 / 30
+            for m in meta["markets"].values()
+            for campaign, own in m["campaigns"].items()
+        }
+        busiest = max(weekly, key=weekly.get)
+        out += [
+            f"Meta also needs about {meta['rule']['learning_results_per_week']} results per ad "
+            "set in the week after a significant edit to leave its learning phase. The "
+            f"whole account brings {meta['account_leads_per_month'] * 7 / 30.4:.0f} leads a "
+            f"week, spread over {len(weekly)} campaigns; the busiest, `{busiest}`, brings "
+            f"{weekly[busiest]:.0f}. Even one ad set for the whole account would stay in "
+            "Learning limited. Consolidating as far as the languages allow still helps, "
+            "because each ad set learns from more, and the lead stays the event to optimise "
+            "for. An earlier event, such as a form started, would leave learning and teach "
+            "Meta to find people who start forms. Meta is then judged on the CRM's cost per "
+            "qualified lead, not on its delivery status. This report counts it and does not "
+            "model it.",
+            "",
+        ]
     for platform, plan in stage_plan.items():
         for market in markets:
             chosen = plan["markets"].get(market)
-            if chosen and chosen["primary"] != chosen["primary_if_all_tracked"]:
+            if chosen and chosen["floor"] != chosen["floor_if_all_tracked"]:
                 deeper = next(
-                    r for r in chosen["stages"] if r["stage"] == chosen["primary_if_all_tracked"]
+                    r for r in chosen["stages"] if r["stage"] == chosen["floor_if_all_tracked"]
                 )
                 out += [
                     f"{market} in {_platform(platform)}: with every conversion tracked it would "
-                    f"reach {STAGE_NAME[chosen['primary_if_all_tracked']]}, by a narrow margin "
+                    f"just reach the floor for {STAGE_NAME[chosen['floor_if_all_tracked']]} "
                     f"({deeper['per_period_if_tracked']:.1f} conversions against the "
-                    f"{plan['rule']['min_conversions']} needed; it receives "
-                    f"{deeper['per_period']:.1f}). Missing click IDs (section 3) leave it one "
-                    "stage short.",
+                    f"{plan['rule']['min_conversions']} of the floor; it receives "
+                    f"{deeper['per_period']:.1f}). That would not be enough to switch, and the "
+                    "missing click IDs (section 3) put it further away.",
                     "",
                 ]
     for platform, plan in stage_plan.items():
@@ -391,12 +425,12 @@ def build(results: dict, truth: dict | None) -> str:
             chosen = plan["markets"][market]
             row = [market] + [f"{r['per_30_days']:.0f}" for r in chosen["stages"]]
             if chosen["primary"] is None:
-                row.append("None: too few conversions to bid on their value")
+                row.append(_bid_on(chosen, "None: too few conversions for a value target"))
             else:
                 picked = next(r for r in chosen["stages"] if r["stage"] == chosen["primary"])
                 row.append(
-                    f"{STAGE_NAME[chosen['primary']]} "
-                    f"(median {picked['median_delay_days']:.0f} days after the lead)"
+                    f"{_bid_on(chosen)}, "
+                    f"median {picked['median_delay_days']:.0f} days after the lead"
                 )
             rows.append(row)
         out += table(["Market"] + [STAGE_NAME[s] for s in STAGE_NAME] + ["Bid on"], rows)
@@ -413,24 +447,32 @@ def build(results: dict, truth: dict | None) -> str:
                         f"`{campaign}`",
                         f"{by_stage['lead']['per_period']:.1f}",
                         f"{by_stage['mql']['per_period']:.1f}",
-                        STAGE_NAME[own["primary"]] if own["primary"] else "None",
+                        _bid_on(own),
                     ]
                 )
-        if rows:
+        if rows and platform == "google_ads":
             needs = f"{plan['rule']['min_conversions']} in {plan['rule']['per_days']} days"
             out += [
                 f"The same count per campaign, for {_platform(platform)} ({needs} needed):",
                 "",
             ]
             out += table(["Campaign", "Leads", "MQLs", "Bid on, with its own strategy"], rows)
-            none = sum(r[3] == "None" for r in rows)
+            campaigns = [
+                own
+                for m in markets
+                if (c := plan["markets"].get(m)) and len(c["campaigns"]) > 1
+                for own in c["campaigns"].values()
+            ]
+            roomy = sum(c["primary"] is not None for c in campaigns)
+            floor_only = sum(c["primary"] is None and c["floor"] is not None for c in campaigns)
             out += [
                 "With each campaign on its own strategy, as the account is built, "
-                f"{len(rows) - none} of {len(rows)} campaigns can bid on the value of a lead, "
-                f"{none} do not reach "
-                "the minimum even on leads, and none reaches a deeper stage. For those "
-                f"{none}, value-based bidding is not available at all: they stay on a "
-                "volume strategy, with the value of each lead still sent for reporting.",
+                f"{roomy} of {len(rows)} campaigns have leads with room above the working "
+                f"minimum, {floor_only} reach only the floor and "
+                f"{len(rows) - roomy - floor_only} fall below it. None reaches a deeper "
+                "stage. Below the room they can still maximise conversion value with no "
+                "target, which Google allows at any volume; a value target would learn from "
+                "too little.",
                 "",
             ]
         if plan["groupings"]:
@@ -444,7 +486,7 @@ def build(results: dict, truth: dict | None) -> str:
                             g["name"],
                             str(g["campaigns"]),
                             *(f"{r['per_period']:.1f}" for r in g["stages"][:3]),
-                            STAGE_NAME[g["primary"]] if g["primary"] else "None",
+                            _bid_on(g),
                             g["cost"],
                         ]
                         for g in plan["groupings"]
@@ -547,7 +589,7 @@ def build(results: dict, truth: dict | None) -> str:
     ]
 
     # 4. Euros
-    bidders = " and ".join(_platform(x) for x in euros["platforms"] if x in stage_plan)
+    bidders = _join([_platform(x) for x in euros["platforms"] if x in stage_plan])
     if alarms:
         out += [
             "After the form is fixed, the weeks of the fault stay in the bidder's history. "
@@ -817,6 +859,18 @@ def build(results: dict, truth: dict | None) -> str:
     return "\n".join(out)
 
 
+def _bid_on(chosen: dict, none: str = "None") -> str:
+    """The stage chosen, and the deeper one that reaches only the floor, if any."""
+    text = STAGE_NAME[chosen["primary"]] if chosen["primary"] else none
+    if chosen["floor"] and chosen["floor"] != chosen["primary"]:
+        text += f" ({STAGE_NAME[chosen['floor']]} only at the floor)"
+    return text
+
+
+def _join(names: list[str]) -> str:
+    return names[0] if len(names) == 1 else ", ".join(names[:-1]) + " and " + names[-1]
+
+
 def _rule_text(rule: dict) -> str:
     parts = []
     if rule["min_conversions"] > 1:
@@ -890,8 +944,9 @@ def _truth_section(results: dict, truth: dict, markets: list[str]) -> list[str]:
             "Meta counts views",
             f"Reports {meta['reported_to_crm_ratio']:.2f} leads per CRM lead, "
             f"{meta['view_through_leads']} of them seen and not clicked",
-            f"Flagged at {meta_found:.2f}; "
-            f"{sum(t['view_through'] for t in meta_rows)} seen and not clicked",
+            f"Flagged at {meta_found:.2f}. The "
+            f"{sum(t['view_through'] for t in meta_rows)} seen and not clicked are read "
+            "from the platform's own column, not detected",
         ],
     ]
     out += table(["Planted problem", "Truth", "Found"], rows)

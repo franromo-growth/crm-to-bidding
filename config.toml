@@ -32,9 +32,18 @@ compare_with_days_ago = 91
 # Each platform asks for a different volume before it can learn from a stage.
 # Sources and access dates are in docs/platforms.md.
 lookback_days = 90
+# A stage is chosen only with room above the platform's floor: one month 30%
+# below normal should not push it under the line (15 / 0.7 is about 1.5 x 15).
+# A stage that reaches only the floor is reported, and not chosen.
+comfort = 1.5
 
 [bid_stage.platforms.google_ads]
-min_conversions = 15          # in per_days, for the conversion action used for bidding
+# A working minimum per bid strategy, chosen here. Google's own floor for
+# Target ROAS is 15 conversions in 30 days counted on the conversion action
+# across the account, and Maximize conversion value has none (Google Ads
+# Help, "About Target ROAS bidding", read 11 December 2026). A strategy
+# learns from the campaigns that share it, so the report counts per strategy.
+min_conversions = 15
 per_days = 30
 bids_on_value = true
 # Each campaign runs its own bid strategy unless it is grouped here. Two ways
@@ -70,6 +79,9 @@ min_account_leads_per_month = 200
 max_delay_days = 28           # the stage must happen within 28 days of the lead
 min_rate_from_lead = 0.01
 max_rate_from_lead = 0.40
+# An ad set leaves learning after about 50 results in the week after its last
+# significant edit (Meta Business Help, "About the learning phase").
+learning_results_per_week = 50
 bids_on_value = false
 value_use = "Not documented for CRM stages"
 
@@ -77,7 +89,11 @@ value_use = "Not documented for CRM stages"
 min_conversions = 5           # qualified leads in two weeks, a recommendation
 per_days = 14
 max_delay_days = 30           # later than this, the stage is not used to optimise
-bids_on_value = false
+# The Conversion value optimisation goal, with Maximum delivery bidding
+# (LinkedIn Marketing Solutions Help, read 11 December 2026). Whether it
+# optimises on a CRM stage sent by the Conversions API was not confirmed.
+bids_on_value = true
+value_use = "Yes, with the Conversion value goal (CRM stages not confirmed)"
 
 [reconciliation]
 baseline_weeks = 12            # weeks used to learn the normal click-ID capture rate

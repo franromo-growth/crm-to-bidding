@@ -25,7 +25,7 @@ finds, next to the planted truth ([full report](reports/report.md)):
 |---|---|---|
 | Italy loses click IDs | From 2025-11-03, 166 of 554 leads (30%) | From the week of 2025-11-03, 166 of 554 leads (30%), alarm after 2 weeks |
 | The Netherlands is tiny | 9 won deals; an opportunity is truly worth €2,042 | €2,021 (€1,595 to €2,456). Without blending it would be €2,057 |
-| Meta counts views | Reports 1.30 leads per CRM lead, 712 of them seen and not clicked | Flagged at 1.30; 712 seen and not clicked |
+| Meta counts views | Reports 1.30 leads per CRM lead, 712 of them seen and not clicked | Flagged at 1.30. The 712 seen and not clicked are read from the platform's own column, not detected |
 
 Controls: no alarm in the five markets without a fault, no flag on the three
 platforms that report honestly.
@@ -42,17 +42,25 @@ What a lead is worth in Germany, by what the form already knows:
 
 What follows from it:
 
-- **As the account is built, most campaigns cannot bid on value at all.**
-  Each campaign runs its own bid strategy, and 12 of 18 Google campaigns do
-  not reach the minimum volume even on leads. Pooled across the six
-  markets, generic search reaches demos and Performance Max qualified
-  leads. The report counts both and says what each grouping costs.
-- **Italy lost a stage, not just data.** With every conversion tracked it
-  would reach the volume for qualified leads (15.7 a month against the 15
-  needed). €12,251 of qualified-lead value could not be sent back.
+- **As the account is built, most campaigns learn from too little to bid to
+  a value target.** Each campaign runs its own bid strategy, and only 3 of
+  18 Google campaigns have leads with room above the floor of 15 a month.
+  The rest can still maximise conversion value with no target. Pooled
+  across the six markets, generic search can bid on qualified leads with
+  room to spare, and Performance Max reaches them only at the floor. The
+  report counts both and says what each grouping costs.
+- **A stage is chosen with room, not at the floor.** A stage needs half as
+  much again as the platform's floor, so that one slow month does not push
+  it under. Stages that only reach the floor are shown and not chosen.
+- **Italy lost signal, not just data.** €13,476 of qualified-lead value
+  could not be sent back, and with every conversion tracked it would just
+  reach the floor for qualified leads (15.7 a month against 15).
 - **Meta's leads close at half of what their profile predicts**, on 16 won
-  deals. A cost-per-lead target for Meta should start at about half of
-  these values.
+  deals. A cost-per-lead target for Meta, counted on the leads the CRM
+  records, should start at about half of these values.
+- **Meta cannot leave its learning phase at this volume.** It needs about 50
+  results per ad set a week; the whole account brings 22 leads. Fewer ad
+  sets still help, and Meta is judged on the CRM's cost per qualified lead.
 
 What it gets wrong is in the report too. Checked cell by cell against the
 truth, business-email values hold (71 of 72 inside their range) and
@@ -177,8 +185,11 @@ conversion a campaign bids on, is in [docs/platforms.md](docs/platforms.md).
 - **Last click.** The campaign of a lead is what the CRM recorded. No
   incrementality is measured; the Meta figure says what the CRM cannot
   confirm, not what Meta's ads caused.
-- **The volume rule is a minimum.** 15 conversions in 30 days makes a
-  campaign eligible, not stable. The report counts per campaign and for
+- **The volume rule is a working minimum.** Google lets a conversion action
+  with 15 conversions in 30 days use Target ROAS anywhere in the account,
+  and maximising conversion value has no floor. The report asks 15 of each
+  bid strategy, because a strategy learns from its own campaigns, and even
+  that is a floor, not stability. The report counts per campaign and for
   two ways of pooling markets, and leaves the choice to whoever runs the
   account.
 - **Annual contract value, no churn.** Good for telling leads apart. An
@@ -200,7 +211,21 @@ reports/            the committed output of a run
 tests/              99 tests, most of them against the planted answers
 ```
 
+## How it was built
+
+This repo is also an example of how I work with AI. I wrote the brief,
+decided the method and what to plant in the data, and directed Claude Code
+through the build. When reviews found a flaw, I decided what to change and
+what to leave, and the reasons are in [docs/decisions.md](docs/decisions.md). Most of the code is
+Claude's. The method and the decisions are mine.
+
+## Related
+
+Same company, same data: [growth-budget-planner](https://github.com/franromo-growth/growth-budget-planner)
+decides where the next euro goes, and [paid-media-skills](https://github.com/franromo-growth/paid-media-skills)
+runs the weekly reviews as read-only agents. The rules behind all three are
+in [growth-operating-manual](https://github.com/franromo-growth/growth-operating-manual).
+
 ## Licence
 
-MIT. Part of a set of four repos on the same fictional company; the others
-will be linked here as they are published.
+MIT.

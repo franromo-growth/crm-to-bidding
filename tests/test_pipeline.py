@@ -145,13 +145,16 @@ class Tracking(unittest.TestCase):
             if row["platform"] == "meta_ads":
                 self.assertLess(row["ratio_clicks_only"], 1.05)
 
-    def test_missing_click_ids_cost_italy_a_stage_in_google(self):
+    def test_missing_click_ids_cost_italy_the_floor_in_google(self):
         italy = RESULTS["bid_stage"]["google_ads"]["markets"]["IT"]
         self.assertEqual(italy["primary"], "lead")
-        self.assertEqual(italy["primary_if_all_tracked"], "mql")
+        self.assertEqual(italy["floor"], "lead")
+        self.assertEqual(italy["floor_if_all_tracked"], "mql")
 
     def test_euros_count_only_platforms_that_bid_on_value(self):
-        self.assertEqual(RESULTS["euros"]["platforms"], ["google_ads", "microsoft_ads"])
+        self.assertEqual(
+            RESULTS["euros"]["platforms"], ["google_ads", "linkedin_ads", "microsoft_ads"]
+        )
         google_mqls = sum(
             x.market == "IT" and x.platform == "google_ads" and "mql" in x.stages
             for x in RESULTS["data"].leads
@@ -226,7 +229,8 @@ class Readme(unittest.TestCase):
             self.assertIn(figure, report)
         self.assertIn(f"{len(RESULTS['data'].leads):,} leads", readme)
         for quoted, source in (
-            ("15.7 a month against the 15 needed", "(15.7 conversions against the 15 needed"),
+            ("15.7 a month against 15", "(15.7 conversions against the 15 of the floor"),
+            ("only 3 of 18 Google campaigns", "3 of 18 campaigns have leads with room"),
             ("71 of 72 inside their range", "| 71 of 72 |"),
             ("46% too high on average", "| +46% |"),
             ("only 11 free-email", "only 11 free-email"),
@@ -403,13 +407,13 @@ class History(unittest.TestCase):
 
     def test_pooling_markets_reaches_a_deeper_stage_than_any_campaign_alone(self):
         google = RESULTS["bid_stage"]["google_ads"]
-        alone = {c["primary"] for m in google["markets"].values() for c in m["campaigns"].values()}
+        alone = {c["floor"] for m in google["markets"].values() for c in m["campaigns"].values()}
         self.assertLessEqual(alone, {None, "lead"})
         groupings = {g["name"]: g for g in google["groupings"]}
         self.assertEqual(len(groupings), 2)
         for g in groupings.values():
             self.assertEqual(g["campaigns"], 6)
-            self.assertNotIn(g["primary"], (None, "lead"))
+            self.assertNotIn(g["floor"], (None, "lead"))
         # Brand search is in neither grouping, and Performance Max is never in a portfolio.
         channels = [
             g["channels"] for g in CONFIG["bid_stage"]["platforms"]["google_ads"]["groupings"]
@@ -435,7 +439,10 @@ class History(unittest.TestCase):
             for market in platform["markets"].values():
                 chosen = [r for r in market["stages"] if r["stage"] == market["primary"]]
                 for row in chosen:
-                    self.assertGreaterEqual(row["per_period"], platform["rule"]["min_conversions"])
+                    self.assertGreaterEqual(
+                        row["per_period"],
+                        platform["rule"]["min_conversions"] * CONFIG["bid_stage"]["comfort"],
+                    )
         self.assertEqual(plan["google_ads"]["markets"]["DE"]["primary"], "mql")
         self.assertIn(plan["google_ads"]["markets"]["NL"]["primary"], (None, "lead"))
         self.assertTrue(any(m["primary"] is None for m in plan["linkedin_ads"]["markets"].values()))

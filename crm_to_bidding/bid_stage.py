@@ -29,7 +29,9 @@ def recommend(data: Dataset, config: dict) -> dict:
         markets = {}
         for market in sorted({x.market for x in leads}):
             market_leads = [x for x in leads if x.market == market]
-            markets[market] = _deepest(market_leads, since, lookback, rule, account_ok)
+            markets[market] = _deepest(
+                market_leads, since, lookback, rule, account_ok, settings["comfort"]
+            )
             # A bid strategy learns from its own conversions. If each campaign
             # runs its own, the volume that counts is the campaign's.
             markets[market]["campaigns"] = {
@@ -39,6 +41,7 @@ def recommend(data: Dataset, config: dict) -> dict:
                     lookback,
                     rule,
                     account_ok,
+                    settings["comfort"],
                 )
                 for campaign in sorted({x.campaign_id for x in market_leads})
             }
@@ -54,6 +57,7 @@ def recommend(data: Dataset, config: dict) -> dict:
                     lookback,
                     rule,
                     account_ok,
+                    settings["comfort"],
                 ),
             )
             for g in rule.get("groupings", [])
@@ -68,8 +72,14 @@ def recommend(data: Dataset, config: dict) -> dict:
     return out
 
 
-def _deepest(leads: list, since, lookback: int, rule: dict, account_ok: bool) -> dict:
-    """Volume per stage for one group of leads, and the deepest stage it can bid on."""
+def _deepest(
+    leads: list, since, lookback: int, rule: dict, account_ok: bool, comfort: float
+) -> dict:
+    """Volume per stage for one group of leads, and the deepest stage it can bid on.
+
+    `primary` is the deepest stage with room above the floor; `floor` the
+    deepest that only reaches it.
+    """
     max_delay = rule.get("max_delay_days")
     rows = []
     for stage in STAGES:
@@ -107,12 +117,15 @@ def _deepest(leads: list, since, lookback: int, rule: dict, account_ok: bool) ->
                 median_delay_days=median(delays) if delays else None,
                 rate_from_lead=rate,
                 enough=per_period >= rule["min_conversions"] and other_rules,
+                comfortable=per_period >= rule["min_conversions"] * comfort and other_rules,
             )
         )
+    comfortable = [r for r in rows if r["comfortable"]]
     eligible = [r for r in rows if r["enough"]]
     tracked = [r for r in rows if r["enough_if_tracked"]]
     return dict(
         stages=rows,
-        primary=eligible[-1]["stage"] if eligible else None,
-        primary_if_all_tracked=tracked[-1]["stage"] if tracked else None,
+        primary=comfortable[-1]["stage"] if comfortable else None,
+        floor=eligible[-1]["stage"] if eligible else None,
+        floor_if_all_tracked=tracked[-1]["stage"] if tracked else None,
     )
