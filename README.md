@@ -44,20 +44,17 @@ What follows from it:
 
 - **As the account is built, most campaigns learn from too little to bid to
   a value target.** Each campaign runs its own bid strategy, and only 3 of
-  18 Google campaigns have leads with room above the floor of 15 a month.
+  18 Google campaigns have leads with room above the working minimum of 15 a month.
   The rest can still maximise conversion value with no target. Pooled
   across the six markets, generic search can bid on qualified leads with
-  room to spare, and Performance Max reaches them only at the floor. The
+  room to spare, and Performance Max reaches them only at the minimum. The
   report counts both and says what each grouping costs.
-- **A stage is chosen with room, not at the floor.** A stage needs half as
-  much again as the platform's floor, so that one slow month does not push
-  it under. Stages that only reach the floor are shown and not chosen.
+- **A stage is chosen with room, not at the minimum.** A stage needs half as much again as the working minimum, so that one slow month does not push it under. Stages that only reach the minimum are shown and not chosen.
 - **Italy lost signal, not just data.** €13,476 of qualified-lead value
   could not be sent back, and with every conversion tracked it would just
-  reach the floor for qualified leads (15.7 a month against 15).
+  reach the minimum for qualified leads (15.7 a month against 15).
 - **Meta's leads close at half of what their profile predicts**, on 16 won
-  deals. A cost-per-lead target for Meta, counted on the leads the CRM
-  records, should start at about half of these values.
+  deals. Whatever cost-per-lead target these values imply, Meta's, counted on the leads the CRM records, should start at about half of it.
 - **Meta cannot leave its learning phase at this volume.** It needs about 50
   results per ad set a week; the whole account brings 22 leads. Fewer ad
   sets still help, and Meta is judged on the CRM's cost per qualified lead.
@@ -129,8 +126,7 @@ piece that changes with the CRM; one for HubSpot exports is included.
 ## Input data
 
 Seven CSV files are read, described column by column in
-[docs/data_contract.md](docs/data_contract.md). The contract lists two more,
-optional, that this tool does not need. Three rows of `leads.csv`:
+[docs/data_contract.md](docs/data_contract.md). The contract lists six more, optional, that this tool does not need. Three rows of `leads.csv`:
 
 ```
 lead_id,created_at,market,campaign_id,ad_id,click_id_type,click_id,email_sha256,email_type,employees,company_size_band
@@ -187,9 +183,9 @@ conversion a campaign bids on, is in [docs/platforms.md](docs/platforms.md).
   confirm, not what Meta's ads caused.
 - **The volume rule is a working minimum.** Google lets a conversion action
   with 15 conversions in 30 days use Target ROAS anywhere in the account,
-  and maximising conversion value has no floor. The report asks 15 of each
+  and maximising conversion value has no minimum. The report asks 15 of each
   bid strategy, because a strategy learns from its own campaigns, and even
-  that is a floor, not stability. The report counts per campaign and for
+  that is a minimum, not stability. The report counts per campaign and for
   two ways of pooling markets, and leaves the choice to whoever runs the
   account.
 - **Annual contract value, no churn.** Good for telling leads apart. An

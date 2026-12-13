@@ -32,13 +32,13 @@ compare_with_days_ago = 91
 # Each platform asks for a different volume before it can learn from a stage.
 # Sources and access dates are in docs/platforms.md.
 lookback_days = 90
-# A stage is chosen only with room above the platform's floor: one month 30%
+# A stage is chosen only with room above the working minimum: one month 30%
 # below normal should not push it under the line (15 / 0.7 is about 1.5 x 15).
-# A stage that reaches only the floor is reported, and not chosen.
+# A stage that reaches only the minimum is reported, and not chosen.
 comfort = 1.5
 
 [bid_stage.platforms.google_ads]
-# A working minimum per bid strategy, chosen here. Google's own floor for
+# A working minimum per bid strategy, chosen here. Google's own bar for
 # Target ROAS is 15 conversions in 30 days counted on the conversion action
 # across the account, and Maximize conversion value has none (Google Ads
 # Help, "About Target ROAS bidding", read 11 December 2026). A strategy

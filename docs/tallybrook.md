@@ -4,7 +4,7 @@ Tallybrook does not exist. It is a fictional B2B software company, and every
 number in `data/synthetic/` is produced by `data/synthetic/generate.py`. Nothing
 comes from a real company, account or person.
 
-The same company and the same generator are used in four repositories, so the
+The same company and the same generator are used in three repositories, so the
 results can be compared across them.
 
 ## The company

@@ -5,12 +5,12 @@ Data up to 2026-06-30: 7,925 leads and 168 won deals. Values are expected annual
 ## In short
 
 - A lead is worth €140 to €193 by market, but the ranges of all the markets overlap: the data cannot tell them apart. An opportunity is worth 11 to 13 times a lead. What separates leads is what the form knows: company size and email type move the value of a lead by a factor of about 10 inside one market, of which 7.5 is the price of the contract.
-- Meta leads close at 0.48 of what their company size and email predict, outside what chance explains. A cost-per-lead target for that channel set from the lead values should start at about 48% of them. It rests on 16 won deals, so it is a starting point and not a measurement (section 6).
-- Stage to optimise towards in Google Ads: as the account is built, each campaign on its own bid strategy, 3 of 18 campaigns have leads with room above the working minimum, 3 reach only the floor and 12 fall below it. None reaches a deeper stage. Below the room, a campaign can still maximise conversion value with no target; a value target would learn from too little. Pooling volume would change that: generic search in one portfolio strategy across the six markets reaches MQL (Demo only at the floor); Performance Max merged into one campaign reaches Lead (MQL only at the floor). Section 2 gives the count and what each grouping costs.
+- Meta leads close at 0.48 of what their company size and email predict, outside what chance explains. Whatever cost-per-lead target the lead values imply, the one for that channel should be about 48% of it. It rests on 16 won deals, so it is a starting point and not a measurement (section 6).
+- Stage to optimise towards in Google Ads: as the account is built, each campaign on its own bid strategy, 3 of 18 campaigns have leads with room above the working minimum, 3 reach only the minimum and 12 fall below it. None reaches a deeper stage. Below the room, a campaign can still maximise conversion value with no target; a value target would learn from too little. Pooling volume would change that: generic search in one portfolio strategy across the six markets reaches MQL (Demo only at the minimum); Performance Max merged into one campaign reaches Lead (MQL only at the minimum). Section 2 gives the count and what each grouping costs.
 - Stage to optimise towards in Microsoft Ads: too little volume in DE.
 - Stage to optimise towards in Meta: Lead in DE, FR, IT, ES, BE, NL. The rule applied is Meta's for instant forms, the closest one documented; Tallybrook's leads come from website forms.
-- Stage to optimise towards in LinkedIn: Lead in DE; too little volume in FR, IT, ES, BE, NL. Only at the floor, not chosen: MQL in DE, Lead in FR.
-- IT lost click IDs from the week of 2025-11-03: 30% of its leads arrive without one, against 4% normally. Since then, €13,476 of MQL value from Google Ads, LinkedIn and Microsoft Ads leads could not be sent back. That is conversion value, not revenue: a measure of how much signal is missing. With every conversion tracked, IT would just reach the floor for MQL in Google Ads: not enough to switch, and the missing click IDs put it further away.
+- Stage to optimise towards in LinkedIn: Lead in DE; too little volume in FR, IT, ES, BE, NL. Only at the minimum, not chosen: MQL in DE, Lead in FR.
+- IT lost click IDs from the week of 2025-11-03: 30% of its leads arrive without one, against 4% normally. Since then, €13,476 of MQL value from Google Ads, LinkedIn and Microsoft Ads leads could not be sent back. That is conversion value, not revenue: a measure of how much signal is missing. With every conversion tracked, IT would just reach the minimum for MQL in Google Ads: not enough to switch, and the missing click IDs put it further away.
 - Meta reports 2,648 leads; the CRM holds 2,037. 712 of the reported ones are credited to ads that were seen and not clicked.
 
 ## 1. What each funnel stage is worth
@@ -66,7 +66,7 @@ Each market is blended with the equivalent of 200 average opportunities. How muc
 
 ## 2. Which stage to optimise towards
 
-One stage per platform and market: the deepest that still meets what the platform asks for. The others are uploaded for observation only, so a customer is never counted twice. A stage after the lead counts only when the lead carries the platform's click ID. Without it the conversion can still be sent by hashed email (section 5), but only part of those are matched, so they are left out of the count. A bid strategy learns from its own conversions, so the volume that counts depends on how the campaigns are grouped. The table below counts per market: what a market's conversions would allow if they all fed one strategy. That is the case where a market runs one campaign per platform. In Google Ads it is not, so for Google read the column as a ceiling: the count per campaign, and the groupings the account could adopt, follow. For Google the figure is a working minimum per bid strategy, chosen here: Google's own floor for Target ROAS counts the conversion action across the account, and Maximize conversion value has none. For the other platforms it is what each one asks for. None of them is the volume at which bidding is stable (sources in `docs/platforms.md`), so a stage is chosen only with half as much again: one month 30% below normal should not push it under the line. A stage that reaches only the floor is shown, and not chosen:
+One stage per platform and market: the deepest that still meets what the platform asks for. The others are uploaded for observation only, so a customer is never counted twice. A stage after the lead counts only when the lead carries the platform's click ID. Without it the conversion can still be sent by hashed email (section 5), but only part of those are matched, so they are left out of the count. A bid strategy learns from its own conversions, so the volume that counts depends on how the campaigns are grouped. The table below counts per market: what a market's conversions would allow if they all fed one strategy. That is the case where a market runs one campaign per platform. In Google Ads it is not, so for Google read the column as a ceiling: the count per campaign, and the groupings the account could adopt, follow. For Google the figure is a working minimum per bid strategy, chosen here: Google's own bar for Target ROAS counts the conversion action across the account, and Maximize conversion value has none. For the other platforms it is what each one asks for. None of them is the volume at which bidding is stable (sources in `docs/platforms.md`), so a stage is chosen only with half as much again: one month 30% below normal should not push it under the line. A stage that reaches only the minimum is shown, and not chosen:
 
 | Platform | Needs | Uses the value |
 |---|---|---|
@@ -77,18 +77,18 @@ One stage per platform and market: the deepest that still meets what the platfor
 
 | Market | Google Ads | Microsoft Ads | Meta | LinkedIn |
 |---|---|---|---|---|
-| DE | MQL | Too little volume | Lead | Lead (MQL only at the floor) |
-| FR | MQL | Not active | Lead | Too little volume (Lead only at the floor) |
+| DE | MQL | Too little volume | Lead | Lead (MQL only at the minimum) |
+| FR | MQL | Not active | Lead | Too little volume (Lead only at the minimum) |
 | IT | Lead | Not active | Lead | Too little volume |
 | ES | Lead | Not active | Lead | Too little volume |
 | BE | Lead | Not active | Lead | Too little volume |
-| NL | Too little volume (Lead only at the floor) | Not active | Lead | Too little volume |
+| NL | Too little volume (Lead only at the minimum) | Not active | Lead | Too little volume |
 
 Meta stays on the lead everywhere: the account brings 95 leads a month and optimising towards a CRM stage needs 200. The stages are still worth sending, for measurement.
 
 Meta also needs about 50 results per ad set in the week after a significant edit to leave its learning phase. The whole account brings 22 leads a week, spread over 10 campaigns; the busiest, `fr_meta`, brings 5. Even one ad set for the whole account would stay in Learning limited. Consolidating as far as the languages allow still helps, because each ad set learns from more, and the lead stays the event to optimise for. An earlier event, such as a form started, would leave learning and teach Meta to find people who start forms. Meta is then judged on the CRM's cost per qualified lead, not on its delivery status. This report counts it and does not model it.
 
-IT in Google Ads: with every conversion tracked it would just reach the floor for MQL (15.7 conversions against the 15 of the floor; it receives 9.7). That would not be enough to switch, and the missing click IDs (section 3) put it further away.
+IT in Google Ads: with every conversion tracked it would just reach the minimum for MQL (15.7 conversions against the 15 of the minimum; it receives 9.7). That would not be enough to switch, and the missing click IDs (section 3) put it further away.
 
 Detail for Google Ads, conversions it can receive per 30 days, over the last 90 days:
 
@@ -99,21 +99,21 @@ Detail for Google Ads, conversions it can receive per 30 days, over the last 90 
 | IT | 30 | 10 | 3 | 3 | 0 | Lead, median 0 days after the lead |
 | ES | 35 | 11 | 5 | 3 | 1 | Lead, median 0 days after the lead |
 | BE | 27 | 11 | 6 | 4 | 1 | Lead, median 0 days after the lead |
-| NL | 17 | 4 | 2 | 1 | 0 | None: too few conversions for a value target (Lead only at the floor) |
+| NL | 17 | 4 | 2 | 1 | 0 | None: too few conversions for a value target (Lead only at the minimum) |
 
 The same count per campaign, for Google Ads (15 in 30 days needed):
 
 | Campaign | Leads | MQLs | Bid on, with its own strategy |
 |---|---|---|---|
 | `de_google_pmax` | 26.3 | 8.7 | Lead |
-| `de_google_search_brand` | 17.0 | 9.0 | None (Lead only at the floor) |
+| `de_google_search_brand` | 17.0 | 9.0 | None (Lead only at the minimum) |
 | `de_google_search_generic` | 30.7 | 13.7 | Lead |
 | `fr_google_pmax` | 14.7 | 5.0 | None |
-| `fr_google_search_brand` | 21.0 | 13.3 | None (Lead only at the floor) |
+| `fr_google_search_brand` | 21.0 | 13.3 | None (Lead only at the minimum) |
 | `fr_google_search_generic` | 30.7 | 11.7 | Lead |
 | `it_google_pmax` | 6.0 | 1.0 | None |
 | `it_google_search_brand` | 5.0 | 2.7 | None |
-| `it_google_search_generic` | 18.7 | 6.0 | None (Lead only at the floor) |
+| `it_google_search_generic` | 18.7 | 6.0 | None (Lead only at the minimum) |
 | `es_google_pmax` | 14.7 | 3.3 | None |
 | `es_google_search_brand` | 8.0 | 4.0 | None |
 | `es_google_search_generic` | 12.0 | 3.3 | None |
@@ -124,14 +124,14 @@ The same count per campaign, for Google Ads (15 in 30 days needed):
 | `nl_google_search_brand` | 3.0 | 1.3 | None |
 | `nl_google_search_generic` | 8.0 | 2.0 | None |
 
-With each campaign on its own strategy, as the account is built, 3 of 18 campaigns have leads with room above the working minimum, 3 reach only the floor and 12 fall below it. None reaches a deeper stage. Below the room they can still maximise conversion value with no target, which Google allows at any volume; a value target would learn from too little.
+With each campaign on its own strategy, as the account is built, 3 of 18 campaigns have leads with room above the working minimum, 3 reach only the minimum and 12 fall below it. None reaches a deeper stage. Below the room they can still maximise conversion value with no target, which Google allows at any volume; a value target would learn from too little.
 
 Volume can be pooled across markets instead. Two groupings, and what each costs:
 
 | Grouping | Campaigns | Leads | MQLs | Demos | Bid on | What it costs |
 |---|---|---|---|---|---|---|
-| Generic search, six markets in one portfolio bid strategy | 6 | 111.3 | 42.0 | 18.7 | MQL (Demo only at the floor) | One target for six markets. Budgets and reports stay per market |
-| Performance Max, six markets merged into one campaign | 6 | 75.7 | 20.7 | 7.3 | Lead (MQL only at the floor) | One budget and one target for six markets: the split between them is no longer set by hand |
+| Generic search, six markets in one portfolio bid strategy | 6 | 111.3 | 42.0 | 18.7 | MQL (Demo only at the minimum) | One target for six markets. Budgets and reports stay per market |
+| Performance Max, six markets merged into one campaign | 6 | 75.7 | 20.7 | 7.3 | Lead (MQL only at the minimum) | One budget and one target for six markets: the split between them is no longer set by hand |
 
 Portfolio bid strategies are not available for Performance Max, so its campaigns can only pool volume by being merged. Brand search is left out of both groupings: most of its conversions would arrive without the ad, and in a shared strategy they would pass for the result of the rest. With values that differ by market, company size and email type, one target across markets is workable: the bidder is told what each lead is worth, which is what a single target needs.
 
@@ -145,8 +145,8 @@ Detail for LinkedIn, conversions it can receive per 30 days, over the last 90 da
 
 | Market | Lead | MQL | Demo | Opportunity | Won | Bid on |
 |---|---|---|---|---|---|---|
-| DE | 26 | 14 | 5 | 1 | 0 | Lead (MQL only at the floor), median 0 days after the lead |
-| FR | 14 | 7 | 3 | 1 | 0 | None: too few conversions for a value target (Lead only at the floor) |
+| DE | 26 | 14 | 5 | 1 | 0 | Lead (MQL only at the minimum), median 0 days after the lead |
+| FR | 14 | 7 | 3 | 1 | 0 | None: too few conversions for a value target (Lead only at the minimum) |
 | IT | 4 | 1 | 0 | 0 | 0 | None: too few conversions for a value target |
 | ES | 4 | 2 | 1 | 1 | 0 | None: too few conversions for a value target |
 | BE | 5 | 2 | 1 | 0 | 0 | None: too few conversions for a value target |

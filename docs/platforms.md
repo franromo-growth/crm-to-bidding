@@ -5,7 +5,7 @@ This repo writes a ready-to-send file for Google Ads only. The values in
 the identifier each one matches on, how late a conversion can arrive and how
 much volume the platform needs before it can learn from a stage.
 
-Everything below was read on the platforms' own documentation on 7 December
+Everything below was read on the platforms' own documentation on 7 and 11 December
 2026. These rules change a few times a year: check the linked page before
 relying on a number. The volume rules are also in `config.toml`, where the
 bid-stage recommendation reads them.
@@ -39,7 +39,7 @@ upload, so its value has to travel another way. Three options:
 | Option | How | What it can express | Cost |
 |---|---|---|---|
 | The tag sends the value | At form submit, the site looks the lead up in `values.csv` (market, company size, email type) and passes the result as the conversion value | Everything in `values.csv` | The table has to be published where the tag can read it, and refreshed when values change. Company size must be a form field, or come from enrichment at submit |
-| Upload the lead too | Send the lead through the Data Manager API with its value, and bid on that action instead of the tag's | Everything in `values.csv` | Hours of delay, and a lead without click ID or matched email is lost. In Italy that is 30% of them |
+| Upload the lead too | Send the lead through the Data Manager API with its value, and bid on that action instead of the tag's | Everything in `values.csv` | Hours of delay, and a lead without click ID or matched email is lost. In Italy 30% of leads arrive without a click ID and depend on the email match |
 | Conversion value rules | A rule in Google Ads multiplies the value by location, device or audience | The market only | Company size and email type, which move the value most, cannot be expressed |
 
 The first is the one this repo assumes. The change rule in section 6 of the

@@ -133,11 +133,11 @@ deals per channel are too few. The report says so in its last section.
 that platform asks for with half as much again to spare. Every other stage
 is uploaded for observation only.
 
-**Why the margin.** The floor is the volume at which a platform lets a
+**Why the margin.** The minimum is the volume at which a platform lets a
 strategy start, and close to it bidding is rarely stable. With 1.5 times the
-floor, a month 30% below normal still clears it. A stage that reaches only
-the floor is shown in the report and not chosen. The first version chose at
-the floor, which contradicted the rule the manual states.
+minimum, a month 30% below normal still clears it. A stage that reaches only
+the minimum is shown in the report and not chosen. The first version chose at
+the minimum, which contradicted the rule the manual states.
 
 **Why.** Platforms learn from volume, and each one sets its own bar (see
 `docs/platforms.md`). Optimising towards two stages of the same funnel counts
@@ -146,7 +146,7 @@ a customer twice.
 **Only what arrives for certain is counted.** A stage after the lead counts
 only when the lead carries the click ID. Conversions sent by hashed email
 are left out, because only part of them match. Italy has just enough MQLs in
-the CRM to reach the floor in Google Ads, and not enough that Google can
+the CRM to reach the minimum in Google Ads, and not enough that Google can
 receive.
 
 **Per campaign, and pooled across markets.** A bid strategy learns from its
@@ -160,7 +160,7 @@ two groupings it could adopt: generic search in one portfolio across the
 six markets, and Performance Max merged into one campaign. The count per
 market stays as a ceiling. Google's own bar for Target ROAS counts the
 conversion action across the account, and Maximize conversion value has
-none, so the 15 per strategy is a working minimum chosen here. It is a floor
+none, so the 15 per strategy is a working minimum chosen here. It is a minimum
 for learning, not the volume at which bidding is stable.
 
 **Left out.** Giving each stage only the value it adds over the one before,

@@ -155,8 +155,8 @@ def build(results: dict, truth: dict | None) -> str:
             out.append(
                 f"- {CHANNEL_NAME.get(c['channel'], c['channel'])} leads close at "
                 f"{c['ratio']:.2f} of what their company size and email predict, outside what "
-                "chance explains. A cost-per-lead target for that channel set from the lead "
-                f"values should start at about {pct(c['ratio'])} of them. It rests on "
+                "chance explains. Whatever cost-per-lead target the lead values imply, the one "
+                f"for that channel should be about {pct(c['ratio'])} of it. It rests on "
                 f"{c['won']} won deals, so it is a starting point and not a measurement "
                 "(section 6)."
             )
@@ -177,7 +177,7 @@ def build(results: dict, truth: dict | None) -> str:
             if (c := plan["markets"].get(m)) and c["floor"] and c["floor"] != c["primary"]
         ]
         if at_floor:
-            line += f" Only at the floor, not chosen: {', '.join(at_floor)}."
+            line += f" Only at the minimum, not chosen: {', '.join(at_floor)}."
         if platform == "meta_ads":
             line += (
                 " The rule applied is Meta's for instant forms, the closest one documented; "
@@ -196,7 +196,7 @@ def build(results: dict, truth: dict | None) -> str:
                 f"- Stage to optimise towards in {_platform(platform)}: as the account is "
                 f"built, each campaign on its own bid strategy, {roomy} of {len(own)} "
                 f"campaigns have leads with room above the working minimum, {floor_only} "
-                f"reach only the floor and {len(own) - roomy - floor_only} fall below it. "
+                f"reach only the minimum and {len(own) - roomy - floor_only} fall below it. "
                 "None reaches a deeper stage. Below the room, a campaign can still maximise "
                 "conversion value with no target; a value target would learn from too "
                 "little. Pooling volume would change that: "
@@ -222,7 +222,7 @@ def build(results: dict, truth: dict | None) -> str:
             chosen = plan["markets"].get(market)
             if chosen and chosen["floor"] != chosen["floor_if_all_tracked"]:
                 line += (
-                    f" With every conversion tracked, {market} would just reach the floor "
+                    f" With every conversion tracked, {market} would just reach the minimum "
                     f"for {STAGE_NAME[chosen['floor_if_all_tracked']]} in "
                     f"{_platform(platform)}: not enough to switch, and the missing click "
                     "IDs put it further away."
@@ -339,12 +339,12 @@ def build(results: dict, truth: dict | None) -> str:
         "Google read the column as a ceiling: the count per campaign, and the groupings the "
         "account could adopt, follow. "
         "For Google the figure is a working minimum per bid strategy, chosen here: "
-        "Google's own floor for Target ROAS counts the conversion action across the "
+        "Google's own bar for Target ROAS counts the conversion action across the "
         "account, and Maximize conversion value has none. For the other platforms it is "
         "what each one asks for. None of them is the volume at which bidding is stable "
         "(sources in `docs/platforms.md`), so a stage is chosen only with half as much "
         "again: one month 30% below normal should not push it under the line. A stage that "
-        "reaches only the floor is shown, and not chosen:",
+        "reaches only the minimum is shown, and not chosen:",
         "",
     ]
     out += table(
@@ -403,9 +403,9 @@ def build(results: dict, truth: dict | None) -> str:
                 )
                 out += [
                     f"{market} in {_platform(platform)}: with every conversion tracked it would "
-                    f"just reach the floor for {STAGE_NAME[chosen['floor_if_all_tracked']]} "
+                    f"just reach the minimum for {STAGE_NAME[chosen['floor_if_all_tracked']]} "
                     f"({deeper['per_period_if_tracked']:.1f} conversions against the "
-                    f"{plan['rule']['min_conversions']} of the floor; it receives "
+                    f"{plan['rule']['min_conversions']} of the minimum; it receives "
                     f"{deeper['per_period']:.1f}). That would not be enough to switch, and the "
                     "missing click IDs (section 3) put it further away.",
                     "",
@@ -468,7 +468,7 @@ def build(results: dict, truth: dict | None) -> str:
             out += [
                 "With each campaign on its own strategy, as the account is built, "
                 f"{roomy} of {len(rows)} campaigns have leads with room above the working "
-                f"minimum, {floor_only} reach only the floor and "
+                f"minimum, {floor_only} reach only the minimum and "
                 f"{len(rows) - roomy - floor_only} fall below it. None reaches a deeper "
                 "stage. Below the room they can still maximise conversion value with no "
                 "target, which Google allows at any volume; a value target would learn from "
@@ -860,10 +860,10 @@ def build(results: dict, truth: dict | None) -> str:
 
 
 def _bid_on(chosen: dict, none: str = "None") -> str:
-    """The stage chosen, and the deeper one that reaches only the floor, if any."""
+    """The stage chosen, and the deeper one that reaches only the minimum, if any."""
     text = STAGE_NAME[chosen["primary"]] if chosen["primary"] else none
     if chosen["floor"] and chosen["floor"] != chosen["primary"]:
-        text += f" ({STAGE_NAME[chosen['floor']]} only at the floor)"
+        text += f" ({STAGE_NAME[chosen['floor']]} only at the minimum)"
     return text
 
 

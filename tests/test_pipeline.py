@@ -229,7 +229,7 @@ class Readme(unittest.TestCase):
             self.assertIn(figure, report)
         self.assertIn(f"{len(RESULTS['data'].leads):,} leads", readme)
         for quoted, source in (
-            ("15.7 a month against 15", "(15.7 conversions against the 15 of the floor"),
+            ("15.7 a month against 15", "(15.7 conversions against the 15 of the minimum"),
             ("only 3 of 18 Google campaigns", "3 of 18 campaigns have leads with room"),
             ("71 of 72 inside their range", "| 71 of 72 |"),
             ("46% too high on average", "| +46% |"),
