@@ -94,7 +94,7 @@ python -m unittest discover -s tests                 # 99 tests, about 25 second
 
 ```mermaid
 flowchart LR
-    crm[CRM export] --> adapter[Adapter]
+    crm[CRM export or warehouse query] --> adapter[Adapter]
     adapter --> contract[Data contract: CSV files]
     ads[Ad platform exports] --> contract
     contract --> values[Value per stage and segment]
@@ -120,8 +120,7 @@ flowchart LR
 6. A value in the platform is replaced only when the change is clear, and the
    upload file carries what that rule decided.
 
-The calculation reads only the files of the contract. An adapter is the one
-piece that changes with the CRM; one for HubSpot exports is included.
+The calculation reads only the files of the contract. An adapter is the one piece that changes with the source, a CRM export or a query on the data warehouse; one for HubSpot exports is included.
 
 ## Input data
 
