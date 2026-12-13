@@ -9,11 +9,11 @@ sales close weeks after the click.
 A B2B company closes a sale one or two months after the first click. A bidding
 system needs a signal within days. Told only "this was a lead", it pays the
 same for a 30-person company on a free email address as for a 400-person
-company that will sign a contract eight times larger. Sending it the later
+company that will sign a contract seven and a half times larger. Sending it the later
 funnel stages with a value fixes that, on three conditions: the values are
 right for small markets too, the platform has enough volume to learn from the
-stage chosen, and the conversions actually arrive. Each of the three fails
-quietly.
+stage chosen, and the conversions arrive. None of the three raises an error
+when it fails.
 
 ## Result
 
@@ -44,17 +44,18 @@ What follows from it:
 
 - **As the account is built, most campaigns learn from too little to bid to
   a value target.** Each campaign runs its own bid strategy, and only 3 of
-  18 Google campaigns have leads with room above the working minimum of 15 a month.
+  18 Google campaigns bring comfortably more than the working minimum of 15
+  conversions a month.
   The rest can still maximise conversion value with no target. Pooled
   across the six markets, generic search can bid on qualified leads with
   room to spare, and Performance Max reaches them only at the minimum. The
   report counts both and says what each grouping costs.
 - **A stage is chosen with room, not at the minimum.** A stage needs half as much again as the working minimum, so that one slow month does not push it under. Stages that only reach the minimum are shown and not chosen.
-- **Italy lost signal, not just data.** €13,476 of qualified-lead value
+- **Italy's bidding lost conversions, not only its reporting.** €13,476 of qualified-lead value
   could not be sent back, and with every conversion tracked it would just
   reach the minimum for qualified leads (15.7 a month against 15).
 - **Meta's leads close at half of what their profile predicts**, on 16 won
-  deals. Whatever cost-per-lead target these values imply, Meta's, counted on the leads the CRM records, should start at about half of it.
+  deals. Meta's cost-per-lead target, measured on the leads the CRM records, should start at about half of what these values alone imply.
 - **Meta cannot leave its learning phase at this volume.** It needs about 50
   results per ad set a week; the whole account brings 22 leads. Fewer ad
   sets still help, and Meta is judged on the CRM's cost per qualified lead.
@@ -62,7 +63,7 @@ What follows from it:
 What it gets wrong is in the report too. Checked cell by cell against the
 truth, business-email values hold (71 of 72 inside their range) and
 free-email values come out 46% too high on average: only 11 free-email
-leads have ever won. A planted difference between channels goes unseen for
+leads have ever become customers. A planted difference between channels goes unseen for
 lack of deals, and the 80% ranges are wider than they need to be.
 
 ## Run it

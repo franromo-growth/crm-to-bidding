@@ -2,7 +2,7 @@
 
 Generated from `docs/data_contract.toml` by `python -m crm_to_bidding.contract docs`. Do not edit by hand.
 
-All amounts are in euros. All timestamps are UTC. To use your own data, export it with these columns, from the CRM or from a query on the data warehouse that joins it (BigQuery, Redshift). An adapter per source does the renaming. Run the check before anything else.
+All amounts are in euros. All timestamps are UTC. To use your own data, export it with these columns: leads, stages and deals from the CRM or from a query on the data warehouse that joins it (BigQuery, Redshift), spend and delivery from the ad platforms. Run the check before anything else.
 
 ## markets
 
